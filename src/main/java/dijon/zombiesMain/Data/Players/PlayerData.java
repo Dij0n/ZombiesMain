@@ -1,7 +1,6 @@
 package dijon.zombiesMain.Data.Players;
 
 import dijon.zombiesMain.Guns.Gun;
-import dijon.zombiesMain.Guns.GunTypes.GunNone;
 
 import java.util.UUID;
 
@@ -12,7 +11,7 @@ public class PlayerData {
     int points;
 
     public PlayerData(UUID uuid){
-        currentlyEquipped = new GunNone();
+        currentlyEquipped = null;
         this.uuid = uuid;
         points = 0;
     }
@@ -29,6 +28,7 @@ public class PlayerData {
     public void decPoints(int points) {
         this.points -= points;
     }
+
     public Gun getCurrentlyEquipped() {
         return currentlyEquipped;
     }

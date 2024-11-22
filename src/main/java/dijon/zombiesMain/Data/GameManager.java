@@ -12,4 +12,8 @@ public class GameManager {
         instance = this;
         playerDataManager = new PlayerDataManager(this);
     }
+
+    public PlayerDataManager getPlayerDataManager() {
+        return playerDataManager;
+    }
 }
