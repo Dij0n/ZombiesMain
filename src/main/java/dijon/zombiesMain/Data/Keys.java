@@ -3,13 +3,13 @@ package dijon.zombiesMain.Data;
 import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.NamespacedKey;
 
-public enum NameKeys {
+public enum Keys {
 
     GUN(new NamespacedKey(ZombiesMain.instance, "Gun"));
 
     final NamespacedKey key;
 
-    NameKeys(NamespacedKey key) {
+    Keys(NamespacedKey key) {
         this.key = key;
     }
 

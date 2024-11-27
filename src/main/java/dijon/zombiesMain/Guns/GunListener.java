@@ -1,7 +1,7 @@
 package dijon.zombiesMain.Guns;
 
 import dijon.zombiesMain.Data.GameManager;
-import dijon.zombiesMain.Data.NameKeys;
+import dijon.zombiesMain.Data.Keys;
 import dijon.zombiesMain.Guns.BaseGuns.BaseGuns;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -19,13 +19,21 @@ public class GunListener implements Listener {
 
         if (item == null){
             gameManager.getPlayerDataManager().setCurrentlyEquipped(e.getPlayer(), null);
+            return;
         }
 
-        if(!isGun(item)) return;
+        if(!isGun(item)){
+            gameManager.getPlayerDataManager().setCurrentlyEquipped(e.getPlayer(), null);
+            return;
+        }
 
         Gun gun = getGunOffItemStack(item);
 
         gameManager.getPlayerDataManager().setCurrentlyEquipped(e.getPlayer(), gun);
+
+        //NEED MORE CODE TO RESTORE DATA TO THE ITEM AFTER SWITCHING OFF OF IT
+        //NEED MORE CODE TO RESTORE DATA TO THE ITEM AFTER SWITCHING OFF OF IT
+        //NEED MORE CODE TO RESTORE DATA TO THE ITEM AFTER SWITCHING OFF OF IT
     }
 
 
@@ -45,7 +53,7 @@ public class GunListener implements Listener {
     private boolean isGun(ItemStack itemStack) {
         if(itemStack == null) return false;
         if (!itemStack.hasItemMeta()) return false;
-        return !itemStack.getPersistentDataContainer().has(NameKeys.GUN.key());
+        return !itemStack.getPersistentDataContainer().has(Keys.GUN.key());
     }
 
 }
