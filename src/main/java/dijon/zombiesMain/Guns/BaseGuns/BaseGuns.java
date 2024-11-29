@@ -29,15 +29,14 @@ public enum BaseGuns {
 
     BaseGuns(Gun gun) {
         this.gun = gun;
-        initializeGunList(this);
     }
 
     public Gun getGun() {
         return gun;
     }
 
-    public static void initializeGunList(BaseGuns baseGun){
-        gunList.put(baseGun.getGun().getGunId(), baseGun);
+    public static void initializeGunList(){
+        gunList.put("smg", SMG);
     }
 
     public static BaseGuns getGunByID(String id){

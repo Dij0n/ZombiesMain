@@ -7,13 +7,15 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerItemHeldEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.persistence.PersistentDataType;
 
 public class GunListener implements Listener {
 
     GameManager gameManager = GameManager.instance;
 
     @EventHandler
-    public void onGunSwap(PlayerItemHeldEvent e) {
+    public void onGunSwapTo(PlayerItemHeldEvent e) {
 
         ItemStack item = e.getPlayer().getInventory().getItem(e.getNewSlot());
 
@@ -30,10 +32,25 @@ public class GunListener implements Listener {
         Gun gun = getGunOffItemStack(item);
 
         gameManager.getPlayerDataManager().setCurrentlyEquipped(e.getPlayer(), gun);
+    }
 
-        //NEED MORE CODE TO RESTORE DATA TO THE ITEM AFTER SWITCHING OFF OF IT
-        //NEED MORE CODE TO RESTORE DATA TO THE ITEM AFTER SWITCHING OFF OF IT
-        //NEED MORE CODE TO RESTORE DATA TO THE ITEM AFTER SWITCHING OFF OF IT
+    @EventHandler
+    public void onGunSwapFrom(PlayerItemHeldEvent e) {
+
+        ItemStack item = e.getPlayer().getInventory().getItem(e.getPreviousSlot());
+
+        if (item == null) return;
+
+        if(!isGun(item)) return;
+
+
+        int newClipAmmo = gameManager.getPlayerDataManager().getCurrentlyEquipped(e.getPlayer()).getClipAmmo();
+        int newReserveAmmo = gameManager.getPlayerDataManager().getCurrentlyEquipped(e.getPlayer()).getReserveAmmo();
+
+        ItemMeta meta = item.getItemMeta();
+        meta.getPersistentDataContainer().set(Keys.CLIP.key(), PersistentDataType.INTEGER, newClipAmmo);
+        meta.getPersistentDataContainer().set(Keys.RESERVE.key(), PersistentDataType.INTEGER, newReserveAmmo);
+
     }
 
 
@@ -42,9 +59,12 @@ public class GunListener implements Listener {
     private Gun getGunOffItemStack(ItemStack itemStack) {
         if (!isGun(itemStack)) return null;
 
-        Gun gun = new Gun(BaseGuns.getGunByID("GET GUN ID FROM KEYS!!").getGun());
+        String gunID = itemStack.getPersistentDataContainer().get(Keys.GUN.key(), PersistentDataType.STRING);
 
-        //SET AMMO AND ALL THAT FROM THE ITEM
+        Gun gun = new Gun(BaseGuns.getGunByID(gunID).getGun());
+
+        gun.setClipAmmo(itemStack.getPersistentDataContainer().get(Keys.CLIP.key(), PersistentDataType.INTEGER));
+        gun.setReserveAmmo(itemStack.getPersistentDataContainer().get(Keys.RESERVE.key(), PersistentDataType.INTEGER));
 
         return gun;
     }
@@ -53,7 +73,7 @@ public class GunListener implements Listener {
     private boolean isGun(ItemStack itemStack) {
         if(itemStack == null) return false;
         if (!itemStack.hasItemMeta()) return false;
-        return !itemStack.getPersistentDataContainer().has(Keys.GUN.key());
+        return itemStack.getPersistentDataContainer().has(Keys.GUN.key());
     }
 
 }

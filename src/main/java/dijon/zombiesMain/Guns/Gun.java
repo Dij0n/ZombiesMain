@@ -130,4 +130,12 @@ public class Gun {
     public Particle.DustOptions getDust() {
         return dust;
     }
+
+    public void setClipAmmo(int clipAmmo) {
+        this.clipAmmo = clipAmmo;
+    }
+    public void setReserveAmmo(int reserveAmmo) {
+        this.reserveAmmo = reserveAmmo;
+    }
+
 }

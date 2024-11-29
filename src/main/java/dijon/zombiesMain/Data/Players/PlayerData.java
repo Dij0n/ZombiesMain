@@ -18,7 +18,6 @@ public class PlayerData {
 
     //GETTER SETTER HELL
 
-
     public int getPoints() {
         return points;
     }
