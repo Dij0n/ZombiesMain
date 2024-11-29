@@ -1,8 +1,15 @@
 package dijon.zombiesMain.Guns;
 
+import dijon.zombiesMain.Data.Keys;
+import org.bukkit.Color;
+import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.util.Vector;
+
+import java.util.Random;
 
 public class Gun {
 
@@ -20,9 +27,7 @@ public class Gun {
     public Particle particle;
     public Particle.DustOptions dust;
 
-    public ItemStack itemStack;
-
-    public Gun(String gunId, int maxReserveAmmo, int maxClipAmmo, double damage, double firePerSecond, double reloadTime, double bloomAngle, int raysPerShot, Sound sound, Particle particle, Particle.DustOptions dust, ItemStack itemStack) {
+    public Gun(String gunId, int maxReserveAmmo, int maxClipAmmo, double damage, double firePerSecond, double reloadTime, double bloomAngle, int raysPerShot, Sound sound, Particle particle, Particle.DustOptions dust) {
         this.gunId = gunId;
         this.maxReserveAmmo = maxReserveAmmo;
         this.maxClipAmmo = maxClipAmmo;
@@ -36,10 +41,10 @@ public class Gun {
         this.sound = sound;
         this.particle = particle;
         this.dust = dust;
-        this.itemStack = itemStack;
     }
 
     public Gun(Gun gun){
+        this.gunId = gun.gunId;
         this.maxReserveAmmo = gun.maxReserveAmmo;
         this.maxClipAmmo = gun.maxClipAmmo;
         this.reserveAmmo = gun.maxReserveAmmo;
@@ -52,7 +57,6 @@ public class Gun {
         this.sound = gun.sound;
         this.particle = gun.particle;
         this.dust = gun.dust;
-        this.itemStack = gun.itemStack;
     } //Cloning
 
     //----------------------------
@@ -62,7 +66,6 @@ public class Gun {
     public void reduceAmmo(){
         this.clipAmmo--;
     }
-
     public void reload(){
 
         if(clipAmmo == maxClipAmmo) return; //Don't reload on a full clip
@@ -90,9 +93,6 @@ public class Gun {
 
     public String getGunId() {
         return gunId;
-    }
-    public ItemStack getItemStack() {
-        return itemStack;
     }
     public int getRaysPerShot() {
         return raysPerShot;
@@ -136,6 +136,57 @@ public class Gun {
     }
     public void setReserveAmmo(int reserveAmmo) {
         this.reserveAmmo = reserveAmmo;
+    }
+
+    //----------------------------
+    //----------HELPERS-----------
+    //----------------------------
+
+    public Particle.DustOptions getRandomizedDust(int variation){
+
+        Color color = this.getDust().getColor();
+
+        int red = color.getRed();
+        int green = color.getGreen();
+        int blue = color.getBlue();
+
+        int brightnessMod = randomVariation(variation);
+
+        red = clamp(red + brightnessMod, 0, 255);
+        green = clamp(green + brightnessMod, 0, 255);
+        blue = clamp(blue + brightnessMod, 0, 255);
+
+        return new Particle.DustOptions(Color.fromRGB(red, green, blue), 0.5f);
+    }
+
+    private int randomVariation(int variation) {
+        Random random = new Random();
+        return random.nextInt(variation * 2 + 1) - variation;
+    }
+
+    private int clamp(int value, int min, int max) {
+        return Math.max(min, Math.min(max, value));
+    }
+
+    public Location getGunSmokeLocation(Player p){
+        //---Vector magic to place the muzzle smoke---
+        Vector playerDirectionYZeroed = p.getEyeLocation().getDirection().setY(0);
+        playerDirectionYZeroed.rotateAroundY(Math.PI/2);
+        Vector playerLookPerpAxis = p.getEyeLocation().getDirection().crossProduct(playerDirectionYZeroed);
+        Vector rotatedAroundPep = p.getEyeLocation().getDirection().rotateAroundAxis(playerLookPerpAxis, -Math.PI/4.5);
+        rotatedAroundPep.rotateAroundAxis(p.getEyeLocation().getDirection(), Math.PI/4);
+        return p.getEyeLocation().add(rotatedAroundPep.multiply(0.7));
+        //---Vector magic to place the muzzle smoke---
+    }
+
+    //----------------------------
+    //-------STATIC HELPERS-------
+    //----------------------------
+
+    public static boolean isGun(ItemStack itemStack) {
+        if(itemStack == null) return false;
+        if (!itemStack.hasItemMeta()) return false;
+        return itemStack.getPersistentDataContainer().has(Keys.GUN.key());
     }
 
 }

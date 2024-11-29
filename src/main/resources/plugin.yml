@@ -2,3 +2,6 @@ name: ZombiesMain
 version: '1.0'
 main: dijon.zombiesMain.ZombiesMain
 api-version: '1.21'
+commands:
+  givegun:
+    usage: /givegun

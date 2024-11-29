@@ -3,16 +3,19 @@ package dijon.zombiesMain.Guns;
 import dijon.zombiesMain.Data.GameManager;
 import dijon.zombiesMain.Data.Keys;
 import dijon.zombiesMain.Guns.BaseGuns.BaseGuns;
+import dijon.zombiesMain.Templates.BasicListener;
+import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerItemHeldEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 
-public class GunListener implements Listener {
+public class GunSwapListener extends BasicListener {
 
-    GameManager gameManager = GameManager.instance;
+    public GunSwapListener(ZombiesMain plugin, GameManager gameManager) {
+        super(plugin, gameManager);
+    }
 
     @EventHandler
     public void onGunSwapTo(PlayerItemHeldEvent e) {
@@ -24,7 +27,7 @@ public class GunListener implements Listener {
             return;
         }
 
-        if(!isGun(item)){
+        if(!Gun.isGun(item)){
             gameManager.getPlayerDataManager().setCurrentlyEquipped(e.getPlayer(), null);
             return;
         }
@@ -41,7 +44,7 @@ public class GunListener implements Listener {
 
         if (item == null) return;
 
-        if(!isGun(item)) return;
+        if(!Gun.isGun(item)) return;
 
 
         int newClipAmmo = gameManager.getPlayerDataManager().getCurrentlyEquipped(e.getPlayer()).getClipAmmo();
@@ -50,14 +53,13 @@ public class GunListener implements Listener {
         ItemMeta meta = item.getItemMeta();
         meta.getPersistentDataContainer().set(Keys.CLIP.key(), PersistentDataType.INTEGER, newClipAmmo);
         meta.getPersistentDataContainer().set(Keys.RESERVE.key(), PersistentDataType.INTEGER, newReserveAmmo);
-
     }
 
 
     //--------------------------HELPERS--------------------------
 
     private Gun getGunOffItemStack(ItemStack itemStack) {
-        if (!isGun(itemStack)) return null;
+        if (!Gun.isGun(itemStack)) return null;
 
         String gunID = itemStack.getPersistentDataContainer().get(Keys.GUN.key(), PersistentDataType.STRING);
 
@@ -67,13 +69,6 @@ public class GunListener implements Listener {
         gun.setReserveAmmo(itemStack.getPersistentDataContainer().get(Keys.RESERVE.key(), PersistentDataType.INTEGER));
 
         return gun;
-    }
-
-
-    private boolean isGun(ItemStack itemStack) {
-        if(itemStack == null) return false;
-        if (!itemStack.hasItemMeta()) return false;
-        return itemStack.getPersistentDataContainer().has(Keys.GUN.key());
     }
 
 }
