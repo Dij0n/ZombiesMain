@@ -1,8 +1,9 @@
 package dijon.zombiesMain.Shooting.Shooters;
 
 import dijon.zombiesMain.Data.GameManager;
+import dijon.zombiesMain.Data.Status;
 import dijon.zombiesMain.Entities.PointDisplay;
-import dijon.zombiesMain.Guns.Gun;
+import dijon.zombiesMain.Shooting.Guns.Gun;
 import dijon.zombiesMain.Protocol.Recoiler;
 import dijon.zombiesMain.Shooting.ShootingManager;
 import dijon.zombiesMain.ZombiesMain;
@@ -84,6 +85,9 @@ public class ShooterRunnable extends BukkitRunnable {
     }
 
     public void fireBasicShot(){
+
+        if(gameManager.getPlayerDataManager().getStatus(p).equals(Status.RELOADING)) return;
+
         cooldownTimer = ticksBetweenShots;
         setZoom();
         if(!p.isSneaking()) muzzleParticleSpawn();
@@ -106,7 +110,10 @@ public class ShooterRunnable extends BukkitRunnable {
 
     public void fireAllShots(){
         for(int i=0;i<gunReference.getRaysPerShot();i++){
-            Raycast ray = new Raycast(p, 30, 2, gunReference.getBloomAngle(), true, gunReference.getParticle(), gunReference.getRandomizedDust(30));
+
+            boolean bloomEnabled = !p.isSneaking();
+
+            Raycast ray = new Raycast(p, gunReference.getMaximumRange(), 2, gunReference.getBloomAngle(), bloomEnabled, gunReference.getParticle(), gunReference.getRandomizedDust(30));
 
             p.getWorld().spawnParticle(gunReference.getParticle(), ray.getFinalLoc(), 5, 0, 0, 0, 0, gunReference.getRandomizedDust(30), true);
             p.getWorld().playSound(p.getLocation(), gunReference.getSound(), 10, 2);
@@ -151,11 +158,8 @@ public class ShooterRunnable extends BukkitRunnable {
             double totalDamage = 0;
 
             for(Raycast ray : livingEntityHitMap.get(victim)){
-                if(victim.isDead()) continue;
-                new PointDisplay(plugin, p, gunReference.getDamage()/2 + "❤" , ray.getFinalLoc(), 2);
                 applyPoints(victim, ray);
-
-
+                if(victim.isDead()) continue;
                 totalDamage += gunReference.getDamage();
             }
 
@@ -165,7 +169,6 @@ public class ShooterRunnable extends BukkitRunnable {
 
     public void processSingeLivingEntityShot(LivingEntity victim, Raycast ray){ //Used for when only one ray is shot, simply damages enemy
         if(victim.isDead()) return;
-        new PointDisplay(plugin, p, gunReference.getDamage()/2 + "❤" , ray.getFinalLoc(), 2);
         gunDamage(victim, gunReference.damage);
         applyPoints(victim, ray);
     }
@@ -201,6 +204,8 @@ public class ShooterRunnable extends BukkitRunnable {
                 totalPoints += 50;
             }
         }
+
+        new PointDisplay(plugin, p, "+" + totalPoints, ray.getFinalLoc(), 2);
     }
 
     //-----PROCESSING BLOCK ENTITIES BEING SHOT-------
@@ -216,6 +221,9 @@ public class ShooterRunnable extends BukkitRunnable {
 
     public void fullCancel(){
         shootingManager.removeFromMap(p.getUniqueId());
+        if(!gameManager.getPlayerDataManager().getStatus(p).equals(Status.RELOADING)){
+            gameManager.getPlayerDataManager().setStatus(p, Status.IDLE);
+        }
         resetZoom();
         cancel();
     }

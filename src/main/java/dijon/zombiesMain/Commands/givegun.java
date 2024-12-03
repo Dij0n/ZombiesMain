@@ -1,7 +1,6 @@
 package dijon.zombiesMain.Commands;
 
-import dijon.zombiesMain.Guns.BaseGuns.BaseGuns;
-import dijon.zombiesMain.Guns.Gun;
+import dijon.zombiesMain.Shooting.Guns.BaseGuns.BaseGuns;
 import net.kyori.adventure.text.Component;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;

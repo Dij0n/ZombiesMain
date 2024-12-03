@@ -1,6 +1,7 @@
 package dijon.zombiesMain.Data.Players;
 
-import dijon.zombiesMain.Guns.Gun;
+import dijon.zombiesMain.Data.Status;
+import dijon.zombiesMain.Shooting.Guns.Gun;
 
 import java.util.UUID;
 
@@ -9,9 +10,12 @@ public class PlayerData {
     Gun currentlyEquipped;
     UUID uuid;
     int points;
+    Status status;
+
 
     public PlayerData(UUID uuid){
         currentlyEquipped = null;
+        status = Status.IDLE;
         this.uuid = uuid;
         points = 0;
     }
@@ -33,5 +37,11 @@ public class PlayerData {
     }
     public void setCurrentlyEquipped(Gun currentlyEquipped) {
         this.currentlyEquipped = currentlyEquipped;
+    }
+    public Status getStatus() {
+        return status;
+    }
+    public void setStatus(Status status) {
+        this.status = status;
     }
 }

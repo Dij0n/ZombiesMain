@@ -1,6 +1,6 @@
 package dijon.zombiesMain.Commands;
 
-import dijon.zombiesMain.Guns.BaseGuns.BaseGuns;
+import dijon.zombiesMain.Shooting.Guns.BaseGuns.BaseGuns;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;

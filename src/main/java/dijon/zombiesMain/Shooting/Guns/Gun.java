@@ -1,4 +1,4 @@
-package dijon.zombiesMain.Guns;
+package dijon.zombiesMain.Shooting.Guns;
 
 import dijon.zombiesMain.Data.Keys;
 import org.bukkit.Color;
@@ -23,11 +23,12 @@ public class Gun {
     public double reloadTime;
     public double bloomAngle;
     public int raysPerShot;
+    public int maximumRange;
     public Sound sound;
     public Particle particle;
     public Particle.DustOptions dust;
 
-    public Gun(String gunId, int maxReserveAmmo, int maxClipAmmo, double damage, double firePerSecond, double reloadTime, double bloomAngle, int raysPerShot, Sound sound, Particle particle, Particle.DustOptions dust) {
+    public Gun(String gunId, int maxReserveAmmo, int maxClipAmmo, double damage, double firePerSecond, double reloadTime, double bloomAngle, int raysPerShot, int maximumRange, Sound sound, Particle particle, Particle.DustOptions dust) {
         this.gunId = gunId;
         this.maxReserveAmmo = maxReserveAmmo;
         this.maxClipAmmo = maxClipAmmo;
@@ -38,6 +39,7 @@ public class Gun {
         this.reloadTime = reloadTime;
         this.bloomAngle = bloomAngle;
         this.raysPerShot = raysPerShot;
+        this.maximumRange = maximumRange;
         this.sound = sound;
         this.particle = particle;
         this.dust = dust;
@@ -54,6 +56,7 @@ public class Gun {
         this.reloadTime = gun.reloadTime;
         this.bloomAngle = gun.bloomAngle;
         this.raysPerShot = gun.raysPerShot;
+        this.maximumRange = gun.maximumRange;
         this.sound = gun.sound;
         this.particle = gun.particle;
         this.dust = gun.dust;
@@ -117,6 +120,9 @@ public class Gun {
     }
     public double getReloadTime() {
         return reloadTime;
+    }
+    public int getMaximumRange(){
+        return maximumRange;
     }
     public double getBloomAngle() {
         return bloomAngle;

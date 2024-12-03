@@ -4,7 +4,7 @@ import com.comphenix.protocol.PacketType;
 import com.comphenix.protocol.ProtocolLibrary;
 import com.comphenix.protocol.events.PacketContainer;
 import com.comphenix.protocol.wrappers.WrappedAttribute;
-import dijon.zombiesMain.Guns.Gun;
+import dijon.zombiesMain.Shooting.Guns.Gun;
 import org.bukkit.entity.Player;
 
 import java.util.Collections;
@@ -31,6 +31,7 @@ public class Recoiler {
         this.p = p;
         this.gun = null;
         initializeZooms();
+        initializeADSZooms();
     }
 
     public void zoomOut(){
@@ -42,12 +43,10 @@ public class Recoiler {
     }
 
     public void normalZoomADS(){
-        if(gun == null) return;
         ProtocolLibrary.getProtocolManager().sendServerPacket(p, adsPacket);
     }
 
     public void zoomOutADS(){
-        if(gun == null) return;
         ProtocolLibrary.getProtocolManager().sendServerPacket(p, adsZoomOutPacket);
     }
 

@@ -1,7 +1,8 @@
 package dijon.zombiesMain.Data.Players;
 
 import dijon.zombiesMain.Data.GameManager;
-import dijon.zombiesMain.Guns.Gun;
+import dijon.zombiesMain.Data.Status;
+import dijon.zombiesMain.Shooting.Guns.Gun;
 import org.bukkit.entity.Player;
 
 import java.util.HashMap;
@@ -50,6 +51,8 @@ public class PlayerDataManager {
         }
     }
 
+
+    //------GUN------
     public Gun getCurrentlyEquipped(Player p) {
         if(playerList.containsKey(p.getUniqueId())){
             return playerList.get(p.getUniqueId()).getCurrentlyEquipped();
@@ -62,6 +65,25 @@ public class PlayerDataManager {
     public void setCurrentlyEquipped(Player p, Gun currentlyEquipped) {
         if(playerList.containsKey(p.getUniqueId())){
             playerList.get(p.getUniqueId()).setCurrentlyEquipped(currentlyEquipped);
+        }else{
+            PlayerData pd = new PlayerData(p.getUniqueId());
+            playerList.put(p.getUniqueId(), pd);
+        }
+    }
+
+    //------STATUS------
+    public Status getStatus(Player p) {
+        if(playerList.containsKey(p.getUniqueId())){
+            return playerList.get(p.getUniqueId()).getStatus();
+        }else{
+            PlayerData pd = new PlayerData(p.getUniqueId());
+            playerList.put(p.getUniqueId(), pd);
+            return null;
+        }
+    }
+    public void setStatus(Player p, Status status) {
+        if(playerList.containsKey(p.getUniqueId())){
+            playerList.get(p.getUniqueId()).setStatus(status);
         }else{
             PlayerData pd = new PlayerData(p.getUniqueId());
             playerList.put(p.getUniqueId(), pd);

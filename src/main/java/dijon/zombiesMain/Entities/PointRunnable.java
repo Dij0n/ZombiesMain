@@ -2,6 +2,9 @@ package dijon.zombiesMain.Entities;
 
 import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.Location;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.entity.ArmorStand;
+import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.TextDisplay;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -10,7 +13,7 @@ import org.bukkit.util.Vector;
 public class PointRunnable extends BukkitRunnable {
 
     TextDisplay textDisplay;
-    //ArmorStand marker;
+    ArmorStand marker;
     byte opValue;
     Player p;
     Location randomDirectionLoc;
@@ -20,12 +23,12 @@ public class PointRunnable extends BukkitRunnable {
         this.p = p;
         randomDirectionLoc = textDisplay.getLocation().add(getRandomVector().multiply(1.2));
 
-//        marker = (ArmorStand) textDisplay.getWorld().spawnEntity(getLerped(textDisplay.getLocation(), randomDirectionLoc), EntityType.ARMOR_STAND);
-//        marker.setVisible(false);
-//        marker.setSmall(true);
-//        marker.setMarker(true);
-//        marker.getAttribute(Attribute.GENERIC_SCALE).setBaseValue(0.1);
-//        marker.addPassenger(textDisplay);
+        marker = (ArmorStand) textDisplay.getWorld().spawnEntity(getLerped(textDisplay.getLocation(), randomDirectionLoc), EntityType.ARMOR_STAND);
+        marker.setVisible(false);
+        marker.setSmall(true);
+        marker.setMarker(true);
+        marker.getAttribute(Attribute.GENERIC_SCALE).setBaseValue(1);
+        marker.addPassenger(textDisplay);
 
         runTaskTimer(plugin, 0, 1);
     }
@@ -38,9 +41,12 @@ public class PointRunnable extends BukkitRunnable {
         opValue -= 10;
 
         textDisplay.setTextOpacity(opValue);
-        textDisplay.teleport(getLerped(textDisplay.getLocation(), randomDirectionLoc));
+        marker.removePassenger(textDisplay);
+        marker.teleport(getLerped(marker.getLocation(), randomDirectionLoc));
+        marker.addPassenger(textDisplay);
 
         if((opValue & 0xFF) <= 5){
+            marker.remove();
             textDisplay.remove();
             cancel();
         }
