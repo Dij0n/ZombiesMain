@@ -39,12 +39,13 @@ public class GunSwapListener extends BasicListener {
         }
 
 
+//        DEBUG STATEMENT
+//
 //        if(gameManager.getPlayerDataManager().getCurrentlyEquipped(e.getPlayer()) == null){
 //            Bukkit.getLogger().info("Switch to. Current gun null");
 //        }else{
 //            Bukkit.getLogger().info("Switch to. Current gun:" + gameManager.getPlayerDataManager().getCurrentlyEquipped(e.getPlayer()).getGunId());
 //        }
-
 
 
         Gun gun = getGunOffItemStack(item);
@@ -58,7 +59,7 @@ public class GunSwapListener extends BasicListener {
         ItemStack item = e.getPlayer().getInventory().getItem(e.getPreviousSlot());
 
         if (item == null) return;
-        if(gameManager.playerDataManager.getCurrentlyEquipped(e.getPlayer()) == null) return;
+        if(gameManager.getPlayerDataManager().getCurrentlyEquipped(e.getPlayer()) == null) return;
 
         if(!Gun.isGun(item)) return;
 

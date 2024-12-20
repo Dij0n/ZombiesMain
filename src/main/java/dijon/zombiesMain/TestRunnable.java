@@ -2,6 +2,7 @@ package dijon.zombiesMain;
 
 import dijon.zombiesMain.Data.GameManager;
 import org.bukkit.Bukkit;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -11,28 +12,57 @@ import org.jetbrains.annotations.NotNull;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
+import java.util.concurrent.ConcurrentNavigableMap;
+
 public class TestRunnable extends BukkitRunnable {
     @Override
     public void run() {
         for(Player player : Bukkit.getOnlinePlayers()){
-            ItemDisplay itemDisplay = (ItemDisplay) player.getPassengers().getFirst();
 
-
-            Transformation transformation = itemDisplay.getTransformation();
-
-            itemDisplay.setInterpolationDuration(0);
-            itemDisplay.setInterpolationDelay(0);
-
-            if(transformation.getTranslation().distance(getGunTranslation(player)) != 0){
-                itemDisplay.setInterpolationDuration(1);
-                itemDisplay.setInterpolationDelay(0);
-                player.sendMessage(String.valueOf(transformation.getTranslation().distance(getGunTranslation(player))));
-                transformation.getTranslation().set(getGunTranslation(player));
-                transformation.getLeftRotation().set(getGunRotation(player));
-                itemDisplay.setTransformation(transformation);
+            if(player.getPassengers().isEmpty()){
+                for(Entity e : player.getNearbyEntities(2, 2, 2)){
+                    if(e instanceof ItemDisplay itemDisplay){
+                        if(itemDisplay.getScoreboardTags().contains("aj.colt.root")){
+                            player.addPassenger(itemDisplay);
+                        }
+                    }
+                }
             }
 
 
+            ItemDisplay itemDisplay = (ItemDisplay) player.getPassengers().getFirst();
+
+            player.sendMessage(itemDisplay.getName());
+
+            itemDisplay.setRotation(player.getYaw() - 180, -player.getPitch());
+
+            dropAnimationDown(itemDisplay, player);
+
+
+//            Transformation transformation = itemDisplay.getTransformation();
+//
+//            itemDisplay.setInterpolationDuration(0);
+//            itemDisplay.setInterpolationDelay(0);
+//
+//            if(transformation.getTranslation().distance(getGunTranslation(player)) != 0){
+//                itemDisplay.setInterpolationDuration(1);
+//                itemDisplay.setInterpolationDelay(0);
+//                transformation.getTranslation().set(getGunTranslation(player));
+//                transformation.getLeftRotation().set(getGunRotation(player));
+//                itemDisplay.setTransformation(transformation);
+//            }
+        }
+    }
+
+    public void dropAnimationDown(ItemDisplay root, Player player){
+        for(Entity e : root.getPassengers()){
+            if(!(e instanceof ItemDisplay itemDisplay)) continue;
+            Transformation transformation = itemDisplay.getTransformation();
+
+            itemDisplay.setInterpolationDuration(1);
+            itemDisplay.setInterpolationDelay(0);
+            transformation.getTranslation().set(getGunTranslation(player));
+            itemDisplay.setTransformation(transformation);
         }
     }
 

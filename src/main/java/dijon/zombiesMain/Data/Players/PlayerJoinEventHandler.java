@@ -19,16 +19,16 @@ public class PlayerJoinEventHandler implements Listener {
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
         GameManager.instance.getPlayerDataManager().registerPlayer(event.getPlayer().getUniqueId());
-        ItemDisplay itemDisplay = (ItemDisplay) event.getPlayer().getWorld().spawnEntity(event.getPlayer().getLocation(), EntityType.ITEM_DISPLAY);
-
-        Transformation transformation = new Transformation(new Vector3f(0,0,0), new AxisAngle4f(0,0,0,0), new Vector3f(1, 1, 1), new AxisAngle4f(0,0,0,0));
-
-        itemDisplay.setItemStack(new ItemStack(Material.PRISMARINE_SHARD));
-        itemDisplay.setVisibleByDefault(true);
-        itemDisplay.setRotation(0, 0);
-        itemDisplay.setTransformation(transformation);
-
-        event.getPlayer().addPassenger(itemDisplay);
+//        ItemDisplay itemDisplay = (ItemDisplay) event.getPlayer().getWorld().spawnEntity(event.getPlayer().getLocation(), EntityType.ITEM_DISPLAY);
+//
+//        Transformation transformation = new Transformation(new Vector3f(0,0,0), new AxisAngle4f(0,0,0,0), new Vector3f(1, 1, 1), new AxisAngle4f(0,0,0,0));
+//
+//        itemDisplay.setItemStack(new ItemStack(Material.PRISMARINE_SHARD));
+//        itemDisplay.setVisibleByDefault(true);
+//        itemDisplay.setRotation(0, 0);
+//        itemDisplay.setTransformation(transformation);
+//
+//        event.getPlayer().addPassenger(itemDisplay);
 
     }
 
