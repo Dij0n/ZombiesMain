@@ -2,6 +2,8 @@ package dijon.zombiesMain;
 
 import dijon.zombiesMain.Data.GameManager;
 import org.bukkit.Bukkit;
+import org.bukkit.Particle;
+import org.bukkit.entity.Display;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.Player;
@@ -19,50 +21,31 @@ public class TestRunnable extends BukkitRunnable {
     public void run() {
         for(Player player : Bukkit.getOnlinePlayers()){
 
-            if(player.getPassengers().isEmpty()){
-                for(Entity e : player.getNearbyEntities(2, 2, 2)){
-                    if(e instanceof ItemDisplay itemDisplay){
-                        if(itemDisplay.getScoreboardTags().contains("aj.colt.root")){
-                            player.addPassenger(itemDisplay);
-                        }
-                    }
-                }
-            }
-
-
-            ItemDisplay itemDisplay = (ItemDisplay) player.getPassengers().getFirst();
-
-            player.sendMessage(itemDisplay.getName());
-
-            itemDisplay.setRotation(player.getYaw() - 180, -player.getPitch());
-
-            dropAnimationDown(itemDisplay, player);
-
-
-//            Transformation transformation = itemDisplay.getTransformation();
-//
-//            itemDisplay.setInterpolationDuration(0);
-//            itemDisplay.setInterpolationDelay(0);
-//
-//            if(transformation.getTranslation().distance(getGunTranslation(player)) != 0){
-//                itemDisplay.setInterpolationDuration(1);
-//                itemDisplay.setInterpolationDelay(0);
-//                transformation.getTranslation().set(getGunTranslation(player));
-//                transformation.getLeftRotation().set(getGunRotation(player));
-//                itemDisplay.setTransformation(transformation);
+//            if(player.getPassengers().isEmpty()){
+//                for(Entity e : player.getNearbyEntities(2, 2, 2)){
+//                    if(e instanceof ItemDisplay itemDisplay){
+//                        if(itemDisplay.getScoreboardTags().contains("aj.colt.root")){
+//                            player.addPassenger(itemDisplay);
+//                        }
+//                    }
+//                }
 //            }
+
+
+            if(player.getPassengers().isEmpty()) continue;
+            ItemDisplay itemDisplay = (ItemDisplay) player.getPassengers().getFirst();
+            billboard(itemDisplay);
+
+            itemDisplay.setRotation(player.getYaw() - 173, -player.getPitch());
+
         }
     }
 
-    public void dropAnimationDown(ItemDisplay root, Player player){
+    public void billboard(ItemDisplay root){
         for(Entity e : root.getPassengers()){
-            if(!(e instanceof ItemDisplay itemDisplay)) continue;
-            Transformation transformation = itemDisplay.getTransformation();
-
-            itemDisplay.setInterpolationDuration(1);
-            itemDisplay.setInterpolationDelay(0);
-            transformation.getTranslation().set(getGunTranslation(player));
-            itemDisplay.setTransformation(transformation);
+            if(e instanceof ItemDisplay itemDisplay){
+                itemDisplay.setBillboard(Display.Billboard.CENTER);
+            }
         }
     }
 
@@ -71,25 +54,5 @@ public class TestRunnable extends BukkitRunnable {
         Quaternionf pitchRotation = new Quaternionf().rotateZ((float) Math.toRadians(player.getPitch()));
 
         return yawRotation.mul(pitchRotation);
-    }
-
-    public Vector3f getGunTranslation(Player player){
-
-        Vector horiVector = player.getEyeLocation().getDirection();
-
-        horiVector.setY(0);
-        horiVector.rotateAroundAxis(new Vector(0, 1, 0), -Math.PI/2);
-        horiVector.normalize();
-        horiVector.multiply(0.5);
-
-        Vector vertiVector = horiVector.clone();
-
-        vertiVector.rotateAroundAxis(player.getEyeLocation().getDirection(), Math.PI/2);
-
-        vertiVector.normalize();
-        vertiVector.multiply(0.5);
-
-        return player.getEyeLocation().getDirection().add(horiVector.add(vertiVector)).toVector3f();
-
     }
 }

@@ -1,5 +1,6 @@
 package dijon.zombiesMain.Shooting.Shooters;
 
+import dijon.zombiesMain.Animation.AnimationManager;
 import dijon.zombiesMain.Data.GameManager;
 import dijon.zombiesMain.Data.Status;
 import dijon.zombiesMain.Entities.PointDisplay;
@@ -93,7 +94,6 @@ public class ShooterRunnable extends BukkitRunnable {
         if(!p.isSneaking()) muzzleParticleSpawn();
 
         if(gunReference.getClipAmmo() <= 0){
-            p.getWorld().spawnParticle(gunReference.getParticle(), gunReference.getGunSmokeLocation(p), 5, new Particle.DustOptions(Color.GRAY, 1.0F));
             p.playSound(p, Sound.ITEM_FLINTANDSTEEL_USE, 1, 0.75f);
             shootingManager.reloadAttempt(p);
             return;
@@ -106,6 +106,8 @@ public class ShooterRunnable extends BukkitRunnable {
         fireAllShots();
 
         processMultipleLivingEntitiesShot();
+
+        AnimationManager.startShootingAnimation(p, gunReference);
     }
 
     public void fireAllShots(){
@@ -222,6 +224,7 @@ public class ShooterRunnable extends BukkitRunnable {
     public void fullCancel(){
         shootingManager.removeFromMap(p.getUniqueId());
         if(!gameManager.getPlayerDataManager().getStatus(p).equals(Status.RELOADING)){
+            AnimationManager.startIdleAnimation(p, gunReference);
             gameManager.getPlayerDataManager().setStatus(p, Status.IDLE);
         }
         resetZoom();

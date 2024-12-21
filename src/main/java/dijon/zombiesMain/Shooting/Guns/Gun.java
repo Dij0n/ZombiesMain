@@ -1,12 +1,14 @@
 package dijon.zombiesMain.Shooting.Guns;
 
 import dijon.zombiesMain.Data.Keys;
+import dijon.zombiesMain.Shooting.Guns.BaseGuns.BaseGuns;
 import org.bukkit.Color;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.Vector;
 
 import java.util.Random;
@@ -27,8 +29,9 @@ public class Gun {
     public Sound sound;
     public Particle particle;
     public Particle.DustOptions dust;
+    public String animationID;
 
-    public Gun(String gunId, int maxReserveAmmo, int maxClipAmmo, double damage, double firePerSecond, double reloadTime, double bloomAngle, int raysPerShot, int maximumRange, Sound sound, Particle particle, Particle.DustOptions dust) {
+    public Gun(String gunId, int maxReserveAmmo, int maxClipAmmo, double damage, double firePerSecond, double reloadTime, double bloomAngle, int raysPerShot, int maximumRange, Sound sound, Particle particle, Particle.DustOptions dust, String animationID) {
         this.gunId = gunId;
         this.maxReserveAmmo = maxReserveAmmo;
         this.maxClipAmmo = maxClipAmmo;
@@ -43,9 +46,10 @@ public class Gun {
         this.sound = sound;
         this.particle = particle;
         this.dust = dust;
+        this.animationID = animationID;
     }
 
-    public Gun(Gun gun){
+    public Gun(Gun gun){ //Cloning
         this.gunId = gun.gunId;
         this.maxReserveAmmo = gun.maxReserveAmmo;
         this.maxClipAmmo = gun.maxClipAmmo;
@@ -60,7 +64,8 @@ public class Gun {
         this.sound = gun.sound;
         this.particle = gun.particle;
         this.dust = gun.dust;
-    } //Cloning
+        this.animationID = gun.animationID;
+    }
 
     //----------------------------
     //-------FUNCTIONALITY--------
@@ -136,6 +141,9 @@ public class Gun {
     public Particle.DustOptions getDust() {
         return dust;
     }
+    public String getAnimationID(){
+        return animationID;
+    }
 
     public void setClipAmmo(int clipAmmo) {
         this.clipAmmo = clipAmmo;
@@ -193,6 +201,22 @@ public class Gun {
         if(itemStack == null) return false;
         if (!itemStack.hasItemMeta()) return false;
         return itemStack.getPersistentDataContainer().has(Keys.GUN.key());
+    }
+
+    public static Gun getGunOffItemStack(ItemStack itemStack) {
+        if (!Gun.isGun(itemStack)) return null;
+
+        String gunID = itemStack.getPersistentDataContainer().get(Keys.GUN.key(), PersistentDataType.STRING);
+
+        Gun gun = new Gun(BaseGuns.getGunByID(gunID).getGun());
+
+        gun.setClipAmmo(itemStack.getPersistentDataContainer().get(Keys.CLIP.key(), PersistentDataType.INTEGER).intValue());
+        gun.setReserveAmmo(itemStack.getPersistentDataContainer().get(Keys.RESERVE.key(), PersistentDataType.INTEGER).intValue());
+
+//        Bukkit.getLogger().info("Grabbing Clip: " + itemStack.getPersistentDataContainer().get(Keys.CLIP.key(), PersistentDataType.INTEGER).intValue());
+//        Bukkit.getLogger().info("Grabbing Resv: " + itemStack.getPersistentDataContainer().get(Keys.RESERVE.key(), PersistentDataType.INTEGER).intValue());
+
+        return gun;
     }
 
 }

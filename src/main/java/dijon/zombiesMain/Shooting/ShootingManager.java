@@ -1,5 +1,6 @@
 package dijon.zombiesMain.Shooting;
 
+import dijon.zombiesMain.Animation.AnimationManager;
 import dijon.zombiesMain.Data.GameManager;
 import dijon.zombiesMain.Data.Status;
 import dijon.zombiesMain.Shooting.Guns.Gun;
@@ -83,16 +84,15 @@ public class ShootingManager {
 
         //PRE-RELOAD EFFECTS
 
-        p.playSound(p, Sound.BLOCK_WOODEN_TRAPDOOR_CLOSE, 10, 0.75f);
-        p.getWorld().spawnParticle(gun.getParticle(), gun.getGunSmokeLocation(p), 5, new Particle.DustOptions(Color.SILVER, 1.0F));
+        AnimationManager.startReloadAnimation(p, gun);
 
         //POST-RELOAD EFFECTS
 
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             p.playSound(p, Sound.BLOCK_WOODEN_TRAPDOOR_OPEN, 10, 0.75f);
-            p.getWorld().spawnParticle(gun.getParticle(), gun.getGunSmokeLocation(p), 5, new Particle.DustOptions(Color.YELLOW, 1.0F));
             gameManager.getPlayerDataManager().setStatus(p, Status.IDLE);
             gun.reload();
+            AnimationManager.startIdleAnimation(p, gun);
         }, reloadTicks);
 
 

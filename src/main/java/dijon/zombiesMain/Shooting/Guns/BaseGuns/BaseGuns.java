@@ -24,21 +24,23 @@ public enum BaseGuns {
             30,
             Sound.BLOCK_CHAIN_HIT,
             Particle.DUST,
-            new Particle.DustOptions(Color.RED, 1.0F)
+            new Particle.DustOptions(Color.RED, 1.0F),
+            "ak19"
             )),
     RIFLE(new Gun(
             "rifle",
             120,
             20,
             5,
-            10,
+            15,
             2,
             Math.PI/90,
             1,
             60,
-            Sound.ITEM_FLINTANDSTEEL_USE,
+            Sound.ENTITY_FIREWORK_ROCKET_BLAST,
             Particle.DUST,
-            new Particle.DustOptions(Color.BLUE, 1.0F)
+            new Particle.DustOptions(Color.BLUE, 1.0F),
+            "colt"
     )),
     SHOTGUN(new Gun(
             "shotgun",
@@ -52,7 +54,8 @@ public enum BaseGuns {
             15,
             Sound.ENTITY_GENERIC_EXPLODE,
             Particle.DUST,
-            new Particle.DustOptions(Color.GREEN, 1.0F)
+            new Particle.DustOptions(Color.GREEN, 1.0F),
+            "raygun"
     ));
 
     public static final HashMap<String, BaseGuns> gunList = new HashMap<>();
