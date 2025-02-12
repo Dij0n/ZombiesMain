@@ -60,6 +60,7 @@ public class ItemFactory {
         meta.getPersistentDataContainer().set(Keys.CUSTOMITEM.key(), PersistentDataType.STRING, item.getID());
         stack.setItemMeta(meta);
         return stack;
+
     }
 
 }
