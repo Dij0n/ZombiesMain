@@ -1,8 +1,9 @@
 package dijon.zombiesMain.Data;
 
 import dijon.zombiesMain.Data.Players.PlayerDataManager;
-import dijon.zombiesMain.Shooting.*;
-import dijon.zombiesMain.Shooting.Guns.GunSwapListener;
+import dijon.zombiesMain.Items.CustomItemListener;
+import dijon.zombiesMain.Items.Guns.Shooting.*;
+import dijon.zombiesMain.Items.Guns.Shooting.GunSwapListener;
 import dijon.zombiesMain.ZombiesMain;
 
 public class GameManager {
@@ -11,9 +12,8 @@ public class GameManager {
     public ZombiesMain plugin;
 
     public PlayerDataManager playerDataManager;
-    public ShootingManager shootingManager;
 
-    public ShootingListener shootingListener;
+    public CustomItemListener customItemListener;
     public GunSwapListener gunSwapListener;
     public ADSListener adsListener;
     public ReloadListener reloadListener;
@@ -25,10 +25,9 @@ public class GameManager {
 
         //Managers
         playerDataManager = new PlayerDataManager(this);
-        shootingManager = new ShootingManager(this);
 
         //Listeners
-        shootingListener = new ShootingListener(plugin, this);
+        customItemListener = new CustomItemListener(plugin, this);
         gunSwapListener = new GunSwapListener(plugin, this);
         adsListener = new ADSListener(plugin, this);
         reloadListener = new ReloadListener(plugin, this);
@@ -37,8 +36,5 @@ public class GameManager {
 
     public PlayerDataManager getPlayerDataManager() {
         return playerDataManager;
-    }
-    public ShootingManager getShootingManager() {
-        return shootingManager;
     }
 }

@@ -1,13 +1,13 @@
-package dijon.zombiesMain.Shooting.Shooters;
+package dijon.zombiesMain.Items.Guns.Shooting.Shooters.SpecialShooters;
 
 import dijon.zombiesMain.Animation.AnimationManager;
 import dijon.zombiesMain.Animation.AnimationStatus;
 import dijon.zombiesMain.Data.GameManager;
 import dijon.zombiesMain.Data.Status;
 import dijon.zombiesMain.Entities.PointDisplay;
-import dijon.zombiesMain.Shooting.Guns.Gun;
+import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
 import dijon.zombiesMain.Protocol.Recoiler;
-import dijon.zombiesMain.Shooting.ShootingManager;
+import dijon.zombiesMain.Items.Guns.Shooting.Shooters.Raycast;
 import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.*;
 import org.bukkit.block.Block;
@@ -24,7 +24,6 @@ public class ShooterRunnable extends BukkitRunnable {
     public GameManager gameManager;
 
     public Gun gunReference;
-    public ShootingManager shootingManager;
     public Player p;
     public double firePerSecond;
     public int ticksBetweenShots;
@@ -36,13 +35,12 @@ public class ShooterRunnable extends BukkitRunnable {
 
     HashMap<LivingEntity, ArrayList<Raycast>> livingEntityHitMap = new HashMap<>();
 
-    public ShooterRunnable(ZombiesMain plugin, GameManager gamemanager, ShootingManager shootingManager, Player p, Gun gun){
+    public ShooterRunnable(ZombiesMain plugin, GameManager gamemanager, Player p, Gun gun){
         this.gameManager = gamemanager;
 
         this.p = p;
         this.gunReference = gun;
         this.firePerSecond = gun.getFirePerSecond() - 1;
-        this.shootingManager = shootingManager;
         this.plugin = plugin;
         recoiler = new Recoiler(p, gun);
 
@@ -69,7 +67,7 @@ public class ShooterRunnable extends BukkitRunnable {
 
         holdTimer--;
         if(holdTimer <= 0){
-            shootingManager.cancelShooting(p.getUniqueId());
+            gunReference.cancelShooting();
         }
 
         customRunnableExceptions();
@@ -97,7 +95,7 @@ public class ShooterRunnable extends BukkitRunnable {
 
         if(gunReference.getClipAmmo() <= 0){
             p.playSound(p, Sound.ITEM_FLINTANDSTEEL_USE, 1, 0.75f);
-            shootingManager.reloadAttempt(p);
+            gunReference.reloadAttempt();
             return;
         } //Check if clip is empty
 
@@ -175,7 +173,7 @@ public class ShooterRunnable extends BukkitRunnable {
 
     public void processSingeLivingEntityShot(LivingEntity victim, Raycast ray){ //Used for when only one ray is shot, simply damages enemy
         if(victim.isDead()) return;
-        gunDamage(victim, gunReference.damage);
+        gunDamage(victim, gunReference.getDamage());
         applyPoints(victim, ray);
     }
 
@@ -226,7 +224,7 @@ public class ShooterRunnable extends BukkitRunnable {
     }
 
     public void fullCancel(){
-        shootingManager.removeFromMap(p.getUniqueId());
+        gunReference.makeRunnableNull();
         if(!gameManager.getPlayerDataManager().getStatus(p).equals(Status.RELOADING)){
             AnimationManager.startIdleAnimation(p, gunReference);
             gameManager.getPlayerDataManager().setStatus(p, Status.IDLE);

@@ -5,6 +5,8 @@ import org.bukkit.NamespacedKey;
 
 public enum Keys {
 
+    CUSTOMITEM(new NamespacedKey(ZombiesMain.instance, "CItem")),
+
     GUN(new NamespacedKey(ZombiesMain.instance, "Gun")),
     CLIP(new NamespacedKey(ZombiesMain.instance, "Clip")),
     RESERVE(new NamespacedKey(ZombiesMain.instance, "Reserve"));

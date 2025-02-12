@@ -1,4 +1,4 @@
-package dijon.zombiesMain.Shooting.Guns.BaseGuns;
+package dijon.zombiesMain.Items.Guns.BaseGuns;
 
 public enum AnimationTime {
 

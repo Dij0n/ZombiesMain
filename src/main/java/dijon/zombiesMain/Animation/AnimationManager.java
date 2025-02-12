@@ -1,15 +1,13 @@
 package dijon.zombiesMain.Animation;
 
 import dijon.zombiesMain.Data.GameManager;
-import dijon.zombiesMain.Data.Players.PlayerDataManager;
-import dijon.zombiesMain.Shooting.Guns.Gun;
+import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
 import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.Player;
 
-import javax.print.DocFlavor;
 import java.util.HashMap;
 import java.util.UUID;
 
@@ -21,16 +19,16 @@ public class AnimationManager {
 
         if(playerAnimationMap.containsKey(player.getUniqueId())) return;
 
-        AnimationCommands.summonRig(player, gun.getAnimationID());
+        AnimationCommands.summonRig(player, gun.getGunId());
         for(Entity e : player.getNearbyEntities(1, 1, 1)){
-            if(e instanceof ItemDisplay && e.getScoreboardTags().contains("aj." + gun.getAnimationID() + ".root")){
+            if(e instanceof ItemDisplay && e.getScoreboardTags().contains("aj." + gun.getGunId() + ".root")){
                 e.addScoreboardTag(player.getUniqueId().toString());
                 player.addPassenger(e);
             }
         }
 
         playerAnimationMap.put(player.getUniqueId(), AnimationStatus.NONE);
-        AnimationCommands.startUnHolster(player, gun.getAnimationID());
+        AnimationCommands.startUnHolster(player, gun.getGunId());
 
         long unHolsterTime = (long) (gun.getAnimationTimes().getUnholsterTime() * 20);
 
@@ -40,7 +38,7 @@ public class AnimationManager {
             if(GameManager.instance.getPlayerDataManager().getCurrentlyEquipped(player) == null) return;
             if(!GameManager.instance.getPlayerDataManager().getCurrentlyEquipped(player).getGunId().equals(gun.getGunId())) return;
 
-            AnimationCommands.stopUnHolster(player, gun.getAnimationID());
+            AnimationCommands.stopUnHolster(player, gun.getGunId());
             startIdleAnimation(player, gun);
         }, unHolsterTime);
     }
@@ -49,7 +47,7 @@ public class AnimationManager {
         if(!playerAnimationMap.containsKey(player.getUniqueId())) return;
         if(player.getPassengers().isEmpty()) return;
 
-        AnimationCommands.removeRig(player, gun.getAnimationID());
+        AnimationCommands.removeRig(player, gun.getGunId());
         playerAnimationMap.remove(player.getUniqueId());
     }
 
@@ -62,9 +60,9 @@ public class AnimationManager {
         stopCurrent(player, gun);
 
         if(player.isSneaking()){
-            AnimationCommands.startScopeIdle(player, gun.getAnimationID());
+            AnimationCommands.startScopeIdle(player, gun.getGunId());
         }else{
-            AnimationCommands.startIdle(player, gun.getAnimationID());
+            AnimationCommands.startIdle(player, gun.getGunId());
         }
 
         playerAnimationMap.put(player.getUniqueId(), AnimationStatus.IDLE);
@@ -79,9 +77,9 @@ public class AnimationManager {
         stopCurrent(player, gun);
 
         if(player.isSneaking()){
-            AnimationCommands.startScopeShoot(player, gun.getAnimationID());
+            AnimationCommands.startScopeShoot(player, gun.getGunId());
         }else{
-            AnimationCommands.startShooting(player, gun.getAnimationID());
+            AnimationCommands.startShooting(player, gun.getGunId());
         }
 
         playerAnimationMap.put(player.getUniqueId(), AnimationStatus.SHOOTING);
@@ -95,7 +93,7 @@ public class AnimationManager {
 
         stopCurrent(player, gun);
 
-        AnimationCommands.startReloading(player, gun.getAnimationID());
+        AnimationCommands.startReloading(player, gun.getGunId());
         playerAnimationMap.put(player.getUniqueId(), AnimationStatus.RELOADING);
     }
 
@@ -107,7 +105,7 @@ public class AnimationManager {
 
         stopCurrent(player, gun);
 
-        AnimationCommands.startInspecting(player, gun.getAnimationID());
+        AnimationCommands.startInspecting(player, gun.getGunId());
         playerAnimationMap.put(player.getUniqueId(), AnimationStatus.INSPECTING);
     }
 
@@ -120,7 +118,7 @@ public class AnimationManager {
 
         stopEverything(player, gun);
 
-        AnimationCommands.startScopeIn(player, gun.getAnimationID());
+        AnimationCommands.startScopeIn(player, gun.getGunId());
 
         long scopeInTime = (long) gun.getAnimationTimes().getScopeInTime() * 20;
 
@@ -128,7 +126,7 @@ public class AnimationManager {
             if(playerAnimationMap.get(player.getUniqueId()).equals(AnimationStatus.SHOOTING)) return;
             if(!player.isSneaking()) return;
             stopEverything(player, gun);
-            AnimationCommands.startScopeIdle(player, gun.getAnimationID());
+            AnimationCommands.startScopeIdle(player, gun.getGunId());
         }, scopeInTime);
     }
 
@@ -141,14 +139,14 @@ public class AnimationManager {
 
         stopEverything(player, gun);
 
-        AnimationCommands.startScopeOut(player, gun.getAnimationID());
+        AnimationCommands.startScopeOut(player, gun.getGunId());
 
         long scopeOutTime = (long) gun.getAnimationTimes().getScopeOutTime() * 20;
 
         Bukkit.getScheduler().runTaskLater(ZombiesMain.instance, ()->{
             if(player.isSneaking()) return;
             stopEverything(player, gun);
-            AnimationCommands.startIdle(player, gun.getAnimationID());
+            AnimationCommands.startIdle(player, gun.getGunId());
         }, scopeOutTime);
     }
 
@@ -157,35 +155,35 @@ public class AnimationManager {
     }
 
     private static void stopEverything(Player player, Gun gun){
-        AnimationCommands.stopIdle(player, gun.getAnimationID());
-        AnimationCommands.stopShooting(player, gun.getAnimationID());
-        AnimationCommands.stopInspecting(player, gun.getAnimationID());
-        AnimationCommands.stopReloading(player, gun.getAnimationID());
-        AnimationCommands.stopScopeIn(player, gun.getAnimationID());
-        AnimationCommands.stopScopeOut(player, gun.getAnimationID());
-        AnimationCommands.stopScopeIdle(player, gun.getAnimationID());
-        AnimationCommands.stopScopeShoot(player, gun.getAnimationID());
+        AnimationCommands.stopIdle(player, gun.getGunId());
+        AnimationCommands.stopShooting(player, gun.getGunId());
+        AnimationCommands.stopInspecting(player, gun.getGunId());
+        AnimationCommands.stopReloading(player, gun.getGunId());
+        AnimationCommands.stopScopeIn(player, gun.getGunId());
+        AnimationCommands.stopScopeOut(player, gun.getGunId());
+        AnimationCommands.stopScopeIdle(player, gun.getGunId());
+        AnimationCommands.stopScopeShoot(player, gun.getGunId());
     }
 
     private static void stopCurrent(Player player, Gun gun){
         switch (playerAnimationMap.get(player.getUniqueId())){
             case IDLE -> {
-                AnimationCommands.stopIdle(player, gun.getAnimationID());
-                AnimationCommands.stopScopeIdle(player, gun.getAnimationID());
+                AnimationCommands.stopIdle(player, gun.getGunId());
+                AnimationCommands.stopScopeIdle(player, gun.getGunId());
             }
             case SHOOTING -> {
-                AnimationCommands.stopShooting(player, gun.getAnimationID());
-                AnimationCommands.stopScopeShoot(player, gun.getAnimationID());
+                AnimationCommands.stopShooting(player, gun.getGunId());
+                AnimationCommands.stopScopeShoot(player, gun.getGunId());
             }
             case INSPECTING -> {
-                AnimationCommands.stopInspecting(player, gun.getAnimationID());
+                AnimationCommands.stopInspecting(player, gun.getGunId());
             }
             case RELOADING -> {
-                AnimationCommands.stopReloading(player, gun.getAnimationID());
+                AnimationCommands.stopReloading(player, gun.getGunId());
             }
         }
-        AnimationCommands.stopScopeIn(player, gun.getAnimationID());
-        AnimationCommands.stopScopeOut(player, gun.getAnimationID());
+        AnimationCommands.stopScopeIn(player, gun.getGunId());
+        AnimationCommands.stopScopeOut(player, gun.getGunId());
     }
 
 

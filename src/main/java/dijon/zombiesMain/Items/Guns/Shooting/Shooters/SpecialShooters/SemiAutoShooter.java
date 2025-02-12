@@ -1,18 +1,15 @@
-package dijon.zombiesMain.Shooting.Shooters.SpecialShooters;
+package dijon.zombiesMain.Items.Guns.Shooting.Shooters.SpecialShooters;
 
 import dijon.zombiesMain.Animation.AnimationManager;
 import dijon.zombiesMain.Data.GameManager;
-import dijon.zombiesMain.Data.Status;
-import dijon.zombiesMain.Shooting.Guns.Gun;
-import dijon.zombiesMain.Shooting.Shooters.ShooterRunnable;
-import dijon.zombiesMain.Shooting.ShootingManager;
+import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
 import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.entity.Player;
 
 public class SemiAutoShooter extends ShooterRunnable {
 
-    public SemiAutoShooter(ZombiesMain plugin, GameManager gamemanager, ShootingManager shootingManager, Player p, Gun gun) {
-        super(plugin, gamemanager, shootingManager, p, gun);
+    public SemiAutoShooter(ZombiesMain plugin, GameManager gamemanager, Player p, Gun gun) {
+        super(plugin, gamemanager, p, gun);
     }
 
     @Override
@@ -29,7 +26,7 @@ public class SemiAutoShooter extends ShooterRunnable {
 
         holdTimer--;
         if(holdTimer <= 0){
-            shootingManager.cancelShooting(p.getUniqueId());
+            gunReference.cancelShooting();
         }
     }
 

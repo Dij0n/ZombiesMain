@@ -1,7 +1,7 @@
 package dijon.zombiesMain.HUD;
 
 import dijon.zombiesMain.Data.GameManager;
-import dijon.zombiesMain.Shooting.Guns.Gun;
+import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
 import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;

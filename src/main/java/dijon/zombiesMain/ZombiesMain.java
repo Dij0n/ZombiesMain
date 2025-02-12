@@ -6,7 +6,7 @@ import dijon.zombiesMain.Commands.givegunTC;
 import dijon.zombiesMain.Data.GameManager;
 import dijon.zombiesMain.Data.Players.PlayerJoinEventHandler;
 import dijon.zombiesMain.HUD.HUDDisplay;
-import dijon.zombiesMain.Shooting.Guns.BaseGuns.BaseGuns;
+import dijon.zombiesMain.Items.ItemFactory;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -19,8 +19,7 @@ public final class ZombiesMain extends JavaPlugin {
         instance = this;
         GameManager.instance = new GameManager(this); //Temporary for single games
 
-        BaseGuns.initializeGunList();
-        BaseGuns.initializeItemStacks();
+        ItemFactory.initializeGunList();
 
         Bukkit.getPluginManager().registerEvents(new PlayerJoinEventHandler(), this);
 
@@ -38,4 +37,7 @@ public final class ZombiesMain extends JavaPlugin {
     public void onDisable() {
         // Plugin shutdown logic
     }
+
+    //TODO:
+    //Clean up Listener Placement
 }

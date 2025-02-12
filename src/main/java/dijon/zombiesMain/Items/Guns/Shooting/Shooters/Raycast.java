@@ -1,4 +1,4 @@
-package dijon.zombiesMain.Shooting.Shooters;
+package dijon.zombiesMain.Items.Guns.Shooting.Shooters;
 
 import dijon.zombiesMain.Entities.HitMarker;
 import org.bukkit.Location;

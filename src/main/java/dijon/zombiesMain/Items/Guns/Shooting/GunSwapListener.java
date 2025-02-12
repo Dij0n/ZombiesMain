@@ -1,13 +1,12 @@
-package dijon.zombiesMain.Shooting.Guns;
+package dijon.zombiesMain.Items.Guns.Shooting;
 
 import dijon.zombiesMain.Animation.AnimationManager;
 import dijon.zombiesMain.Data.GameManager;
 import dijon.zombiesMain.Data.Keys;
 import dijon.zombiesMain.Data.Status;
-import dijon.zombiesMain.Shooting.Guns.BaseGuns.BaseGuns;
+import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
 import dijon.zombiesMain.Templates.BasicListener;
 import dijon.zombiesMain.ZombiesMain;
-import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.player.PlayerItemHeldEvent;
@@ -25,7 +24,9 @@ public class GunSwapListener extends BasicListener {
     public void onGunSwapTo(PlayerItemHeldEvent e) {
 
         gameManager.getPlayerDataManager().setStatus(e.getPlayer(), Status.IDLE);
-        gameManager.getShootingManager().cancelShooting(e.getPlayer().getUniqueId());
+        if(gameManager.getPlayerDataManager().getCurrentlyEquipped(e.getPlayer()) != null){
+            gameManager.getPlayerDataManager().getCurrentlyEquipped(e.getPlayer()).cancelShooting();
+        }
 
         ItemStack item = e.getPlayer().getInventory().getItem(e.getNewSlot());
 

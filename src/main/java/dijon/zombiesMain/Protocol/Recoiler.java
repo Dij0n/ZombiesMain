@@ -4,7 +4,7 @@ import com.comphenix.protocol.PacketType;
 import com.comphenix.protocol.ProtocolLibrary;
 import com.comphenix.protocol.events.PacketContainer;
 import com.comphenix.protocol.wrappers.WrappedAttribute;
-import dijon.zombiesMain.Shooting.Guns.Gun;
+import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
 import org.bukkit.entity.Player;
 
 import java.util.Collections;

@@ -1,22 +1,29 @@
-package dijon.zombiesMain.Shooting.Guns;
+package dijon.zombiesMain.Items.Guns.BaseGuns;
 
+import dijon.zombiesMain.Animation.AnimationManager;
+import dijon.zombiesMain.Data.GameManager;
 import dijon.zombiesMain.Data.Keys;
-import dijon.zombiesMain.Shooting.Guns.BaseGuns.AnimationTime;
-import dijon.zombiesMain.Shooting.Guns.BaseGuns.BaseGuns;
-import org.bukkit.Color;
-import org.bukkit.Location;
-import org.bukkit.Particle;
-import org.bukkit.Sound;
+import dijon.zombiesMain.Data.Status;
+import dijon.zombiesMain.Items.CustomItem;
+import dijon.zombiesMain.Items.ItemFactory;
+import dijon.zombiesMain.Items.Guns.Shooting.Shooters.SpecialShooters.ShooterRunnable;
+import dijon.zombiesMain.Items.Guns.Shooting.Shooters.SpecialShooters.SemiAutoShooter;
+import dijon.zombiesMain.ZombiesMain;
+import net.kyori.adventure.text.Component;
+import org.bukkit.*;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.Vector;
 
 import java.util.Random;
 
-public class Gun {
+public abstract class Gun extends CustomItem {
 
-    String gunId;
+    Player p = null;
+
+    public String gunId;
     public int maxReserveAmmo;
     public int maxClipAmmo;
     public int reserveAmmo;
@@ -31,44 +38,11 @@ public class Gun {
     public Sound sound;
     public Particle particle;
     public Particle.DustOptions dust;
-    public String animationID;
 
-    public Gun(String gunId, int maxReserveAmmo, int maxClipAmmo, double damage, double firePerSecond, AnimationTime animationTime, double bloomAngle, int raysPerShot, int maximumRange, boolean semiAuto, Sound sound, Particle particle, Particle.DustOptions dust, String animationID) {
-        this.gunId = gunId;
-        this.maxReserveAmmo = maxReserveAmmo;
-        this.maxClipAmmo = maxClipAmmo;
-        this.reserveAmmo = maxReserveAmmo;
-        this.clipAmmo = maxClipAmmo;
-        this.damage = damage;
-        this.firePerSecond = firePerSecond;
-        this.animationTime = animationTime;
-        this.bloomAngle = bloomAngle;
-        this.raysPerShot = raysPerShot;
-        this.maximumRange = maximumRange;
-        this.semiAuto = semiAuto;
-        this.sound = sound;
-        this.particle = particle;
-        this.dust = dust;
-        this.animationID = animationID;
-    }
+    public ShooterRunnable currentRunnable = null;
 
-    public Gun(Gun gun){ //Cloning
-        this.gunId = gun.gunId;
-        this.maxReserveAmmo = gun.maxReserveAmmo;
-        this.maxClipAmmo = gun.maxClipAmmo;
-        this.reserveAmmo = gun.maxReserveAmmo;
-        this.clipAmmo = gun.maxClipAmmo;
-        this.damage = gun.damage;
-        this.firePerSecond = gun.firePerSecond;
-        this.animationTime = gun.animationTime;
-        this.bloomAngle = gun.bloomAngle;
-        this.raysPerShot = gun.raysPerShot;
-        this.maximumRange = gun.maximumRange;
-        this.semiAuto = gun.semiAuto;
-        this.sound = gun.sound;
-        this.particle = gun.particle;
-        this.dust = gun.dust;
-        this.animationID = gun.animationID;
+    public Gun(){
+
     }
 
     //----------------------------
@@ -98,10 +72,76 @@ public class Gun {
     }
 
     //----------------------------
+    //-------SHOOTING------------
+    //----------------------------
+
+
+    public void startOrContinueShooting(){
+        refreshHolder();
+        addHolder(p);
+    }
+
+    public void cancelShooting(){
+        if(currentRunnable != null){
+            currentRunnable.fullCancel();
+        }
+        currentRunnable = null;
+    }
+
+    public void makeRunnableNull(){
+        currentRunnable = null;
+    }
+
+    public void refreshHolder(){
+        if(currentRunnable == null) return;
+        currentRunnable.refresh();
+    }
+
+    public void addHolder(Player p){
+        if(currentRunnable != null) return;
+
+        //TEMP
+        if(semiAuto){
+            currentRunnable = new SemiAutoShooter(ZombiesMain.instance, GameManager.instance, p, this);
+        }else{
+            currentRunnable = new ShooterRunnable(ZombiesMain.instance, GameManager.instance, p, this);
+        }
+    }
+
+    public void reloadAttempt(){
+
+        if(clipAmmo >= maxClipAmmo) return;
+        if(GameManager.instance.getPlayerDataManager().getStatus(p).equals(Status.RELOADING)) return;
+
+        long reloadTicks = (long) (animationTime.getReloadTime() * 20);
+        GameManager.instance.getPlayerDataManager().setStatus(p, Status.RELOADING);
+
+        //PRE-RELOAD EFFECTS
+
+        AnimationManager.startReloadAnimation(p, this);
+
+        //POST-RELOAD EFFECTS
+
+        Bukkit.getScheduler().runTaskLater(ZombiesMain.instance, () -> {
+
+            //Checks to make sure you're still holding this gun
+            if(GameManager.instance.getPlayerDataManager().getCurrentlyEquipped(p) == null) return;
+            if(!GameManager.instance.getPlayerDataManager().getCurrentlyEquipped(p).getGunId().equals(gunId)) return;
+
+            p.playSound(p, Sound.BLOCK_WOODEN_TRAPDOOR_OPEN, 10, 0.75f);
+            GameManager.instance.getPlayerDataManager().setStatus(p, Status.IDLE);
+            reload();
+            AnimationManager.startIdleAnimation(p, this);
+        }, reloadTicks);
+
+
+    }
+
+    //----------------------------
     //---GETTER AND SETTERS-------
     //----------------------------
 
-    //"Fuck lombok im awesome" - an insane man
+    //"Fuck lombok im awesome"
 
     public String getGunId() {
         return gunId;
@@ -148,8 +188,8 @@ public class Gun {
     public Particle.DustOptions getDust() {
         return dust;
     }
-    public String getAnimationID(){
-        return animationID;
+    public Player getPlayer(){
+        return p;
     }
 
     public void setClipAmmo(int clipAmmo) {
@@ -157,6 +197,9 @@ public class Gun {
     }
     public void setReserveAmmo(int reserveAmmo) {
         this.reserveAmmo = reserveAmmo;
+    }
+    public void setPlayer(Player player){
+        p = player;
     }
 
     //----------------------------
@@ -179,16 +222,13 @@ public class Gun {
 
         return new Particle.DustOptions(Color.fromRGB(red, green, blue), 0.5f);
     }
-
     private int randomVariation(int variation) {
         Random random = new Random();
         return random.nextInt(variation * 2 + 1) - variation;
     }
-
     private int clamp(int value, int min, int max) {
         return Math.max(min, Math.min(max, value));
     }
-
     public Location getGunSmokeLocation(Player p){
         //---Vector magic to place the muzzle smoke---
         Vector playerDirectionYZeroed = p.getEyeLocation().getDirection().setY(0);
@@ -215,15 +255,29 @@ public class Gun {
 
         String gunID = itemStack.getPersistentDataContainer().get(Keys.GUN.key(), PersistentDataType.STRING);
 
-        Gun gun = new Gun(BaseGuns.getGunByID(gunID).getGun());
+        Gun gun = (Gun) ItemFactory.getNewItemInstanceByID(gunID);
 
         gun.setClipAmmo(itemStack.getPersistentDataContainer().get(Keys.CLIP.key(), PersistentDataType.INTEGER).intValue());
         gun.setReserveAmmo(itemStack.getPersistentDataContainer().get(Keys.RESERVE.key(), PersistentDataType.INTEGER).intValue());
 
-//        Bukkit.getLogger().info("Grabbing Clip: " + itemStack.getPersistentDataContainer().get(Keys.CLIP.key(), PersistentDataType.INTEGER).intValue());
-//        Bukkit.getLogger().info("Grabbing Resv: " + itemStack.getPersistentDataContainer().get(Keys.RESERVE.key(), PersistentDataType.INTEGER).intValue());
-
         return gun;
+    }
+
+    @Override
+    public ItemStack buildItemStack(){
+        ItemStack itemStack = new ItemStack(Material.BLAZE_ROD);
+        ItemMeta meta = itemStack.getItemMeta();
+        meta.getPersistentDataContainer().set(Keys.GUN.key(), PersistentDataType.STRING, this.getGunId());
+        meta.getPersistentDataContainer().set(Keys.CLIP.key(), PersistentDataType.INTEGER, this.getClipAmmo());
+        meta.getPersistentDataContainer().set(Keys.RESERVE.key(), PersistentDataType.INTEGER, this.getReserveAmmo());
+        meta.displayName(Component.text(this.getGunId().toUpperCase()));
+        itemStack.setItemMeta(meta);
+        return itemStack;
+    }
+
+    @Override
+    public String getID(){
+        return this.gunId;
     }
 
 }

@@ -1,7 +1,7 @@
 package dijon.zombiesMain.Data.Players;
 
 import dijon.zombiesMain.Data.Status;
-import dijon.zombiesMain.Shooting.Guns.Gun;
+import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
 
 import java.util.UUID;
 

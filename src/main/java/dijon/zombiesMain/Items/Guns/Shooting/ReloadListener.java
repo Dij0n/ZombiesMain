@@ -1,7 +1,7 @@
-package dijon.zombiesMain.Shooting;
+package dijon.zombiesMain.Items.Guns.Shooting;
 
 import dijon.zombiesMain.Data.GameManager;
-import dijon.zombiesMain.Shooting.Guns.Gun;
+import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
 import dijon.zombiesMain.Templates.BasicListener;
 import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.entity.Player;
@@ -20,7 +20,7 @@ public class ReloadListener extends BasicListener {
 
         if(Gun.isGun(e.getOffHandItem()) && gameManager.getPlayerDataManager().getCurrentlyEquipped(p) != null){
 
-            gameManager.getShootingManager().reloadAttempt(p);
+            gameManager.getPlayerDataManager().getCurrentlyEquipped(p).reloadAttempt();
 
             e.setCancelled(true);
         }

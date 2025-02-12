@@ -1,16 +1,15 @@
-package dijon.zombiesMain.Shooting;
+package dijon.zombiesMain.Items.Guns.Shooting;
 
 import dijon.zombiesMain.Animation.AnimationManager;
 import dijon.zombiesMain.Animation.AnimationStatus;
 import dijon.zombiesMain.Data.GameManager;
-import dijon.zombiesMain.Shooting.Guns.Gun;
+import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
 import dijon.zombiesMain.Templates.BasicListener;
 import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerDropItemEvent;
-import org.bukkit.event.player.PlayerSwapHandItemsEvent;
 
 public class InspectListener extends BasicListener {
 
