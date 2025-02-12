@@ -12,49 +12,84 @@ import java.util.HashMap;
 
 public enum BaseGuns {
 
-    SMG(new Gun(
-            "smg",
-            300,
-            30,
-            2,
-            15,
-            1,
-            Math.PI/30,
-            1,
-            30,
-            Sound.BLOCK_CHAIN_HIT,
-            Particle.DUST,
-            new Particle.DustOptions(Color.RED, 1.0F),
-            "ak19"
-            )),
-    RIFLE(new Gun(
-            "rifle",
-            120,
+    COLT(new Gun(
+            "colt",
+            999,
             20,
             5,
             15,
-            2,
+            AnimationTime.COLT,
             Math.PI/90,
             1,
             60,
+            true,
             Sound.ENTITY_FIREWORK_ROCKET_BLAST,
             Particle.DUST,
-            new Particle.DustOptions(Color.BLUE, 1.0F),
+            new Particle.DustOptions(Color.GRAY, 1.0F),
             "colt"
     )),
-    SHOTGUN(new Gun(
-            "shotgun",
-            70,
-            6,
-            10,
-            2,
-            2,
-            Math.PI/10,
+    AK19(new Gun(
+            "ak19",
+            999,
+            20,
             5,
             15,
-            Sound.ENTITY_GENERIC_EXPLODE,
+            AnimationTime.AK19,
+            Math.PI/90,
+            1,
+            60,
+            false,
+            Sound.ENTITY_FIREWORK_ROCKET_BLAST,
             Particle.DUST,
-            new Particle.DustOptions(Color.GREEN, 1.0F),
+            new Particle.DustOptions(Color.GRAY, 1.0F),
+            "ak19"
+            )),
+    OLYMPIA(new Gun(
+            "olympia",
+            999,
+            20,
+            5,
+            3,
+            AnimationTime.OLYMPIA,
+            Math.PI/90,
+            5,
+            60,
+            true,
+            Sound.ENTITY_FIREWORK_ROCKET_BLAST,
+            Particle.DUST,
+            new Particle.DustOptions(Color.GRAY, 1.0F),
+            "olympia"
+    )),
+    REVOLVER(new Gun(
+            "revolver",
+            999,
+            20,
+            5,
+            15,
+            AnimationTime.REVOLVER,
+            Math.PI/90,
+            1,
+            60,
+            true,
+            Sound.ENTITY_FIREWORK_ROCKET_BLAST,
+            Particle.DUST,
+            new Particle.DustOptions(Color.GRAY, 1.0F),
+            "revolver"
+    )),
+    RAYGUN(new Gun(
+            "raygun",
+            999,
+            20,
+            5,
+            5,
+            AnimationTime.RAYGUN,
+            Math.PI/90,
+            1,
+            60,
+            false,
+            Sound.ENTITY_FIREWORK_ROCKET_BLAST,
+            Particle.DUST,
+            new Particle.DustOptions(Color.GRAY, 1.0F),
             "raygun"
     ));
 
@@ -79,20 +114,24 @@ public enum BaseGuns {
     }
 
     public static void initializeGunList(){
-        gunList.put("smg", SMG);
-        gunList.put("rifle", RIFLE);
-        gunList.put("shotgun", SHOTGUN);
-
+        gunList.put("ak19", AK19);
+        gunList.put("colt", COLT);
+        gunList.put("olympia", OLYMPIA);
+        gunList.put("revolver", REVOLVER);
+        gunList.put("raygun", RAYGUN);
     }
 
     public static void initializeItemStacks(){
-        SMG.setBaseGunItemStack(GunItemStackBuilder.smgBuilder());
-        RIFLE.setBaseGunItemStack(GunItemStackBuilder.rifleBuilder());
-        SHOTGUN.setBaseGunItemStack(GunItemStackBuilder.shotgunBuilder());
+        AK19.setBaseGunItemStack(GunItemStackBuilder.ak19Builder());
+        COLT.setBaseGunItemStack(GunItemStackBuilder.coltBuilder());
+        OLYMPIA.setBaseGunItemStack(GunItemStackBuilder.olympiaBuilder());
+        REVOLVER.setBaseGunItemStack(GunItemStackBuilder.revolverBuilder());
+        RAYGUN.setBaseGunItemStack(GunItemStackBuilder.raygunBuilder());
+
     }
 
     public static BaseGuns getGunByID(String id){
-        return gunList.getOrDefault(id, SMG);
+        return gunList.getOrDefault(id, COLT);
     }
     public static Collection<BaseGuns> getGunList(){
         return gunList.values();

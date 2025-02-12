@@ -1,5 +1,6 @@
 package dijon.zombiesMain.Data.Players;
 
+import dijon.zombiesMain.Animation.AnimationManager;
 import dijon.zombiesMain.Data.GameManager;
 import org.bukkit.Material;
 import org.bukkit.entity.EntityType;
@@ -7,6 +8,7 @@ import org.bukkit.entity.ItemDisplay;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Transformation;
 import org.joml.AxisAngle4f;
@@ -30,6 +32,13 @@ public class PlayerJoinEventHandler implements Listener {
 //
 //        event.getPlayer().addPassenger(itemDisplay);
 
+    }
+
+    @EventHandler
+    public void onPlayerLeave(PlayerQuitEvent e){
+        if(GameManager.instance.getPlayerDataManager().getCurrentlyEquipped(e.getPlayer()) == null) return;
+
+        AnimationManager.removeRig(e.getPlayer(), GameManager.instance.getPlayerDataManager().getCurrentlyEquipped(e.getPlayer()));
     }
 
 }

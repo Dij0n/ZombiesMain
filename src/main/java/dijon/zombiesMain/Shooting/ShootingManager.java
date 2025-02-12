@@ -5,6 +5,7 @@ import dijon.zombiesMain.Data.GameManager;
 import dijon.zombiesMain.Data.Status;
 import dijon.zombiesMain.Shooting.Guns.Gun;
 import dijon.zombiesMain.Shooting.Shooters.ShooterRunnable;
+import dijon.zombiesMain.Shooting.Shooters.SpecialShooters.SemiAutoShooter;
 import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
@@ -14,6 +15,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.HashMap;
+import java.util.Set;
 import java.util.UUID;
 
 public class ShootingManager {
@@ -55,7 +57,12 @@ public class ShootingManager {
 
     public void addHolder(Player p, Gun currentlyEquipped){
         if(holdMap.containsKey(p.getUniqueId())) return;
-        holdMap.put(p.getUniqueId(), new ShooterRunnable(plugin, gameManager, this, p, currentlyEquipped));
+
+        if(currentlyEquipped.isSemiAuto()){
+            holdMap.put(p.getUniqueId(), new SemiAutoShooter(plugin, gameManager, this, p, currentlyEquipped));
+        }else{
+            holdMap.put(p.getUniqueId(), new ShooterRunnable(plugin, gameManager, this, p, currentlyEquipped));
+        }
     }
 
     public void cancelShooting(UUID uuid){
@@ -78,7 +85,7 @@ public class ShootingManager {
         if(gun.getClipAmmo() >= gun.getMaxClipAmmo()) return;
         if(gameManager.getPlayerDataManager().getStatus(p).equals(Status.RELOADING)) return;
 
-        long reloadTicks = (long) (gun.getReloadTime() * 20);
+        long reloadTicks = (long) (gun.getAnimationTimes().getReloadTime() * 20);
 
         gameManager.getPlayerDataManager().setStatus(p, Status.RELOADING);
 
@@ -89,6 +96,11 @@ public class ShootingManager {
         //POST-RELOAD EFFECTS
 
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
+
+            //Checks to make sure you're still holding the gun
+            if(GameManager.instance.getPlayerDataManager().getCurrentlyEquipped(p) == null) return;
+            if(!GameManager.instance.getPlayerDataManager().getCurrentlyEquipped(p).getGunId().equals(gun.getGunId())) return;
+
             p.playSound(p, Sound.BLOCK_WOODEN_TRAPDOOR_OPEN, 10, 0.75f);
             gameManager.getPlayerDataManager().setStatus(p, Status.IDLE);
             gun.reload();

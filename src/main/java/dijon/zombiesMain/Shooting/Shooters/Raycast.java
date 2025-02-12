@@ -1,5 +1,6 @@
 package dijon.zombiesMain.Shooting.Shooters;
 
+import dijon.zombiesMain.Entities.HitMarker;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Particle;
@@ -106,6 +107,7 @@ public class Raycast {
             }
             if(entityCheck()){
                 target = TargetType.ENTITY; //Entities have a higher priority, and so are checked last
+                HitMarker.newHitMarker(p);
             }
             finalLoc = initialLoc;
         }

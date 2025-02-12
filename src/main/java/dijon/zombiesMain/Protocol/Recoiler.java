@@ -35,19 +35,19 @@ public class Recoiler {
     }
 
     public void zoomOut(){
-        ProtocolLibrary.getProtocolManager().sendServerPacket(p, zoomOutPacket);
+        //ProtocolLibrary.getProtocolManager().sendServerPacket(p, zoomOutPacket);
     }
 
     public void normalZoom(){
-        ProtocolLibrary.getProtocolManager().sendServerPacket(p, zoomInPacket);
+        //ProtocolLibrary.getProtocolManager().sendServerPacket(p, zoomInPacket);
     }
 
     public void normalZoomADS(){
-        ProtocolLibrary.getProtocolManager().sendServerPacket(p, adsPacket);
+        //ProtocolLibrary.getProtocolManager().sendServerPacket(p, adsPacket);
     }
 
     public void zoomOutADS(){
-        ProtocolLibrary.getProtocolManager().sendServerPacket(p, adsZoomOutPacket);
+        //ProtocolLibrary.getProtocolManager().sendServerPacket(p, adsZoomOutPacket);
     }
 
 

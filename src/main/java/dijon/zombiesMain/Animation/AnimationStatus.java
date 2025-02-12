@@ -7,7 +7,11 @@ public enum AnimationStatus {
     RUNNING,
     SHOOTING,
     RELOADING,
-    INSPECTING;
+    INSPECTING,
+    SCOPE_IN,
+    SCOPE_OUT,
+    SCOPE_IDLE,
+    SCOPE_SHOOT;
 
 
 

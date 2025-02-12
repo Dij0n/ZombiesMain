@@ -8,8 +8,6 @@ public class AnimationCommands {
 
     //For your copy/paste pleasure:
 
-    //
-
     public static void summonRig(Player player, String gun){
         Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "execute at " + player.getName() + " run function animated_java:" + gun + "/summon {args:{}}");
     }
@@ -48,6 +46,46 @@ public class AnimationCommands {
 
     public static void stopReloading(Player player, String gun){
         Bukkit.dispatchCommand(Bukkit.getConsoleSender(), getStarter(player, gun) + "function animated_java:" + gun + "/animations/reload/stop");
+    }
+
+    public static void startScopeIn(Player player, String gun){
+        Bukkit.dispatchCommand(Bukkit.getConsoleSender(), getStarter(player, gun) + "function animated_java:" + gun + "/animations/scopein/play");
+    }
+
+    public static void stopScopeIn(Player player, String gun){
+        Bukkit.dispatchCommand(Bukkit.getConsoleSender(), getStarter(player, gun) + "function animated_java:" + gun + "/animations/scopein/stop");
+    }
+
+    public static void startScopeOut(Player player, String gun){
+        Bukkit.dispatchCommand(Bukkit.getConsoleSender(), getStarter(player, gun) + "function animated_java:" + gun + "/animations/scopeout/play");
+    }
+
+    public static void stopScopeOut(Player player, String gun){
+        Bukkit.dispatchCommand(Bukkit.getConsoleSender(), getStarter(player, gun) + "function animated_java:" + gun + "/animations/scopeout/stop");
+    }
+
+    public static void startScopeIdle(Player player, String gun){
+        Bukkit.dispatchCommand(Bukkit.getConsoleSender(), getStarter(player, gun) + "function animated_java:" + gun + "/animations/scopeidle/play");
+    }
+
+    public static void stopScopeIdle(Player player, String gun){
+        Bukkit.dispatchCommand(Bukkit.getConsoleSender(), getStarter(player, gun) + "function animated_java:" + gun + "/animations/scopeidle/stop");
+    }
+
+    public static void startScopeShoot(Player player, String gun){
+        Bukkit.dispatchCommand(Bukkit.getConsoleSender(), getStarter(player, gun) + "function animated_java:" + gun + "/animations/scopeshoot/play");
+    }
+
+    public static void stopScopeShoot(Player player, String gun){
+        Bukkit.dispatchCommand(Bukkit.getConsoleSender(), getStarter(player, gun) + "function animated_java:" + gun + "/animations/scopeshoot/stop");
+    }
+
+    public static void startUnHolster(Player player, String gun){
+        Bukkit.dispatchCommand(Bukkit.getConsoleSender(), getStarter(player, gun) + "function animated_java:" + gun + "/animations/unholster/play");
+    }
+
+    public static void stopUnHolster(Player player, String gun){
+        Bukkit.dispatchCommand(Bukkit.getConsoleSender(), getStarter(player, gun) + "function animated_java:" + gun + "/animations/unholster/stop");
     }
 
 

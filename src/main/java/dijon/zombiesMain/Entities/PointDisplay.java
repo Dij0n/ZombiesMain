@@ -39,6 +39,8 @@ public class PointDisplay {
         textDisplay.setBillboard(Display.Billboard.CENTER);
         textDisplay.setTextOpacity((byte) 255);
         textDisplay.setVisibleByDefault(false);
+        textDisplay.setInterpolationDuration(1);
+        textDisplay.setInterpolationDelay(0);
         p.showEntity(plugin, textDisplay);
         textDisplay.setShadowed(true);
 

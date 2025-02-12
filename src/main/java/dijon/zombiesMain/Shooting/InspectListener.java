@@ -24,17 +24,21 @@ public class InspectListener extends BasicListener {
 
         if(Gun.isGun(e.getItemDrop().getItemStack()) && gameManager.getPlayerDataManager().getCurrentlyEquipped(p) != null){
 
+            e.setCancelled(true);
+
+            Gun gun = Gun.getGunOffItemStack(e.getItemDrop().getItemStack());
+            long inspectTicks = (long) (gun.getAnimationTimes().getInspectTime() * 20);
+
             if(AnimationManager.getCurrentAnimationStatus(e.getPlayer()).equals(AnimationStatus.INSPECTING)) return;
 
-            AnimationManager.startInspectAnimation(e.getPlayer(), Gun.getGunOffItemStack(e.getItemDrop().getItemStack()));
+            AnimationManager.startInspectAnimation(e.getPlayer(), gun);
 
             Bukkit.getScheduler().runTaskLater(ZombiesMain.instance, ()->{
                 if(AnimationManager.getCurrentAnimationStatus(e.getPlayer()).equals(AnimationStatus.INSPECTING)){
-                    AnimationManager.startIdleAnimation(e.getPlayer(), Gun.getGunOffItemStack(e.getItemDrop().getItemStack()));
+                    AnimationManager.startIdleAnimation(e.getPlayer(), gun);
                 }
-            }, 80);
+            }, inspectTicks);
 
-            e.setCancelled(true);
         }
     }
 

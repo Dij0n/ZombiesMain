@@ -1,6 +1,7 @@
 package dijon.zombiesMain.Shooting.Shooters;
 
 import dijon.zombiesMain.Animation.AnimationManager;
+import dijon.zombiesMain.Animation.AnimationStatus;
 import dijon.zombiesMain.Data.GameManager;
 import dijon.zombiesMain.Data.Status;
 import dijon.zombiesMain.Entities.PointDisplay;
@@ -20,16 +21,16 @@ import java.util.HashMap;
 
 public class ShooterRunnable extends BukkitRunnable {
 
-    GameManager gameManager;
+    public GameManager gameManager;
 
-    Gun gunReference;
-    ShootingManager shootingManager;
-    Player p;
-    double firePerSecond;
-    int ticksBetweenShots;
-    double holdTimer;
-    Recoiler recoiler;
-    ZombiesMain plugin;
+    public Gun gunReference;
+    public ShootingManager shootingManager;
+    public Player p;
+    public double firePerSecond;
+    public int ticksBetweenShots;
+    public double holdTimer;
+    public Recoiler recoiler;
+    public ZombiesMain plugin;
 
     int cooldownTimer = 0;
 
@@ -48,6 +49,7 @@ public class ShooterRunnable extends BukkitRunnable {
         ticksBetweenShots = (int) Math.ceil(20/firePerSecond);
         holdTimer = Math.max(ticksBetweenShots, 5);
 
+        AnimationManager.startShootingAnimation(p, gunReference);
         start();
     }
 
@@ -107,7 +109,9 @@ public class ShooterRunnable extends BukkitRunnable {
 
         processMultipleLivingEntitiesShot();
 
-        AnimationManager.startShootingAnimation(p, gunReference);
+        if(!(AnimationManager.getCurrentAnimationStatus(p).equals(AnimationStatus.SHOOTING) || AnimationManager.getCurrentAnimationStatus(p).equals(AnimationStatus.SCOPE_SHOOT))){
+            AnimationManager.startShootingAnimation(p, gunReference);
+        }
     }
 
     public void fireAllShots(){

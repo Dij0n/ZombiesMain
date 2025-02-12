@@ -1,6 +1,7 @@
 package dijon.zombiesMain.Shooting.Guns;
 
 import dijon.zombiesMain.Data.Keys;
+import dijon.zombiesMain.Shooting.Guns.BaseGuns.AnimationTime;
 import dijon.zombiesMain.Shooting.Guns.BaseGuns.BaseGuns;
 import org.bukkit.Color;
 import org.bukkit.Location;
@@ -22,16 +23,17 @@ public class Gun {
     public int clipAmmo;
     public double damage;
     public double firePerSecond;
-    public double reloadTime;
+    public AnimationTime animationTime;
     public double bloomAngle;
     public int raysPerShot;
     public int maximumRange;
+    public boolean semiAuto;
     public Sound sound;
     public Particle particle;
     public Particle.DustOptions dust;
     public String animationID;
 
-    public Gun(String gunId, int maxReserveAmmo, int maxClipAmmo, double damage, double firePerSecond, double reloadTime, double bloomAngle, int raysPerShot, int maximumRange, Sound sound, Particle particle, Particle.DustOptions dust, String animationID) {
+    public Gun(String gunId, int maxReserveAmmo, int maxClipAmmo, double damage, double firePerSecond, AnimationTime animationTime, double bloomAngle, int raysPerShot, int maximumRange, boolean semiAuto, Sound sound, Particle particle, Particle.DustOptions dust, String animationID) {
         this.gunId = gunId;
         this.maxReserveAmmo = maxReserveAmmo;
         this.maxClipAmmo = maxClipAmmo;
@@ -39,10 +41,11 @@ public class Gun {
         this.clipAmmo = maxClipAmmo;
         this.damage = damage;
         this.firePerSecond = firePerSecond;
-        this.reloadTime = reloadTime;
+        this.animationTime = animationTime;
         this.bloomAngle = bloomAngle;
         this.raysPerShot = raysPerShot;
         this.maximumRange = maximumRange;
+        this.semiAuto = semiAuto;
         this.sound = sound;
         this.particle = particle;
         this.dust = dust;
@@ -57,10 +60,11 @@ public class Gun {
         this.clipAmmo = gun.maxClipAmmo;
         this.damage = gun.damage;
         this.firePerSecond = gun.firePerSecond;
-        this.reloadTime = gun.reloadTime;
+        this.animationTime = gun.animationTime;
         this.bloomAngle = gun.bloomAngle;
         this.raysPerShot = gun.raysPerShot;
         this.maximumRange = gun.maximumRange;
+        this.semiAuto = gun.semiAuto;
         this.sound = gun.sound;
         this.particle = gun.particle;
         this.dust = gun.dust;
@@ -123,14 +127,17 @@ public class Gun {
     public double getFirePerSecond() {
         return firePerSecond;
     }
-    public double getReloadTime() {
-        return reloadTime;
+    public AnimationTime getAnimationTimes(){
+        return animationTime;
     }
     public int getMaximumRange(){
         return maximumRange;
     }
     public double getBloomAngle() {
         return bloomAngle;
+    }
+    public boolean isSemiAuto(){
+        return semiAuto;
     }
     public Sound getSound() {
         return sound;

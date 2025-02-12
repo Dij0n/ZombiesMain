@@ -8,27 +8,22 @@ import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.TextDisplay;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.bukkit.util.Transformation;
 import org.bukkit.util.Vector;
 
 public class PointRunnable extends BukkitRunnable {
 
     TextDisplay textDisplay;
-    ArmorStand marker;
+    //ArmorStand marker;
     byte opValue;
     Player p;
-    Location randomDirectionLoc;
+    Vector randomDirectionLoc;
+    Vector finalTranslation;
 
     public PointRunnable(ZombiesMain plugin, TextDisplay textDisplay, Player p){
         this.textDisplay = textDisplay;
         this.p = p;
-        randomDirectionLoc = textDisplay.getLocation().add(getRandomVector().multiply(1.2));
-
-        marker = (ArmorStand) textDisplay.getWorld().spawnEntity(getLerped(textDisplay.getLocation(), randomDirectionLoc), EntityType.ARMOR_STAND);
-        marker.setVisible(false);
-        marker.setSmall(true);
-        marker.setMarker(true);
-        marker.getAttribute(Attribute.GENERIC_SCALE).setBaseValue(1);
-        marker.addPassenger(textDisplay);
+        finalTranslation = getRandomVector().multiply(1.2);
 
         runTaskTimer(plugin, 0, 1);
     }
@@ -41,12 +36,20 @@ public class PointRunnable extends BukkitRunnable {
         opValue -= 10;
 
         textDisplay.setTextOpacity(opValue);
-        marker.removePassenger(textDisplay);
-        marker.teleport(getLerped(marker.getLocation(), randomDirectionLoc));
-        marker.addPassenger(textDisplay);
+        textDisplay.setInterpolationDuration(1);
+        textDisplay.setInterpolationDelay(0);
+
+        Transformation currentTransform = textDisplay.getTransformation();
+
+        Vector curToFinal = finalTranslation.clone().subtract(Vector.fromJOML(currentTransform.getTranslation()));
+
+        curToFinal.multiply(0.3);
+
+        currentTransform.getTranslation().set(currentTransform.getTranslation().add(curToFinal.toVector3f()));
+
+        textDisplay.setTransformation(currentTransform);
 
         if((opValue & 0xFF) <= 5){
-            marker.remove();
             textDisplay.remove();
             cancel();
         }
@@ -56,24 +59,15 @@ public class PointRunnable extends BukkitRunnable {
 
     public Vector getRandomVector(){
         //---Vector magic to get random launch angle---
-        Vector playerDirectionYZeroed = p.getEyeLocation().getDirection().setY(0);
-        playerDirectionYZeroed.rotateAroundY(Math.PI/2);
-        Vector playerLookPerpAxis = p.getEyeLocation().getDirection().crossProduct(playerDirectionYZeroed);
-        double random = Math.random();
-        random *= Math.PI/2;
-        Vector rotated = playerLookPerpAxis.rotateAroundAxis(p.getEyeLocation().getDirection(), random);
-        return rotated.normalize();
+        Vector line = new Vector(1, 0, 0);
+        Vector axis = new Vector(0, 0, 1);
+
+        double random = Math.random() * Math.PI/2;
+
+        line.rotateAroundAxis(axis, random);
+
+        return line;
         //---Vector magic to get random launch angle---
-    }
-
-    public Location getLerped(Location currentLoc, Location finalLoc){
-        Location finalCopy = finalLoc.clone();
-        Location currentCopy = currentLoc.clone();
-
-        Location curToFinal = finalCopy.subtract(currentCopy);
-        curToFinal.multiply(0.3);
-
-        return currentCopy.add(curToFinal);
     }
 
 }
