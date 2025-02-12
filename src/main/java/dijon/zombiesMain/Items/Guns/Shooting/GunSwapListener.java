@@ -1,7 +1,7 @@
 package dijon.zombiesMain.Items.Guns.Shooting;
 
 import dijon.zombiesMain.Animation.AnimationManager;
-import dijon.zombiesMain.Data.GameManager;
+import dijon.zombiesMain.Data.GlobalManager;
 import dijon.zombiesMain.Data.Keys;
 import dijon.zombiesMain.Data.Status;
 import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
@@ -16,33 +16,33 @@ import org.bukkit.persistence.PersistentDataType;
 
 public class GunSwapListener extends BasicListener {
 
-    public GunSwapListener(ZombiesMain plugin, GameManager gameManager) {
-        super(plugin, gameManager);
+    public GunSwapListener(ZombiesMain plugin, GlobalManager globalManager) {
+        super(plugin, globalManager);
     }
 
     @EventHandler(priority = EventPriority.HIGH)
     public void onGunSwapTo(PlayerItemHeldEvent e) {
 
-        gameManager.getPlayerDataManager().setStatus(e.getPlayer(), Status.IDLE);
-        if(gameManager.getPlayerDataManager().getCurrentlyEquipped(e.getPlayer()) != null){
-            gameManager.getPlayerDataManager().getCurrentlyEquipped(e.getPlayer()).cancelShooting();
+        globalManager.getPlayerDataManager().setStatus(e.getPlayer(), Status.IDLE);
+        if(globalManager.getPlayerDataManager().getCurrentlyEquipped(e.getPlayer()) != null){
+            globalManager.getPlayerDataManager().getCurrentlyEquipped(e.getPlayer()).cancelShooting();
         }
 
         ItemStack item = e.getPlayer().getInventory().getItem(e.getNewSlot());
 
         if (item == null){
-            gameManager.getPlayerDataManager().setCurrentlyEquipped(e.getPlayer(), null);
+            globalManager.getPlayerDataManager().setCurrentlyEquipped(e.getPlayer(), null);
             return;
         }
 
         if(!Gun.isGun(item)){
-            gameManager.getPlayerDataManager().setCurrentlyEquipped(e.getPlayer(), null);
+            globalManager.getPlayerDataManager().setCurrentlyEquipped(e.getPlayer(), null);
             return;
         }
 
         Gun gun = Gun.getGunOffItemStack(item);
 
-        gameManager.getPlayerDataManager().setCurrentlyEquipped(e.getPlayer(), gun);
+        globalManager.getPlayerDataManager().setCurrentlyEquipped(e.getPlayer(), gun);
 
         AnimationManager.summonRig(e.getPlayer(), gun);
     }
@@ -53,12 +53,12 @@ public class GunSwapListener extends BasicListener {
         ItemStack item = e.getPlayer().getInventory().getItem(e.getPreviousSlot());
 
         if (item == null) return;
-        if(gameManager.getPlayerDataManager().getCurrentlyEquipped(e.getPlayer()) == null) return;
+        if(globalManager.getPlayerDataManager().getCurrentlyEquipped(e.getPlayer()) == null) return;
 
         if(!Gun.isGun(item)) return;
 
-        int newClipAmmo = gameManager.getPlayerDataManager().getCurrentlyEquipped(e.getPlayer()).getClipAmmo();
-        int newReserveAmmo = gameManager.getPlayerDataManager().getCurrentlyEquipped(e.getPlayer()).getReserveAmmo();
+        int newClipAmmo = globalManager.getPlayerDataManager().getCurrentlyEquipped(e.getPlayer()).getClipAmmo();
+        int newReserveAmmo = globalManager.getPlayerDataManager().getCurrentlyEquipped(e.getPlayer()).getReserveAmmo();
 
         ItemMeta meta = item.getItemMeta();
         meta.getPersistentDataContainer().set(Keys.CLIP.key(), PersistentDataType.INTEGER, newClipAmmo);
@@ -66,7 +66,7 @@ public class GunSwapListener extends BasicListener {
 
         item.setItemMeta(meta);
 
-        AnimationManager.removeRig(e.getPlayer(), gameManager.getPlayerDataManager().getCurrentlyEquipped(e.getPlayer()));
+        AnimationManager.removeRig(e.getPlayer(), globalManager.getPlayerDataManager().getCurrentlyEquipped(e.getPlayer()));
 
     }
 

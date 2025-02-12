@@ -2,7 +2,7 @@ package dijon.zombiesMain.Items.Guns.Shooting;
 
 import dijon.zombiesMain.Animation.AnimationManager;
 import dijon.zombiesMain.Animation.AnimationStatus;
-import dijon.zombiesMain.Data.GameManager;
+import dijon.zombiesMain.Data.GlobalManager;
 import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
 import dijon.zombiesMain.Templates.BasicListener;
 import dijon.zombiesMain.ZombiesMain;
@@ -13,15 +13,15 @@ import org.bukkit.event.player.PlayerDropItemEvent;
 
 public class InspectListener extends BasicListener {
 
-    public InspectListener(ZombiesMain plugin, GameManager gameManager) {
-        super(plugin, gameManager);
+    public InspectListener(ZombiesMain plugin, GlobalManager globalManager) {
+        super(plugin, globalManager);
     }
 
     @EventHandler
     public void inspectKeyPress(PlayerDropItemEvent e){
         Player p = e.getPlayer();
 
-        if(Gun.isGun(e.getItemDrop().getItemStack()) && gameManager.getPlayerDataManager().getCurrentlyEquipped(p) != null){
+        if(Gun.isGun(e.getItemDrop().getItemStack()) && globalManager.getPlayerDataManager().getCurrentlyEquipped(p) != null){
 
             e.setCancelled(true);
 

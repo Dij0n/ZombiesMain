@@ -1,6 +1,6 @@
 package dijon.zombiesMain.Data.Players;
 
-import dijon.zombiesMain.Data.GameManager;
+import dijon.zombiesMain.Data.GlobalManager;
 import dijon.zombiesMain.Data.Status;
 import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
 import org.bukkit.entity.Player;
@@ -11,10 +11,10 @@ import java.util.UUID;
 public class PlayerDataManager {
 
     private final HashMap<UUID, PlayerData> playerList = new HashMap<>();
-    GameManager gameManager;
+    GlobalManager globalManager;
 
-    public PlayerDataManager(GameManager gameManager){
-        this.gameManager = gameManager;
+    public PlayerDataManager(GlobalManager globalManager){
+        this.globalManager = globalManager;
     }
 
     public void registerPlayer(UUID uuid) {

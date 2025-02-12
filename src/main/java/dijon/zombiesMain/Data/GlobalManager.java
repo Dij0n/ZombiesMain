@@ -1,14 +1,14 @@
 package dijon.zombiesMain.Data;
 
 import dijon.zombiesMain.Data.Players.PlayerDataManager;
-import dijon.zombiesMain.Items.CustomItemListener;
+import dijon.zombiesMain.Items.CustomItems.CustomItemListener;
 import dijon.zombiesMain.Items.Guns.Shooting.*;
 import dijon.zombiesMain.Items.Guns.Shooting.GunSwapListener;
 import dijon.zombiesMain.ZombiesMain;
 
-public class GameManager {
+public class GlobalManager {
 
-    public static GameManager instance; //Temporary for single games
+    public static GlobalManager instance;
     public ZombiesMain plugin;
 
     public PlayerDataManager playerDataManager;
@@ -19,7 +19,7 @@ public class GameManager {
     public ReloadListener reloadListener;
     public InspectListener inspectListener;
 
-    public GameManager(ZombiesMain plugin) {
+    public GlobalManager(ZombiesMain plugin) {
         instance = this;
         this.plugin = plugin;
 

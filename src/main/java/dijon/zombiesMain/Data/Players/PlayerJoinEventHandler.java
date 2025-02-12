@@ -1,18 +1,11 @@
 package dijon.zombiesMain.Data.Players;
 
 import dijon.zombiesMain.Animation.AnimationManager;
-import dijon.zombiesMain.Data.GameManager;
-import org.bukkit.Material;
-import org.bukkit.entity.EntityType;
-import org.bukkit.entity.ItemDisplay;
+import dijon.zombiesMain.Data.GlobalManager;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.inventory.ItemStack;
-import org.bukkit.util.Transformation;
-import org.joml.AxisAngle4f;
-import org.joml.Vector3f;
 
 public class PlayerJoinEventHandler implements Listener {
 
@@ -20,7 +13,7 @@ public class PlayerJoinEventHandler implements Listener {
 
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
-        GameManager.instance.getPlayerDataManager().registerPlayer(event.getPlayer().getUniqueId());
+        GlobalManager.instance.getPlayerDataManager().registerPlayer(event.getPlayer().getUniqueId());
 //        ItemDisplay itemDisplay = (ItemDisplay) event.getPlayer().getWorld().spawnEntity(event.getPlayer().getLocation(), EntityType.ITEM_DISPLAY);
 //
 //        Transformation transformation = new Transformation(new Vector3f(0,0,0), new AxisAngle4f(0,0,0,0), new Vector3f(1, 1, 1), new AxisAngle4f(0,0,0,0));
@@ -36,9 +29,9 @@ public class PlayerJoinEventHandler implements Listener {
 
     @EventHandler
     public void onPlayerLeave(PlayerQuitEvent e){
-        if(GameManager.instance.getPlayerDataManager().getCurrentlyEquipped(e.getPlayer()) == null) return;
+        if(GlobalManager.instance.getPlayerDataManager().getCurrentlyEquipped(e.getPlayer()) == null) return;
 
-        AnimationManager.removeRig(e.getPlayer(), GameManager.instance.getPlayerDataManager().getCurrentlyEquipped(e.getPlayer()));
+        AnimationManager.removeRig(e.getPlayer(), GlobalManager.instance.getPlayerDataManager().getCurrentlyEquipped(e.getPlayer()));
     }
 
 }

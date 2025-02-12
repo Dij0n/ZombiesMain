@@ -1,6 +1,6 @@
 package dijon.zombiesMain.Commands;
 
-import dijon.zombiesMain.Items.ItemFactory;
+import dijon.zombiesMain.Items.CustomItems.ItemManager;
 import net.kyori.adventure.text.Component;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -18,7 +18,7 @@ public class givegun implements CommandExecutor {
             player.sendMessage(Component.text("Incorrect usage! /givegun <gunID>"));
         }
 
-        ItemStack gun = ItemFactory.getItemStack(ItemFactory.getNewItemInstanceByID(strings[0]));
+        ItemStack gun = ItemManager.getItemStack(ItemManager.getNewItemInstanceByID(strings[0]));
 
         player.getInventory().addItem(gun);
         return true;

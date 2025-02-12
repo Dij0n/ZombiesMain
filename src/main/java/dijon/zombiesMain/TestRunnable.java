@@ -1,20 +1,12 @@
 package dijon.zombiesMain;
 
-import dijon.zombiesMain.Data.GameManager;
 import org.bukkit.Bukkit;
-import org.bukkit.Particle;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.bukkit.util.Transformation;
-import org.bukkit.util.Vector;
-import org.jetbrains.annotations.NotNull;
 import org.joml.Quaternionf;
-import org.joml.Vector3f;
-
-import java.util.concurrent.ConcurrentNavigableMap;
 
 public class TestRunnable extends BukkitRunnable {
     @Override

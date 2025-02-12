@@ -1,6 +1,6 @@
 package dijon.zombiesMain.Commands;
 
-import dijon.zombiesMain.Items.ItemFactory;
+import dijon.zombiesMain.Items.CustomItems.ItemManager;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
@@ -17,7 +17,7 @@ public class givegunTC implements TabCompleter {
         ArrayList<String> completions = new ArrayList<>();
 
         if (strings.length == 1) {
-            completions.addAll(ItemFactory.itemList.keySet());
+            completions.addAll(ItemManager.itemList.keySet());
         }
 
         return completions;

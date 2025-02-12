@@ -1,5 +1,6 @@
-package dijon.zombiesMain.Items;
+package dijon.zombiesMain.Items.CustomItems;
 
+import dijon.zombiesMain.Data.GlobalManager;
 import dijon.zombiesMain.Data.Keys;
 import dijon.zombiesMain.Items.Guns.*;
 import org.bukkit.inventory.ItemStack;
@@ -8,11 +9,12 @@ import org.bukkit.persistence.PersistentDataType;
 
 import java.util.HashMap;
 
-public class ItemFactory {
+public class ItemManager {
 
+    public GlobalManager globalManager;
     public static final HashMap<String, CustomItem> itemList = new HashMap<>();
 
-    public static void initializeGunList(){
+    public static void initializeItemList(){
         itemList.put("ak19", new Ak19());
         itemList.put("colt", new Colt());
         itemList.put("olympia", new Olympia());

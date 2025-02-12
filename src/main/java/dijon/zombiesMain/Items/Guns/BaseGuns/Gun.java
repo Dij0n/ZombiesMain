@@ -1,17 +1,21 @@
 package dijon.zombiesMain.Items.Guns.BaseGuns;
 
 import dijon.zombiesMain.Animation.AnimationManager;
-import dijon.zombiesMain.Data.GameManager;
+import dijon.zombiesMain.Data.GlobalManager;
 import dijon.zombiesMain.Data.Keys;
 import dijon.zombiesMain.Data.Status;
-import dijon.zombiesMain.Items.CustomItem;
-import dijon.zombiesMain.Items.ItemFactory;
+import dijon.zombiesMain.Items.CustomItems.CustomItem;
+import dijon.zombiesMain.Items.CustomItems.Interfaces.Clickable;
+import dijon.zombiesMain.Items.CustomItems.Interfaces.Crouchable;
+import dijon.zombiesMain.Items.CustomItems.ItemManager;
 import dijon.zombiesMain.Items.Guns.Shooting.Shooters.SpecialShooters.ShooterRunnable;
 import dijon.zombiesMain.Items.Guns.Shooting.Shooters.SpecialShooters.SemiAutoShooter;
 import dijon.zombiesMain.ZombiesMain;
 import net.kyori.adventure.text.Component;
 import org.bukkit.*;
 import org.bukkit.entity.Player;
+import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerToggleSneakEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
@@ -19,7 +23,7 @@ import org.bukkit.util.Vector;
 
 import java.util.Random;
 
-public abstract class Gun extends CustomItem {
+public abstract class Gun extends CustomItem implements Clickable, Crouchable {
 
     Player p = null;
 
@@ -102,19 +106,19 @@ public abstract class Gun extends CustomItem {
 
         //TEMP
         if(semiAuto){
-            currentRunnable = new SemiAutoShooter(ZombiesMain.instance, GameManager.instance, p, this);
+            currentRunnable = new SemiAutoShooter(ZombiesMain.instance, GlobalManager.instance, p, this);
         }else{
-            currentRunnable = new ShooterRunnable(ZombiesMain.instance, GameManager.instance, p, this);
+            currentRunnable = new ShooterRunnable(ZombiesMain.instance, GlobalManager.instance, p, this);
         }
     }
 
     public void reloadAttempt(){
 
         if(clipAmmo >= maxClipAmmo) return;
-        if(GameManager.instance.getPlayerDataManager().getStatus(p).equals(Status.RELOADING)) return;
+        if(GlobalManager.instance.getPlayerDataManager().getStatus(p).equals(Status.RELOADING)) return;
 
         long reloadTicks = (long) (animationTime.getReloadTime() * 20);
-        GameManager.instance.getPlayerDataManager().setStatus(p, Status.RELOADING);
+        GlobalManager.instance.getPlayerDataManager().setStatus(p, Status.RELOADING);
 
         //PRE-RELOAD EFFECTS
 
@@ -125,15 +129,39 @@ public abstract class Gun extends CustomItem {
         Bukkit.getScheduler().runTaskLater(ZombiesMain.instance, () -> {
 
             //Checks to make sure you're still holding this gun
-            if(GameManager.instance.getPlayerDataManager().getCurrentlyEquipped(p) == null) return;
-            if(!GameManager.instance.getPlayerDataManager().getCurrentlyEquipped(p).getGunId().equals(gunId)) return;
+            if(GlobalManager.instance.getPlayerDataManager().getCurrentlyEquipped(p) == null) return;
+            if(!GlobalManager.instance.getPlayerDataManager().getCurrentlyEquipped(p).getGunId().equals(gunId)) return;
 
             p.playSound(p, Sound.BLOCK_WOODEN_TRAPDOOR_OPEN, 10, 0.75f);
-            GameManager.instance.getPlayerDataManager().setStatus(p, Status.IDLE);
+            GlobalManager.instance.getPlayerDataManager().setStatus(p, Status.IDLE);
             reload();
             AnimationManager.startIdleAnimation(p, this);
         }, reloadTicks);
 
+
+    }
+
+    //----------------------------
+    //-------INPUTS---------------
+    //----------------------------
+
+    @Override
+    public void onLeftClick(PlayerInteractEvent e){
+
+    }
+
+    @Override
+    public void onRightClick(PlayerInteractEvent e){
+
+    }
+
+    @Override
+    public void onCrouch(PlayerToggleSneakEvent e){
+
+    }
+
+    @Override
+    public void onUncrouch(PlayerToggleSneakEvent e){
 
     }
 
@@ -255,7 +283,7 @@ public abstract class Gun extends CustomItem {
 
         String gunID = itemStack.getPersistentDataContainer().get(Keys.GUN.key(), PersistentDataType.STRING);
 
-        Gun gun = (Gun) ItemFactory.getNewItemInstanceByID(gunID);
+        Gun gun = (Gun) ItemManager.getNewItemInstanceByID(gunID);
 
         gun.setClipAmmo(itemStack.getPersistentDataContainer().get(Keys.CLIP.key(), PersistentDataType.INTEGER).intValue());
         gun.setReserveAmmo(itemStack.getPersistentDataContainer().get(Keys.RESERVE.key(), PersistentDataType.INTEGER).intValue());
