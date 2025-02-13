@@ -1,19 +1,19 @@
 package dijon.zombiesMain.Items.CustomItems;
 
-import dijon.zombiesMain.Data.GlobalManager;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Clickable;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Crouchable;
-import dijon.zombiesMain.Templates.BasicListener;
+import dijon.zombiesMain.Items.ItemManager;
 import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerToggleSneakEvent;
 import org.bukkit.inventory.ItemStack;
 
-public class CustomItemListener extends BasicListener {
+public class CustomItemListener implements Listener {
 
-    public CustomItemListener(ZombiesMain plugin, GlobalManager globalManager){
-        super(plugin, globalManager);
+    public CustomItemListener(ZombiesMain plugin){
+        plugin.getServer().getPluginManager().registerEvents(this, plugin);
     }
 
     @EventHandler
@@ -35,7 +35,7 @@ public class CustomItemListener extends BasicListener {
         if (ItemManager.isCustomItem(item)) {
             CustomItem customItem = ItemManager.getItemByItemStack(item);
             if(customItem instanceof Crouchable crouchable){
-                if(e.getPlayer().isSneaking()) crouchable.onCrouch(e);
+                if(e.isSneaking()) crouchable.onCrouch(e);
                 else crouchable.onUncrouch(e);
             }
         }

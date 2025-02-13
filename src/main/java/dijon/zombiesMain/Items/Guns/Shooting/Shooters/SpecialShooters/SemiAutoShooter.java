@@ -1,15 +1,14 @@
 package dijon.zombiesMain.Items.Guns.Shooting.Shooters.SpecialShooters;
 
 import dijon.zombiesMain.Animation.AnimationManager;
-import dijon.zombiesMain.Data.GlobalManager;
 import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
 import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.entity.Player;
 
 public class SemiAutoShooter extends ShooterRunnable {
 
-    public SemiAutoShooter(ZombiesMain plugin, GlobalManager gamemanager, Player p, Gun gun) {
-        super(plugin, gamemanager, p, gun);
+    public SemiAutoShooter(ZombiesMain plugin, Player p, Gun gun) {
+        super(plugin, p, gun);
     }
 
     @Override

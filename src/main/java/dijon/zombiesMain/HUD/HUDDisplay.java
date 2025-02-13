@@ -1,6 +1,6 @@
 package dijon.zombiesMain.HUD;
 
-import dijon.zombiesMain.Data.GlobalManager;
+import dijon.zombiesMain.Data.Players.PlayerDataManager;
 import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
 import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.Bukkit;
@@ -10,23 +10,21 @@ import org.bukkit.scheduler.BukkitRunnable;
 public class HUDDisplay extends BukkitRunnable {
 
     ZombiesMain plugin;
-    GlobalManager globalManager;
 
-    public HUDDisplay(ZombiesMain plugin, GlobalManager globalManager){
+    public HUDDisplay(ZombiesMain plugin){
         this.plugin = plugin;
-        this.globalManager = globalManager;
     }
 
     @Override
     public void run() {
         for(Player p : Bukkit.getOnlinePlayers()){
 
-            if(globalManager.getPlayerDataManager().getCurrentlyEquipped(p) == null) return;
+            if(PlayerDataManager.getCurrentlyEquipped(p) == null) return;
 
-            Gun gun = globalManager.getPlayerDataManager().getCurrentlyEquipped(p);
+            Gun gun = PlayerDataManager.getCurrentlyEquipped(p);
             int ammo = gun.getClipAmmo();
             int reserveAmmo = gun.getReserveAmmo();
-            int points = globalManager.getPlayerDataManager().getPoints(p);
+            int points = PlayerDataManager.getPoints(p);
 
             String space = NumberCodes.SPACE.toString();
             String ammoString = getBigStringOfNum(ammo);

@@ -1,6 +1,6 @@
 package dijon.zombiesMain.Commands;
 
-import dijon.zombiesMain.Items.CustomItems.ItemManager;
+import dijon.zombiesMain.Items.ItemManager;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;

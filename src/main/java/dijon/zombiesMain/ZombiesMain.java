@@ -3,11 +3,10 @@ package dijon.zombiesMain;
 import dijon.zombiesMain.Animation.ConsoleFilter.ConsoleFilter;
 import dijon.zombiesMain.Commands.givegun;
 import dijon.zombiesMain.Commands.givegunTC;
-import dijon.zombiesMain.Data.GlobalManager;
-import dijon.zombiesMain.Data.Players.PlayerJoinEventHandler;
 import dijon.zombiesMain.HUD.HUDDisplay;
-import dijon.zombiesMain.Items.CustomItems.ItemManager;
-import org.bukkit.Bukkit;
+import dijon.zombiesMain.Items.ItemManager;
+import dijon.zombiesMain.Other.ListenerManager;
+import dijon.zombiesMain.Protocol.TestRunnable;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class ZombiesMain extends JavaPlugin {
@@ -17,17 +16,18 @@ public final class ZombiesMain extends JavaPlugin {
     @Override
     public void onEnable() {
         instance = this;
-        GlobalManager.instance = new GlobalManager(this); //Temporary for single games
 
         ItemManager.initializeItemList();
+        ListenerManager.initializeListeners(this);
 
-        Bukkit.getPluginManager().registerEvents(new PlayerJoinEventHandler(), this);
+
+
 
         this.getCommand("givegun").setExecutor(new givegun());
         this.getCommand("givegun").setTabCompleter(new givegunTC());
 
         new TestRunnable().runTaskTimer(this, 0, 1);
-        new HUDDisplay(this, GlobalManager.instance).runTaskTimer(this, 0, 1);
+        new HUDDisplay(this).runTaskTimer(this, 0, 1);
 
         ConsoleFilter filter = new ConsoleFilter();
         this.getServer().getLogger().setFilter(filter);
@@ -39,5 +39,6 @@ public final class ZombiesMain extends JavaPlugin {
     }
 
     //TODO:
-    //Clean up Listener Placement
+    //Rework animation manager
+    //Improve HitMarker
 }

@@ -1,6 +1,6 @@
 package dijon.zombiesMain.Animation;
 
-import dijon.zombiesMain.Data.GlobalManager;
+import dijon.zombiesMain.Data.Players.PlayerDataManager;
 import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
 import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.Bukkit;
@@ -35,8 +35,8 @@ public class AnimationManager {
         Bukkit.getScheduler().runTaskLater(ZombiesMain.instance, ()->{
 
             //Checks to make sure you're still holding the gun
-            if(GlobalManager.instance.getPlayerDataManager().getCurrentlyEquipped(player) == null) return;
-            if(!GlobalManager.instance.getPlayerDataManager().getCurrentlyEquipped(player).getGunId().equals(gun.getGunId())) return;
+            if(PlayerDataManager.getCurrentlyEquipped(player) == null) return;
+            if(!PlayerDataManager.getCurrentlyEquipped(player).getGunId().equals(gun.getGunId())) return;
 
             AnimationCommands.stopUnHolster(player, gun.getGunId());
             startIdleAnimation(player, gun);
@@ -121,6 +121,7 @@ public class AnimationManager {
         AnimationCommands.startScopeIn(player, gun.getGunId());
 
         long scopeInTime = (long) gun.getAnimationTimes().getScopeInTime() * 20;
+        player.sendMessage(String.valueOf(scopeInTime));
 
         Bukkit.getScheduler().runTaskLater(ZombiesMain.instance, ()->{
             if(playerAnimationMap.get(player.getUniqueId()).equals(AnimationStatus.SHOOTING)) return;

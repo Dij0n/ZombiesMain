@@ -2,7 +2,7 @@ package dijon.zombiesMain.Items.Guns.Shooting.Shooters.SpecialShooters;
 
 import dijon.zombiesMain.Animation.AnimationManager;
 import dijon.zombiesMain.Animation.AnimationStatus;
-import dijon.zombiesMain.Data.GlobalManager;
+import dijon.zombiesMain.Data.Players.PlayerDataManager;
 import dijon.zombiesMain.Data.Status;
 import dijon.zombiesMain.Entities.PointDisplay;
 import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
@@ -21,8 +21,6 @@ import java.util.HashMap;
 
 public class ShooterRunnable extends BukkitRunnable {
 
-    public GlobalManager globalManager;
-
     public Gun gunReference;
     public Player p;
     public double firePerSecond;
@@ -35,8 +33,7 @@ public class ShooterRunnable extends BukkitRunnable {
 
     HashMap<LivingEntity, ArrayList<Raycast>> livingEntityHitMap = new HashMap<>();
 
-    public ShooterRunnable(ZombiesMain plugin, GlobalManager gamemanager, Player p, Gun gun){
-        this.globalManager = gamemanager;
+    public ShooterRunnable(ZombiesMain plugin, Player p, Gun gun){
 
         this.p = p;
         this.gunReference = gun;
@@ -87,7 +84,7 @@ public class ShooterRunnable extends BukkitRunnable {
 
     public void fireBasicShot(){
 
-        if(globalManager.getPlayerDataManager().getStatus(p).equals(Status.RELOADING)) return;
+        if(PlayerDataManager.getStatus(p).equals(Status.RELOADING)) return;
 
         cooldownTimer = ticksBetweenShots;
         setZoom();
@@ -196,15 +193,15 @@ public class ShooterRunnable extends BukkitRunnable {
 
         int totalPoints = 0;
 
-        globalManager.getPlayerDataManager().increasePoints(p, 10);
+        PlayerDataManager.increasePoints(p, 10);
         totalPoints += 10;
 
         if(victim.getHealth() - gunReference.getDamage() <= 0){
             if(ray.isHeadshot()){
-                globalManager.getPlayerDataManager().increasePoints(p, 90); //Ten less since they get the 10 points from the hit
+                PlayerDataManager.increasePoints(p, 90); //Ten less since they get the 10 points from the hit
                 totalPoints += 90;
             }else{
-                globalManager.getPlayerDataManager().increasePoints(p, 50);
+                PlayerDataManager.increasePoints(p, 50);
                 totalPoints += 50;
             }
         }
@@ -225,9 +222,9 @@ public class ShooterRunnable extends BukkitRunnable {
 
     public void fullCancel(){
         gunReference.makeRunnableNull();
-        if(!globalManager.getPlayerDataManager().getStatus(p).equals(Status.RELOADING)){
+        if(!PlayerDataManager.getStatus(p).equals(Status.RELOADING)){
             AnimationManager.startIdleAnimation(p, gunReference);
-            globalManager.getPlayerDataManager().setStatus(p, Status.IDLE);
+            PlayerDataManager.setStatus(p, Status.IDLE);
         }
         resetZoom();
         cancel();

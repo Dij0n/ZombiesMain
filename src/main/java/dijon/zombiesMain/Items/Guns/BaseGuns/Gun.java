@@ -1,15 +1,16 @@
 package dijon.zombiesMain.Items.Guns.BaseGuns;
 
 import dijon.zombiesMain.Animation.AnimationManager;
-import dijon.zombiesMain.Data.GlobalManager;
 import dijon.zombiesMain.Data.Keys;
+import dijon.zombiesMain.Data.Players.PlayerDataManager;
 import dijon.zombiesMain.Data.Status;
 import dijon.zombiesMain.Items.CustomItems.CustomItem;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Clickable;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Crouchable;
-import dijon.zombiesMain.Items.CustomItems.ItemManager;
+import dijon.zombiesMain.Items.ItemManager;
 import dijon.zombiesMain.Items.Guns.Shooting.Shooters.SpecialShooters.ShooterRunnable;
 import dijon.zombiesMain.Items.Guns.Shooting.Shooters.SpecialShooters.SemiAutoShooter;
+import dijon.zombiesMain.Protocol.Recoiler;
 import dijon.zombiesMain.ZombiesMain;
 import net.kyori.adventure.text.Component;
 import org.bukkit.*;
@@ -106,19 +107,19 @@ public abstract class Gun extends CustomItem implements Clickable, Crouchable {
 
         //TEMP
         if(semiAuto){
-            currentRunnable = new SemiAutoShooter(ZombiesMain.instance, GlobalManager.instance, p, this);
+            currentRunnable = new SemiAutoShooter(ZombiesMain.instance, p, this);
         }else{
-            currentRunnable = new ShooterRunnable(ZombiesMain.instance, GlobalManager.instance, p, this);
+            currentRunnable = new ShooterRunnable(ZombiesMain.instance, p, this);
         }
     }
 
     public void reloadAttempt(){
 
         if(clipAmmo >= maxClipAmmo) return;
-        if(GlobalManager.instance.getPlayerDataManager().getStatus(p).equals(Status.RELOADING)) return;
+        if(PlayerDataManager.getStatus(p).equals(Status.RELOADING)) return;
 
         long reloadTicks = (long) (animationTime.getReloadTime() * 20);
-        GlobalManager.instance.getPlayerDataManager().setStatus(p, Status.RELOADING);
+        PlayerDataManager.setStatus(p, Status.RELOADING);
 
         //PRE-RELOAD EFFECTS
 
@@ -129,11 +130,11 @@ public abstract class Gun extends CustomItem implements Clickable, Crouchable {
         Bukkit.getScheduler().runTaskLater(ZombiesMain.instance, () -> {
 
             //Checks to make sure you're still holding this gun
-            if(GlobalManager.instance.getPlayerDataManager().getCurrentlyEquipped(p) == null) return;
-            if(!GlobalManager.instance.getPlayerDataManager().getCurrentlyEquipped(p).getGunId().equals(gunId)) return;
+            if(PlayerDataManager.getCurrentlyEquipped(p) == null) return;
+            if(!PlayerDataManager.getCurrentlyEquipped(p).getGunId().equals(gunId)) return;
 
             p.playSound(p, Sound.BLOCK_WOODEN_TRAPDOOR_OPEN, 10, 0.75f);
-            GlobalManager.instance.getPlayerDataManager().setStatus(p, Status.IDLE);
+            PlayerDataManager.setStatus(p, Status.IDLE);
             reload();
             AnimationManager.startIdleAnimation(p, this);
         }, reloadTicks);
@@ -152,17 +153,27 @@ public abstract class Gun extends CustomItem implements Clickable, Crouchable {
 
     @Override
     public void onRightClick(PlayerInteractEvent e){
-
+        Player localPlayer = e.getPlayer();
+        if(PlayerDataManager.getCurrentlyEquipped(localPlayer) == null) return;
+        PlayerDataManager.getCurrentlyEquipped(localPlayer).startOrContinueShooting();
     }
 
     @Override
     public void onCrouch(PlayerToggleSneakEvent e){
-
+        Player localPlayer = e.getPlayer();
+        if(PlayerDataManager.getCurrentlyEquipped(localPlayer) == null) return;
+        Recoiler r = new Recoiler(localPlayer);
+        AnimationManager.startScoping(localPlayer, Gun.getGunOffItemStack(localPlayer.getInventory().getItemInMainHand()));
+        r.normalZoomADS();
     }
 
     @Override
     public void onUncrouch(PlayerToggleSneakEvent e){
-
+        Player localPlayer = e.getPlayer();
+        if(PlayerDataManager.getCurrentlyEquipped(localPlayer) == null) return;
+        Recoiler r = new Recoiler(localPlayer);
+        AnimationManager.stopScoping(localPlayer, Gun.getGunOffItemStack(localPlayer.getInventory().getItemInMainHand()));
+        r.normalZoom();
     }
 
     //----------------------------

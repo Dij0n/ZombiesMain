@@ -1,7 +1,7 @@
-package dijon.zombiesMain.Items.CustomItems;
+package dijon.zombiesMain.Items;
 
-import dijon.zombiesMain.Data.GlobalManager;
 import dijon.zombiesMain.Data.Keys;
+import dijon.zombiesMain.Items.CustomItems.CustomItem;
 import dijon.zombiesMain.Items.Guns.*;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -11,7 +11,6 @@ import java.util.HashMap;
 
 public class ItemManager {
 
-    public GlobalManager globalManager;
     public static final HashMap<String, CustomItem> itemList = new HashMap<>();
 
     public static void initializeItemList(){
