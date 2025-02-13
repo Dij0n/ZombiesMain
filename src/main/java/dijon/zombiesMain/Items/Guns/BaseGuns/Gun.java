@@ -9,7 +9,6 @@ import dijon.zombiesMain.Items.CustomItems.Interfaces.Clickable;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Crouchable;
 import dijon.zombiesMain.Items.ItemManager;
 import dijon.zombiesMain.Items.Guns.Shooting.Shooters.SpecialShooters.ShooterRunnable;
-import dijon.zombiesMain.Items.Guns.Shooting.Shooters.SpecialShooters.SemiAutoShooter;
 import dijon.zombiesMain.Protocol.Recoiler;
 import dijon.zombiesMain.ZombiesMain;
 import net.kyori.adventure.text.Component;
@@ -39,11 +38,11 @@ public abstract class Gun extends CustomItem implements Clickable, Crouchable {
     public double bloomAngle;
     public int raysPerShot;
     public int maximumRange;
-    public boolean semiAuto;
     public Sound sound;
     public Particle particle;
     public Particle.DustOptions dust;
 
+    public Class<? extends ShooterRunnable> runnableBehavior;
     public ShooterRunnable currentRunnable = null;
 
     public Gun(){
@@ -104,13 +103,9 @@ public abstract class Gun extends CustomItem implements Clickable, Crouchable {
 
     public void addHolder(Player p){
         if(currentRunnable != null) return;
-
-        //TEMP
-        if(semiAuto){
-            currentRunnable = new SemiAutoShooter(ZombiesMain.instance, p, this);
-        }else{
-            currentRunnable = new ShooterRunnable(ZombiesMain.instance, p, this);
-        }
+        try{
+            currentRunnable = runnableBehavior.getDeclaredConstructor(ZombiesMain.class, Player.class, Gun.class).newInstance(ZombiesMain.instance, p, this);
+        }catch (Exception ignored){}
     }
 
     public void reloadAttempt(){
@@ -214,9 +209,6 @@ public abstract class Gun extends CustomItem implements Clickable, Crouchable {
     }
     public double getBloomAngle() {
         return bloomAngle;
-    }
-    public boolean isSemiAuto(){
-        return semiAuto;
     }
     public Sound getSound() {
         return sound;

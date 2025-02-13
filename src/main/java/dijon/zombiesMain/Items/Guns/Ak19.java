@@ -2,10 +2,10 @@ package dijon.zombiesMain.Items.Guns;
 
 import dijon.zombiesMain.Items.Guns.BaseGuns.AnimationTime;
 import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
+import dijon.zombiesMain.Items.Guns.Shooting.Shooters.SpecialShooters.ShooterRunnable;
 import org.bukkit.Color;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
-import org.bukkit.event.player.PlayerInteractEvent;
 
 public class Ak19 extends Gun {
 
@@ -21,9 +21,10 @@ public class Ak19 extends Gun {
         bloomAngle = Math.PI/90;
         raysPerShot = 1;
         maximumRange = 60;
-        semiAuto = false;
         sound = Sound.ENTITY_FIREWORK_ROCKET_BLAST;
         particle = Particle.DUST;
         dust = new Particle.DustOptions(Color.GRAY, 1.0F);
+
+        runnableBehavior = ShooterRunnable.class;
     }
 }

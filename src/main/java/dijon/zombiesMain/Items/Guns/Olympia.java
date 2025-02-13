@@ -2,10 +2,10 @@ package dijon.zombiesMain.Items.Guns;
 
 import dijon.zombiesMain.Items.Guns.BaseGuns.AnimationTime;
 import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
+import dijon.zombiesMain.Items.Guns.Shooting.Shooters.SpecialShooters.SemiAutoShooter;
 import org.bukkit.Color;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
-import org.bukkit.event.player.PlayerInteractEvent;
 
 public class Olympia extends Gun {
 
@@ -21,10 +21,11 @@ public class Olympia extends Gun {
         bloomAngle = Math.PI/90;
         raysPerShot = 5;
         maximumRange = 60;
-        semiAuto = true;
         sound = Sound.ENTITY_FIREWORK_ROCKET_BLAST;
         particle = Particle.DUST;
         dust = new Particle.DustOptions(Color.GRAY, 1.0F);
+
+        runnableBehavior = SemiAutoShooter.class;
     }
 
 }
