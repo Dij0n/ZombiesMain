@@ -23,6 +23,8 @@ public class AnimationManager {
         for(Entity e : player.getNearbyEntities(1, 1, 1)){
             if(e instanceof ItemDisplay && e.getScoreboardTags().contains("aj." + gun.getGunId() + ".root")){
                 e.addScoreboardTag(player.getUniqueId().toString());
+                e.setVisibleByDefault(false);
+                player.showEntity(ZombiesMain.instance, e);
                 player.addPassenger(e);
             }
         }
@@ -42,10 +44,10 @@ public class AnimationManager {
             startIdleAnimation(player, gun);
         }, unHolsterTime);
     }
-    public static void removeRig(Player player, Gun gun){
 
+    public static void removeRig(Player player, Gun gun){
         if(!playerAnimationMap.containsKey(player.getUniqueId())) return;
-        if(player.getPassengers().isEmpty()) return;
+        //if(player.getPassengers().isEmpty()) return;
 
         AnimationCommands.removeRig(player, gun.getGunId());
         playerAnimationMap.remove(player.getUniqueId());
@@ -71,7 +73,6 @@ public class AnimationManager {
     public static void startShootingAnimation(Player player, Gun gun){
 
         if(!playerAnimationMap.containsKey(player.getUniqueId())) return;
-        //if(playerAnimationMap.get(player.getUniqueId()).equals(AnimationStatus.SHOOTING)) return; Shooting can be exempt because it looks cool
         if(player.getPassengers().isEmpty()) return;
 
         stopCurrent(player, gun);
@@ -121,13 +122,17 @@ public class AnimationManager {
         AnimationCommands.startScopeIn(player, gun.getGunId());
 
         long scopeInTime = (long) gun.getAnimationTimes().getScopeInTime() * 20;
-        player.sendMessage(String.valueOf(scopeInTime));
 
         Bukkit.getScheduler().runTaskLater(ZombiesMain.instance, ()->{
-            if(playerAnimationMap.get(player.getUniqueId()).equals(AnimationStatus.SHOOTING)) return;
             if(!player.isSneaking()) return;
             stopEverything(player, gun);
-            AnimationCommands.startScopeIdle(player, gun.getGunId());
+
+            if(playerAnimationMap.get(player.getUniqueId()).equals(AnimationStatus.SHOOTING)){
+                AnimationCommands.startScopeShoot(player, gun.getGunId());
+            }else{
+                AnimationCommands.startScopeIdle(player, gun.getGunId());
+            }
+
         }, scopeInTime);
     }
 
@@ -147,12 +152,17 @@ public class AnimationManager {
         Bukkit.getScheduler().runTaskLater(ZombiesMain.instance, ()->{
             if(player.isSneaking()) return;
             stopEverything(player, gun);
-            AnimationCommands.startIdle(player, gun.getGunId());
+
+            if(playerAnimationMap.get(player.getUniqueId()).equals(AnimationStatus.SHOOTING)){
+                AnimationCommands.startShooting(player, gun.getGunId());
+            }else{
+                AnimationCommands.startIdle(player, gun.getGunId());
+            }
         }, scopeOutTime);
     }
 
     public static AnimationStatus getCurrentAnimationStatus(Player player){
-        return playerAnimationMap.get(player.getUniqueId());
+        return playerAnimationMap.getOrDefault(player.getUniqueId(), null);
     }
 
     private static void stopEverything(Player player, Gun gun){

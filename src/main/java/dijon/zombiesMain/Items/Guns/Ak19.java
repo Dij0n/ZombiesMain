@@ -16,7 +16,7 @@ public class Ak19 extends Gun {
         reserveAmmo = maxReserveAmmo;
         clipAmmo = maxClipAmmo;
         damage = 5;
-        firePerSecond = 15;
+        firePerSecond = 10;
         animationTime = AnimationTime.AK19;
         bloomAngle = Math.PI/90;
         raysPerShot = 1;

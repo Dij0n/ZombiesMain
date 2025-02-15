@@ -10,7 +10,7 @@ import org.bukkit.Sound;
 public class RayGun extends Gun {
 
     public RayGun() {
-        gunId = "revolver";
+        gunId = "raygun";
         maxReserveAmmo = 999;
         maxClipAmmo = 20;
         reserveAmmo = maxReserveAmmo;

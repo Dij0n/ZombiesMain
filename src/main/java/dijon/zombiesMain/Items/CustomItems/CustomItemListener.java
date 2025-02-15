@@ -4,6 +4,7 @@ import dijon.zombiesMain.Items.CustomItems.Interfaces.Clickable;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Crouchable;
 import dijon.zombiesMain.Items.ItemManager;
 import dijon.zombiesMain.ZombiesMain;
+import org.bukkit.Material;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerInteractEvent;
@@ -20,6 +21,7 @@ public class CustomItemListener implements Listener {
     public void detectClick(PlayerInteractEvent e) {
 
         ItemStack item = e.getPlayer().getInventory().getItemInMainHand();
+
         if (ItemManager.isCustomItem(item)) {
             CustomItem customItem = ItemManager.getItemByItemStack(item);
             if(customItem instanceof Clickable clickable){

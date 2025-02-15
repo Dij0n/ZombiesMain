@@ -1,5 +1,6 @@
 package dijon.zombiesMain.Protocol;
 
+import dijon.zombiesMain.Animation.AnimationManager;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.Entity;
@@ -29,6 +30,10 @@ public class TestRunnable extends BukkitRunnable {
             billboard(itemDisplay);
 
             itemDisplay.setRotation(player.getYaw() - 173, -player.getPitch());
+
+//            if(AnimationManager.getCurrentAnimationStatus(player) != null){
+//                player.sendMessage(AnimationManager.getCurrentAnimationStatus(player).name());
+//            }
 
         }
     }

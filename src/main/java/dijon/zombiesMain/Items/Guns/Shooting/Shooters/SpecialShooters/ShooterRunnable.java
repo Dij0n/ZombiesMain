@@ -6,7 +6,6 @@ import dijon.zombiesMain.Data.Players.PlayerDataManager;
 import dijon.zombiesMain.Data.Status;
 import dijon.zombiesMain.Entities.PointDisplay;
 import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
-import dijon.zombiesMain.Protocol.Recoiler;
 import dijon.zombiesMain.Items.Guns.Shooting.Shooters.Raycast;
 import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.*;
@@ -26,7 +25,6 @@ public class ShooterRunnable extends BukkitRunnable {
     public double firePerSecond;
     public int ticksBetweenShots;
     public double holdTimer;
-    public Recoiler recoiler;
     public ZombiesMain plugin;
 
     int cooldownTimer = 0;
@@ -39,12 +37,10 @@ public class ShooterRunnable extends BukkitRunnable {
         this.gunReference = gun;
         this.firePerSecond = gun.getFirePerSecond() - 1;
         this.plugin = plugin;
-        recoiler = new Recoiler(p, gun);
 
         ticksBetweenShots = (int) Math.ceil(20/firePerSecond);
         holdTimer = Math.max(ticksBetweenShots, 5);
 
-        AnimationManager.startShootingAnimation(p, gunReference);
         start();
     }
 
@@ -63,6 +59,7 @@ public class ShooterRunnable extends BukkitRunnable {
         cooldownTimer--;
 
         holdTimer--;
+        p.sendMessage(String.valueOf(holdTimer));
         if(holdTimer <= 0){
             gunReference.cancelShooting();
         }
@@ -75,7 +72,7 @@ public class ShooterRunnable extends BukkitRunnable {
     }
 
     public void refresh(){
-        if(holdTimer <= 5) holdTimer = 5;
+        if(holdTimer <= 5) holdTimer = 6;
     }
 
     public void shoot(){ //To be overriden
@@ -100,13 +97,14 @@ public class ShooterRunnable extends BukkitRunnable {
 
         livingEntityHitMap = new HashMap<>(); //Reset the living entity map
 
+        if(AnimationManager.getCurrentAnimationStatus(p) != AnimationStatus.SHOOTING){
+            p.sendMessage("<<<<STARTED>>>>");
+            AnimationManager.startShootingAnimation(p, gunReference);
+        }
+
         fireAllShots();
 
         processMultipleLivingEntitiesShot();
-
-        if(!(AnimationManager.getCurrentAnimationStatus(p).equals(AnimationStatus.SHOOTING) || AnimationManager.getCurrentAnimationStatus(p).equals(AnimationStatus.SCOPE_SHOOT))){
-            AnimationManager.startShootingAnimation(p, gunReference);
-        }
     }
 
     public void fireAllShots(){
@@ -231,19 +229,9 @@ public class ShooterRunnable extends BukkitRunnable {
     }
 
     public void setZoom(){
-        if(p.isSneaking()){
-            recoiler.zoomOutADS();
-        }else{
-            recoiler.zoomOut();
-        }
     }
 
     public void resetZoom(){
-        if(p.isSneaking()){
-            recoiler.normalZoomADS();
-        }else{
-            recoiler.normalZoom();
-        }
     }
 
     public void muzzleParticleSpawn(){

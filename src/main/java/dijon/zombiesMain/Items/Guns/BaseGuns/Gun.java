@@ -9,7 +9,6 @@ import dijon.zombiesMain.Items.CustomItems.Interfaces.Clickable;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Crouchable;
 import dijon.zombiesMain.Items.ItemManager;
 import dijon.zombiesMain.Items.Guns.Shooting.Shooters.SpecialShooters.ShooterRunnable;
-import dijon.zombiesMain.Protocol.Recoiler;
 import dijon.zombiesMain.ZombiesMain;
 import net.kyori.adventure.text.Component;
 import org.bukkit.*;
@@ -157,18 +156,14 @@ public abstract class Gun extends CustomItem implements Clickable, Crouchable {
     public void onCrouch(PlayerToggleSneakEvent e){
         Player localPlayer = e.getPlayer();
         if(PlayerDataManager.getCurrentlyEquipped(localPlayer) == null) return;
-        Recoiler r = new Recoiler(localPlayer);
         AnimationManager.startScoping(localPlayer, Gun.getGunOffItemStack(localPlayer.getInventory().getItemInMainHand()));
-        r.normalZoomADS();
     }
 
     @Override
     public void onUncrouch(PlayerToggleSneakEvent e){
         Player localPlayer = e.getPlayer();
         if(PlayerDataManager.getCurrentlyEquipped(localPlayer) == null) return;
-        Recoiler r = new Recoiler(localPlayer);
         AnimationManager.stopScoping(localPlayer, Gun.getGunOffItemStack(localPlayer.getInventory().getItemInMainHand()));
-        r.normalZoom();
     }
 
     //----------------------------

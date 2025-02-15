@@ -6,6 +6,6 @@ public abstract class CustomItem {
 
     abstract public ItemStack buildItemStack();
     abstract public String getID();
-    public boolean newInstancePreferred = true;
+    public boolean newInstancePreferred = false;
 
 }

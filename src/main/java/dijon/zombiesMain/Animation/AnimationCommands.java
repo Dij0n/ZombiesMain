@@ -1,6 +1,7 @@
 package dijon.zombiesMain.Animation;
 
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.Player;
 
@@ -90,8 +91,12 @@ public class AnimationCommands {
 
 
 
+//    private static String getStarter(Player player, String gun){
+//        return "execute at " + player.getName() + " run execute as @e[type=item_display, limit=1, sort=nearest, tag=aj." + gun + ".root, tag=" + player.getUniqueId() + "] run ";
+//    }
+
     private static String getStarter(Player player, String gun){
-        return "execute at " + player.getName() + " run execute as @e[type=item_display, limit=1, sort=nearest, tag=aj." + gun + ".root, tag=" + player.getUniqueId() + "] run ";
+        return "execute positioned " + player.getLocation().getBlockX() + " " + player.getLocation().getBlockY() + " " + player.getLocation().getBlockZ() + " run execute as @e[type=item_display, limit=1, sort=nearest, tag=aj." + gun + ".root, tag=" + player.getUniqueId() + "] run ";
     }
 
 }

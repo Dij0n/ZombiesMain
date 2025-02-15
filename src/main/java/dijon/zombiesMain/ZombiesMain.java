@@ -4,6 +4,7 @@ import dijon.zombiesMain.Animation.ConsoleFilter.ConsoleFilter;
 import dijon.zombiesMain.Commands.givegun;
 import dijon.zombiesMain.Commands.givegunTC;
 import dijon.zombiesMain.HUD.HUDDisplay;
+import dijon.zombiesMain.Items.Guns.Shooting.Shooters.RaycastSets;
 import dijon.zombiesMain.Items.ItemManager;
 import dijon.zombiesMain.Other.ListenerManager;
 import dijon.zombiesMain.Protocol.TestRunnable;
@@ -19,6 +20,7 @@ public final class ZombiesMain extends JavaPlugin {
 
         ItemManager.initializeItemList();
         ListenerManager.initializeListeners(this);
+        RaycastSets.initialize();
 
 
 

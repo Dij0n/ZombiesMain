@@ -71,7 +71,7 @@ public class Raycast {
         initialLoc.add(bloomifiedVector);
     }
     private boolean blockCheck(){
-        return p.getWorld().getBlockAt(initialLoc).getType() != Material.AIR && p.getWorld().getBlockAt(initialLoc).getType() != Material.LIGHT;
+        return !RaycastSets.rayCastIgnored.contains(p.getWorld().getBlockAt(initialLoc).getType());
     }
     private boolean entityCheck(){
         entities.clear();
