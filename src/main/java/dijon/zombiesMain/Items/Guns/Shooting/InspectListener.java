@@ -30,6 +30,7 @@ public class InspectListener implements Listener {
 
             if(AnimationManager.getCurrentAnimationStatus(e.getPlayer()).equals(AnimationStatus.INSPECTING)) return;
 
+            gun.playInspectSound(p);
             AnimationManager.startInspectAnimation(e.getPlayer(), gun);
 
             Bukkit.getScheduler().runTaskLater(ZombiesMain.instance, ()->{

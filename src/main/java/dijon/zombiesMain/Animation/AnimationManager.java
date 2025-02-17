@@ -4,9 +4,11 @@ import dijon.zombiesMain.Data.Players.PlayerDataManager;
 import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
 import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.Bukkit;
+import org.bukkit.entity.Display;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.Player;
+import org.bukkit.util.Transformation;
 
 import java.util.HashMap;
 import java.util.UUID;
@@ -20,14 +22,8 @@ public class AnimationManager {
         if(playerAnimationMap.containsKey(player.getUniqueId())) return;
 
         AnimationCommands.summonRig(player, gun.getGunId());
-        for(Entity e : player.getNearbyEntities(1, 1, 1)){
-            if(e instanceof ItemDisplay && e.getScoreboardTags().contains("aj." + gun.getGunId() + ".root")){
-                e.addScoreboardTag(player.getUniqueId().toString());
-                e.setVisibleByDefault(false);
-                player.showEntity(ZombiesMain.instance, e);
-                player.addPassenger(e);
-            }
-        }
+
+        attachRigToPlayer(player, gun);
 
         playerAnimationMap.put(player.getUniqueId(), AnimationStatus.NONE);
         AnimationCommands.startUnHolster(player, gun.getGunId());
@@ -195,6 +191,31 @@ public class AnimationManager {
         }
         AnimationCommands.stopScopeIn(player, gun.getGunId());
         AnimationCommands.stopScopeOut(player, gun.getGunId());
+    }
+
+
+
+
+    //Helpers
+
+    public static void attachRigToPlayer(Player player, Gun gun){
+        for(Entity e : player.getNearbyEntities(1, 1, 1)){
+            if(e instanceof ItemDisplay itemDisplay && e.getScoreboardTags().contains("aj." + gun.getGunId() + ".root")){
+                itemDisplay.addScoreboardTag(player.getUniqueId().toString());
+                itemDisplay.setVisibleByDefault(false);
+                player.showEntity(ZombiesMain.instance, itemDisplay);
+                player.addPassenger(itemDisplay);
+                billboard(itemDisplay);
+            }
+        }
+    }
+
+    public static void billboard(ItemDisplay root){
+        for(Entity e : root.getPassengers()){
+            if(e instanceof ItemDisplay itemDisplay){
+                itemDisplay.setBillboard(Display.Billboard.CENTER);
+            }
+        }
     }
 
 

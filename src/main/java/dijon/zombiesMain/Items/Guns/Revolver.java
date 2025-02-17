@@ -21,7 +21,6 @@ public class Revolver extends Gun {
         bloomAngle = Math.PI/90;
         raysPerShot = 1;
         maximumRange = 60;
-        sound = Sound.ENTITY_FIREWORK_ROCKET_BLAST;
         particle = Particle.DUST;
         dust = new Particle.DustOptions(Color.GRAY, 1.0F);
 

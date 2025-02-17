@@ -1,6 +1,7 @@
 package dijon.zombiesMain.Items.Guns.BaseGuns;
 
 import dijon.zombiesMain.Animation.AnimationManager;
+import dijon.zombiesMain.Animation.SoundManager;
 import dijon.zombiesMain.Data.Keys;
 import dijon.zombiesMain.Data.Players.PlayerDataManager;
 import dijon.zombiesMain.Data.Status;
@@ -37,7 +38,6 @@ public abstract class Gun extends CustomItem implements Clickable, Crouchable {
     public double bloomAngle;
     public int raysPerShot;
     public int maximumRange;
-    public Sound sound;
     public Particle particle;
     public Particle.DustOptions dust;
 
@@ -117,6 +117,7 @@ public abstract class Gun extends CustomItem implements Clickable, Crouchable {
 
         //PRE-RELOAD EFFECTS
 
+        playReloadSound(p);
         AnimationManager.startReloadAnimation(p, this);
 
         //POST-RELOAD EFFECTS
@@ -127,7 +128,6 @@ public abstract class Gun extends CustomItem implements Clickable, Crouchable {
             if(PlayerDataManager.getCurrentlyEquipped(p) == null) return;
             if(!PlayerDataManager.getCurrentlyEquipped(p).getGunId().equals(gunId)) return;
 
-            p.playSound(p, Sound.BLOCK_WOODEN_TRAPDOOR_OPEN, 10, 0.75f);
             PlayerDataManager.setStatus(p, Status.IDLE);
             reload();
             AnimationManager.startIdleAnimation(p, this);
@@ -164,6 +164,30 @@ public abstract class Gun extends CustomItem implements Clickable, Crouchable {
         Player localPlayer = e.getPlayer();
         if(PlayerDataManager.getCurrentlyEquipped(localPlayer) == null) return;
         AnimationManager.stopScoping(localPlayer, Gun.getGunOffItemStack(localPlayer.getInventory().getItemInMainHand()));
+    }
+
+    //----------------------------
+    //---------SOUNDS-------------
+    //----------------------------
+
+    public void playShotSound(Player p){
+        SoundManager.playSoundLocally(p, getGunId() + ".shot", 0.3f);
+    }
+
+    public void playReloadSound(Player p){
+        SoundManager.playSoundLocally(p, getGunId() + ".reload", 0.3f);
+    }
+
+    public void playInspectSound(Player p){
+        SoundManager.playSoundLocally(p, getGunId() + ".inspect", 0.3f);
+    }
+
+    public void playHolsterSound(Player p){
+        SoundManager.playSoundLocally(p, getGunId() + ".holster", 0.3f);
+    }
+
+    public void playUnholsterSound(Player p){
+        SoundManager.playSoundLocally(p, getGunId() + ".unholster", 0.3f);
     }
 
     //----------------------------
@@ -204,9 +228,6 @@ public abstract class Gun extends CustomItem implements Clickable, Crouchable {
     }
     public double getBloomAngle() {
         return bloomAngle;
-    }
-    public Sound getSound() {
-        return sound;
     }
     public Particle getParticle() {
         return particle;

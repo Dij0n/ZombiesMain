@@ -47,6 +47,7 @@ public class GunSwapListener implements Listener {
 
         PlayerDataManager.setCurrentlyEquipped(e.getPlayer(), gun);
 
+        gun.playUnholsterSound(e.getPlayer());
         AnimationManager.summonRig(e.getPlayer(), gun);
     }
 
@@ -69,6 +70,7 @@ public class GunSwapListener implements Listener {
 
         item.setItemMeta(meta);
 
+        PlayerDataManager.getCurrentlyEquipped(e.getPlayer()).playUnholsterSound(e.getPlayer());
         AnimationManager.removeRig(e.getPlayer(), PlayerDataManager.getCurrentlyEquipped(e.getPlayer()));
 
     }

@@ -2,6 +2,7 @@ package dijon.zombiesMain.Items.Guns.Shooting.Shooters.SpecialShooters;
 
 import dijon.zombiesMain.Animation.AnimationManager;
 import dijon.zombiesMain.Animation.AnimationStatus;
+import dijon.zombiesMain.Animation.SoundManager;
 import dijon.zombiesMain.Data.Players.PlayerDataManager;
 import dijon.zombiesMain.Data.Status;
 import dijon.zombiesMain.Entities.PointDisplay;
@@ -59,7 +60,6 @@ public class ShooterRunnable extends BukkitRunnable {
         cooldownTimer--;
 
         holdTimer--;
-        p.sendMessage(String.valueOf(holdTimer));
         if(holdTimer <= 0){
             gunReference.cancelShooting();
         }
@@ -98,7 +98,6 @@ public class ShooterRunnable extends BukkitRunnable {
         livingEntityHitMap = new HashMap<>(); //Reset the living entity map
 
         if(AnimationManager.getCurrentAnimationStatus(p) != AnimationStatus.SHOOTING){
-            p.sendMessage("<<<<STARTED>>>>");
             AnimationManager.startShootingAnimation(p, gunReference);
         }
 
@@ -115,7 +114,7 @@ public class ShooterRunnable extends BukkitRunnable {
             Raycast ray = new Raycast(p, gunReference.getMaximumRange(), 2, gunReference.getBloomAngle(), bloomEnabled, gunReference.getParticle(), gunReference.getRandomizedDust(30));
 
             p.getWorld().spawnParticle(gunReference.getParticle(), ray.getFinalLoc(), 5, 0, 0, 0, 0, gunReference.getRandomizedDust(30), true);
-            p.getWorld().playSound(p.getLocation(), gunReference.getSound(), 10, 2);
+            gunReference.playShotSound(p);
 
             if(ray.getEntities() != null){
                 entityShotLanded(ray, gunReference.getRaysPerShot());

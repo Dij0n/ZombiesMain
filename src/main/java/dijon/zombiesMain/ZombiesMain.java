@@ -3,6 +3,7 @@ package dijon.zombiesMain;
 import dijon.zombiesMain.Animation.ConsoleFilter.ConsoleFilter;
 import dijon.zombiesMain.Commands.givegun;
 import dijon.zombiesMain.Commands.givegunTC;
+import dijon.zombiesMain.Commands.listentities;
 import dijon.zombiesMain.HUD.HUDDisplay;
 import dijon.zombiesMain.Items.Guns.Shooting.Shooters.RaycastSets;
 import dijon.zombiesMain.Items.ItemManager;
@@ -27,6 +28,7 @@ public final class ZombiesMain extends JavaPlugin {
 
         this.getCommand("givegun").setExecutor(new givegun());
         this.getCommand("givegun").setTabCompleter(new givegunTC());
+        this.getCommand("listentities").setExecutor(new listentities());
 
         new TestRunnable().runTaskTimer(this, 0, 1);
         new HUDDisplay(this).runTaskTimer(this, 0, 1);

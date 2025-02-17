@@ -17,6 +17,9 @@ public class CustomItemListener implements Listener {
         plugin.getServer().getPluginManager().registerEvents(this, plugin);
     }
 
+    
+
+
     @EventHandler
     public void detectClick(PlayerInteractEvent e) {
 
