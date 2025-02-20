@@ -1,5 +1,6 @@
 package dijon.zombiesMain.Data.Players;
 
+import dijon.zombiesMain.Animation.AnimatedHeldRig;
 import dijon.zombiesMain.Data.Status;
 import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
 
@@ -8,6 +9,7 @@ import java.util.UUID;
 public class PlayerData {
 
     Gun currentlyEquipped;
+    AnimatedHeldRig heldAnimatedRig;
     UUID uuid;
     int points;
     Status status;
@@ -15,6 +17,7 @@ public class PlayerData {
 
     public PlayerData(UUID uuid){
         currentlyEquipped = null;
+        heldAnimatedRig = null;
         status = Status.IDLE;
         this.uuid = uuid;
         points = 0;
@@ -43,5 +46,12 @@ public class PlayerData {
     }
     public void setStatus(Status status) {
         this.status = status;
+    }
+
+    public AnimatedHeldRig getHeldAnimatedRig() {
+        return heldAnimatedRig;
+    }
+    public void setHeldAnimatedRig(AnimatedHeldRig heldAnimatedRig) {
+        this.heldAnimatedRig = heldAnimatedRig;
     }
 }

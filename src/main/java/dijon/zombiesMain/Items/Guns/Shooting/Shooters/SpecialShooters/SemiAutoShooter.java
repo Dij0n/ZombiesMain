@@ -1,6 +1,5 @@
 package dijon.zombiesMain.Items.Guns.Shooting.Shooters.SpecialShooters;
 
-import dijon.zombiesMain.Animation.AnimationManager;
 import dijon.zombiesMain.Data.Players.PlayerDataManager;
 import dijon.zombiesMain.Data.Status;
 import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
@@ -17,7 +16,7 @@ public class SemiAutoShooter extends ShooterRunnable {
     public void start(){ //To be overridden by extensions if custom variables need to be initialized
 
         if(!PlayerDataManager.getStatus(p).equals(Status.RELOADING)){
-            AnimationManager.startShootingAnimation(p, gunReference);
+            gunReference.getAnimator(p).startShootingAnimation();
             fireBasicShot();
         }
         runTaskTimer(plugin, 0, 1);
@@ -38,7 +37,7 @@ public class SemiAutoShooter extends ShooterRunnable {
     public void refresh(){
         if(PlayerDataManager.getStatus(p).equals(Status.RELOADING)) return;
         if(holdTimer <= 5) holdTimer = 6;
-        AnimationManager.startShootingAnimation(p, gunReference);
+        gunReference.getAnimator(p).startShootingAnimation();
         fireBasicShot();
     }
 }

@@ -1,6 +1,5 @@
 package dijon.zombiesMain.Protocol;
 
-import dijon.zombiesMain.Animation.AnimationManager;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.Entity;

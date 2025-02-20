@@ -1,11 +1,9 @@
 package dijon.zombiesMain.Items.Guns;
 
-import dijon.zombiesMain.Items.Guns.BaseGuns.AnimationTime;
 import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
 import dijon.zombiesMain.Items.Guns.Shooting.Shooters.SpecialShooters.SemiAutoShooter;
 import org.bukkit.Color;
 import org.bukkit.Particle;
-import org.bukkit.Sound;
 
 public class Colt extends Gun {
 
@@ -17,7 +15,6 @@ public class Colt extends Gun {
         clipAmmo = maxClipAmmo;
         damage = 5;
         firePerSecond = 15;
-        animationTime = AnimationTime.COLT;
         bloomAngle = Math.PI/90;
         raysPerShot = 1;
         maximumRange = 60;
@@ -25,6 +22,12 @@ public class Colt extends Gun {
         dust = new Particle.DustOptions(Color.GRAY, 1.0F);
 
         runnableBehavior = SemiAutoShooter.class;
+
+        animationMap.put("reload", 2.7);
+        animationMap.put("inspect", 3.8);
+        animationMap.put("unholster", 0.8);
+        animationMap.put("scopein", 0.25);
+        animationMap.put("scopeout", 0.25);
     }
 
 }

@@ -1,6 +1,5 @@
 package dijon.zombiesMain;
 
-import dijon.zombiesMain.Animation.ConsoleFilter.ConsoleFilter;
 import dijon.zombiesMain.Commands.givegun;
 import dijon.zombiesMain.Commands.givegunTC;
 import dijon.zombiesMain.Commands.listentities;
@@ -33,8 +32,6 @@ public final class ZombiesMain extends JavaPlugin {
         new TestRunnable().runTaskTimer(this, 0, 1);
         new HUDDisplay(this).runTaskTimer(this, 0, 1);
 
-        ConsoleFilter filter = new ConsoleFilter();
-        this.getServer().getLogger().setFilter(filter);
     }
 
     @Override

@@ -1,8 +1,5 @@
 package dijon.zombiesMain.Items.Guns.Shooting.Shooters.SpecialShooters;
 
-import dijon.zombiesMain.Animation.AnimationManager;
-import dijon.zombiesMain.Animation.AnimationStatus;
-import dijon.zombiesMain.Animation.SoundManager;
 import dijon.zombiesMain.Data.Players.PlayerDataManager;
 import dijon.zombiesMain.Data.Status;
 import dijon.zombiesMain.Entities.PointDisplay;
@@ -97,8 +94,8 @@ public class ShooterRunnable extends BukkitRunnable {
 
         livingEntityHitMap = new HashMap<>(); //Reset the living entity map
 
-        if(AnimationManager.getCurrentAnimationStatus(p) != AnimationStatus.SHOOTING){
-            AnimationManager.startShootingAnimation(p, gunReference);
+        if(!gunReference.getAnimator(p).getCurrentStatus().equals("shoot")){
+            gunReference.getAnimator(p).startShootingAnimation();
         }
 
         fireAllShots();
@@ -220,7 +217,7 @@ public class ShooterRunnable extends BukkitRunnable {
     public void fullCancel(){
         gunReference.makeRunnableNull();
         if(!PlayerDataManager.getStatus(p).equals(Status.RELOADING)){
-            AnimationManager.startIdleAnimation(p, gunReference);
+            gunReference.getAnimator(p).startIdleAnimation();
             PlayerDataManager.setStatus(p, Status.IDLE);
         }
         resetZoom();

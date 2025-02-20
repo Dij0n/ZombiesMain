@@ -1,6 +1,5 @@
 package dijon.zombiesMain.Data.Players;
 
-import dijon.zombiesMain.Animation.AnimationManager;
 import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
@@ -21,11 +20,8 @@ public class PlayerJoinEventHandler implements Listener {
 
     @EventHandler
     public void onPlayerLeave(PlayerQuitEvent e){
-        Bukkit.getLogger().info("WAAHHAHAHAHA");
         if(PlayerDataManager.getCurrentlyEquipped(e.getPlayer()) == null) return;
-        Bukkit.getLogger().info("YEEEEEEEEEEEEEEEEEE");
-
-        AnimationManager.removeRig(e.getPlayer(), PlayerDataManager.getCurrentlyEquipped(e.getPlayer()));
+        PlayerDataManager.getCurrentlyEquipped(e.getPlayer()).getAnimator(e.getPlayer()).removeRig();
     }
 
 }

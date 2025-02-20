@@ -1,11 +1,11 @@
 package dijon.zombiesMain.Items.Guns.BaseGuns;
 
-import dijon.zombiesMain.Animation.AnimationManager;
 import dijon.zombiesMain.Animation.SoundManager;
 import dijon.zombiesMain.Data.Keys;
 import dijon.zombiesMain.Data.Players.PlayerDataManager;
 import dijon.zombiesMain.Data.Status;
 import dijon.zombiesMain.Items.CustomItems.CustomItem;
+import dijon.zombiesMain.Items.CustomItems.Interfaces.Animated;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Clickable;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Crouchable;
 import dijon.zombiesMain.Items.ItemManager;
@@ -23,7 +23,7 @@ import org.bukkit.util.Vector;
 
 import java.util.Random;
 
-public abstract class Gun extends CustomItem implements Clickable, Crouchable {
+public abstract class Gun extends CustomItem implements Clickable, Crouchable, Animated {
 
     Player p = null;
 
@@ -34,7 +34,6 @@ public abstract class Gun extends CustomItem implements Clickable, Crouchable {
     public int clipAmmo;
     public double damage;
     public double firePerSecond;
-    public AnimationTime animationTime;
     public double bloomAngle;
     public int raysPerShot;
     public int maximumRange;
@@ -112,28 +111,29 @@ public abstract class Gun extends CustomItem implements Clickable, Crouchable {
         if(clipAmmo >= maxClipAmmo) return;
         if(PlayerDataManager.getStatus(p).equals(Status.RELOADING)) return;
 
-        long reloadTicks = (long) (animationTime.getReloadTime() * 20);
+        playReloadSound(p);
+        getAnimator(p).startReloadAnimation();
         PlayerDataManager.setStatus(p, Status.RELOADING);
 
-        //PRE-RELOAD EFFECTS
-
-        playReloadSound(p);
-        AnimationManager.startReloadAnimation(p, this);
-
-        //POST-RELOAD EFFECTS
+        long reloadTicks = (long) (getAnimationTimes().get("reload") * 20);
 
         Bukkit.getScheduler().runTaskLater(ZombiesMain.instance, () -> {
 
-            //Checks to make sure you're still holding this gun
             if(PlayerDataManager.getCurrentlyEquipped(p) == null) return;
             if(!PlayerDataManager.getCurrentlyEquipped(p).getGunId().equals(gunId)) return;
 
             PlayerDataManager.setStatus(p, Status.IDLE);
             reload();
-            AnimationManager.startIdleAnimation(p, this);
         }, reloadTicks);
+    }
 
+    //----------------------------
+    //-------ANIMATION---------------
+    //----------------------------
 
+    @Override
+    public GunHeldItemAnimator getAnimator(Player player){
+        return new GunHeldItemAnimator(PlayerDataManager.getCurrentlyEquipped(player));
     }
 
     //----------------------------
@@ -156,14 +156,14 @@ public abstract class Gun extends CustomItem implements Clickable, Crouchable {
     public void onCrouch(PlayerToggleSneakEvent e){
         Player localPlayer = e.getPlayer();
         if(PlayerDataManager.getCurrentlyEquipped(localPlayer) == null) return;
-        AnimationManager.startScoping(localPlayer, Gun.getGunOffItemStack(localPlayer.getInventory().getItemInMainHand()));
+        getAnimator(localPlayer).startScoping();
     }
 
     @Override
     public void onUncrouch(PlayerToggleSneakEvent e){
         Player localPlayer = e.getPlayer();
         if(PlayerDataManager.getCurrentlyEquipped(localPlayer) == null) return;
-        AnimationManager.stopScoping(localPlayer, Gun.getGunOffItemStack(localPlayer.getInventory().getItemInMainHand()));
+        getAnimator(localPlayer).stopScoping();
     }
 
     //----------------------------
@@ -219,9 +219,6 @@ public abstract class Gun extends CustomItem implements Clickable, Crouchable {
     }
     public double getFirePerSecond() {
         return firePerSecond;
-    }
-    public AnimationTime getAnimationTimes(){
-        return animationTime;
     }
     public int getMaximumRange(){
         return maximumRange;

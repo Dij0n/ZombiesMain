@@ -1,5 +1,6 @@
 package dijon.zombiesMain.Data.Players;
 
+import dijon.zombiesMain.Animation.AnimatedHeldRig;
 import dijon.zombiesMain.Data.Status;
 import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
 import org.bukkit.Bukkit;
@@ -56,6 +57,22 @@ public class PlayerDataManager {
         if(currentlyEquipped != null){
             playerList.get(p.getUniqueId()).getCurrentlyEquipped().setPlayer(p);
         }
+    }
+
+    //------ANIMATED------
+
+    public static AnimatedHeldRig getAnimatedRig(Player p) {
+        return playerList.getOrDefault(p.getUniqueId(), new PlayerData(p.getUniqueId())).getHeldAnimatedRig();
+    }
+
+    public static void setAnimatedRig(Player p, AnimatedHeldRig animatedHeldRig) {
+        playerList.putIfAbsent(p.getUniqueId(), new PlayerData(p.getUniqueId()));
+        playerList.get(p.getUniqueId()).setHeldAnimatedRig(animatedHeldRig);
+    }
+
+    public static void removeAnimatedRig(Player p) {
+        playerList.putIfAbsent(p.getUniqueId(), new PlayerData(p.getUniqueId()));
+        playerList.get(p.getUniqueId()).setHeldAnimatedRig(null);
     }
 
     //------STATUS------
