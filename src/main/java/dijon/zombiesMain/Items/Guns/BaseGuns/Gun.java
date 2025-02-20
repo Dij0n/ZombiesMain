@@ -5,6 +5,7 @@ import dijon.zombiesMain.Data.Keys;
 import dijon.zombiesMain.Data.Players.PlayerDataManager;
 import dijon.zombiesMain.Data.Status;
 import dijon.zombiesMain.Items.CustomItems.CustomItem;
+import dijon.zombiesMain.Items.CustomItems.HeldItemAnimator;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Animated;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Clickable;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Crouchable;
@@ -21,11 +22,13 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.Vector;
 
+import java.util.HashMap;
 import java.util.Random;
 
 public abstract class Gun extends CustomItem implements Clickable, Crouchable, Animated {
 
     Player p = null;
+    public HashMap<String, Double> localAnimationMap = new HashMap<>();
 
     public String gunId;
     public int maxReserveAmmo;
@@ -43,8 +46,9 @@ public abstract class Gun extends CustomItem implements Clickable, Crouchable, A
     public Class<? extends ShooterRunnable> runnableBehavior;
     public ShooterRunnable currentRunnable = null;
 
-    public Gun(){
-
+    public Gun(String gunId){
+        super(gunId);
+        this.gunId = gunId;
     }
 
     //----------------------------
@@ -134,6 +138,11 @@ public abstract class Gun extends CustomItem implements Clickable, Crouchable, A
     @Override
     public GunHeldItemAnimator getAnimator(Player player){
         return new GunHeldItemAnimator(PlayerDataManager.getCurrentlyEquipped(player));
+    }
+
+    @Override
+    public HashMap<String, Double> getAnimationTimes() {
+        return localAnimationMap;
     }
 
     //----------------------------
@@ -320,7 +329,7 @@ public abstract class Gun extends CustomItem implements Clickable, Crouchable, A
     }
 
     @Override
-    public String getID(){
+    public String getItemID(){
         return this.gunId;
     }
 

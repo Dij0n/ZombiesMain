@@ -1,8 +1,7 @@
 package dijon.zombiesMain.Items.Guns.Shooting.Shooters;
 
-import dijon.zombiesMain.Entities.HitMarker;
+import dijon.zombiesMain.Entities.Other.HitMarker;
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Entity;

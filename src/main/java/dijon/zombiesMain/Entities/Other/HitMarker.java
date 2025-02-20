@@ -1,11 +1,9 @@
-package dijon.zombiesMain.Entities;
+package dijon.zombiesMain.Entities.Other;
 
 import dijon.zombiesMain.ZombiesMain;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.title.Title;
-import net.kyori.adventure.title.TitlePart;
-import org.bukkit.Color;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 

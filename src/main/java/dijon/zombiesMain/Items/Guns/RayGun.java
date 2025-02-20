@@ -8,7 +8,7 @@ import org.bukkit.Particle;
 public class RayGun extends Gun {
 
     public RayGun() {
-        gunId = "raygun";
+        super("raygun");
         maxReserveAmmo = 999;
         maxClipAmmo = 20;
         reserveAmmo = maxReserveAmmo;
@@ -23,11 +23,11 @@ public class RayGun extends Gun {
 
         runnableBehavior = ShooterRunnable.class;
 
-        animationMap.put("reload", 4.5);
-        animationMap.put("inspect", 4d);
-        animationMap.put("unholster", 0.5);
-        animationMap.put("scopein", 0.15);
-        animationMap.put("scopeout", 0.15);
+        localAnimationMap.put("reload", 4.5);
+        localAnimationMap.put("inspect", 4d);
+        localAnimationMap.put("unholster", 0.5);
+        localAnimationMap.put("scopein", 0.15);
+        localAnimationMap.put("scopeout", 0.15);
     }
 
 }

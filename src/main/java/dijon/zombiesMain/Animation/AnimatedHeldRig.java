@@ -10,7 +10,7 @@ import org.bukkit.entity.Player;
 
 public class AnimatedHeldRig extends AnimatedRig{
     public AnimatedHeldRig(Player player, CustomItem item) {
-        super(player.getLocation(), item.getID());
+        super(player.getLocation(), item.getItemID());
 
         root.setVisibleByDefault(false);
         player.showEntity(ZombiesMain.instance, root);

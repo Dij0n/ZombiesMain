@@ -1,6 +1,7 @@
 package dijon.zombiesMain.Other;
 
 import dijon.zombiesMain.Data.Players.PlayerJoinEventHandler;
+import dijon.zombiesMain.Entities.CustomEntityListener;
 import dijon.zombiesMain.Items.CustomItems.CustomItemListener;
 import dijon.zombiesMain.Items.Guns.Shooting.GunSwapListener;
 import dijon.zombiesMain.Items.Guns.Shooting.InspectListener;
@@ -16,6 +17,7 @@ public class ListenerManager {
     public static GunSwapListener gunSwapListener;
     public static ReloadListener reloadListener;
     public static InspectListener inspectListener;
+    public static CustomEntityListener customEntityListener;
 
     public static void initializeListeners(ZombiesMain plugin){
         playerJoinEventHandler = new PlayerJoinEventHandler(plugin);
@@ -23,5 +25,6 @@ public class ListenerManager {
         gunSwapListener = new GunSwapListener(plugin);
         reloadListener = new ReloadListener(plugin);
         inspectListener = new InspectListener(plugin);
+        customEntityListener = new CustomEntityListener(plugin);
     }
 }

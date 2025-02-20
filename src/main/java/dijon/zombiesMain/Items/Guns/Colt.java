@@ -8,7 +8,7 @@ import org.bukkit.Particle;
 public class Colt extends Gun {
 
     public Colt() {
-        gunId = "colt";
+        super("colt");
         maxReserveAmmo = 999;
         maxClipAmmo = 20;
         reserveAmmo = maxReserveAmmo;
@@ -23,11 +23,11 @@ public class Colt extends Gun {
 
         runnableBehavior = SemiAutoShooter.class;
 
-        animationMap.put("reload", 2.7);
-        animationMap.put("inspect", 3.8);
-        animationMap.put("unholster", 0.8);
-        animationMap.put("scopein", 0.25);
-        animationMap.put("scopeout", 0.25);
+        localAnimationMap.put("reload", 2.7);
+        localAnimationMap.put("inspect", 3.8);
+        localAnimationMap.put("unholster", 0.8);
+        localAnimationMap.put("scopein", 0.25);
+        localAnimationMap.put("scopeout", 0.25);
     }
 
 }

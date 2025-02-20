@@ -58,7 +58,7 @@ public class ItemManager {
     public static ItemStack getItemStack(CustomItem item){
         ItemStack stack = item.buildItemStack();
         ItemMeta meta = stack.getItemMeta();
-        meta.getPersistentDataContainer().set(Keys.CUSTOMITEM.key(), PersistentDataType.STRING, item.getID());
+        meta.getPersistentDataContainer().set(Keys.CUSTOMITEM.key(), PersistentDataType.STRING, item.getItemID());
         stack.setItemMeta(meta);
         return stack;
 

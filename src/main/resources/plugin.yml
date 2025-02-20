@@ -7,3 +7,5 @@ commands:
     usage: /givegun
   listentities:
     usage: /listentities
+  spawnbox:
+    usage: /spawnbox

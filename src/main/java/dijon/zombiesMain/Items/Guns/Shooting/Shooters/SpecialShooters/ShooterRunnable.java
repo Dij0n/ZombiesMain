@@ -2,7 +2,7 @@ package dijon.zombiesMain.Items.Guns.Shooting.Shooters.SpecialShooters;
 
 import dijon.zombiesMain.Data.Players.PlayerDataManager;
 import dijon.zombiesMain.Data.Status;
-import dijon.zombiesMain.Entities.PointDisplay;
+import dijon.zombiesMain.Entities.Other.PointDisplay;
 import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
 import dijon.zombiesMain.Items.Guns.Shooting.Shooters.Raycast;
 import dijon.zombiesMain.ZombiesMain;

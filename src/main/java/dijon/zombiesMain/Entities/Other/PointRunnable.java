@@ -1,10 +1,6 @@
-package dijon.zombiesMain.Entities;
+package dijon.zombiesMain.Entities.Other;
 
 import dijon.zombiesMain.ZombiesMain;
-import org.bukkit.Location;
-import org.bukkit.attribute.Attribute;
-import org.bukkit.entity.ArmorStand;
-import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.TextDisplay;
 import org.bukkit.scheduler.BukkitRunnable;

@@ -10,7 +10,7 @@ import java.util.HashMap;
 public class Ak19 extends Gun {
 
     public Ak19() {
-        gunId = "ak19";
+        super("ak19");
         maxReserveAmmo = 999;
         maxClipAmmo = 20;
         reserveAmmo = maxReserveAmmo;
@@ -25,11 +25,10 @@ public class Ak19 extends Gun {
 
         runnableBehavior = ShooterRunnable.class;
 
-        animationMap.put("reload", 1.65);
-        animationMap.put("inspect", 3.15);
-        animationMap.put("unholster", 1D);
-        animationMap.put("scopein", 0.5);
-        animationMap.put("scopeout", 0.5);
+        localAnimationMap.put("reload", 1.65);
+        localAnimationMap.put("inspect", 3.15);
+        localAnimationMap.put("unholster", 1D);
+        localAnimationMap.put("scopein", 0.5);
+        localAnimationMap.put("scopeout", 0.5);
     }
-
 }

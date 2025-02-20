@@ -8,7 +8,7 @@ import org.bukkit.Particle;
 public class Olympia extends Gun {
 
     public Olympia() {
-        gunId = "olympia";
+        super("olympia");
         maxReserveAmmo = 999;
         maxClipAmmo = 20;
         reserveAmmo = maxReserveAmmo;
@@ -23,11 +23,11 @@ public class Olympia extends Gun {
 
         runnableBehavior = SemiAutoShooter.class;
 
-        animationMap.put("reload", 1.95);
-        animationMap.put("inspect", 5d);
-        animationMap.put("unholster", 0.5);
-        animationMap.put("scopein", 0.25);
-        animationMap.put("scopeout", 0.25);
+        localAnimationMap.put("reload", 1.95);
+        localAnimationMap.put("inspect", 5d);
+        localAnimationMap.put("unholster", 0.5);
+        localAnimationMap.put("scopein", 0.25);
+        localAnimationMap.put("scopeout", 0.25);
     }
 
 }
