@@ -1,7 +1,6 @@
 package dijon.zombiesMain.Animation;
 
-import dijon.zombiesMain.Items.CustomItems.CustomItem;
-import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
+import dijon.zombiesMain.Items.CustomItems.Templates.CustomItem;
 import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.Entity;

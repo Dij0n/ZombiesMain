@@ -2,7 +2,7 @@ package dijon.zombiesMain.Items.Guns.BaseGuns;
 
 import dijon.zombiesMain.Animation.AnimatedHeldRig;
 import dijon.zombiesMain.Data.Players.PlayerDataManager;
-import dijon.zombiesMain.Items.CustomItems.HeldItemAnimator;
+import dijon.zombiesMain.Items.CustomItems.Templates.HeldItemAnimator;
 import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.Bukkit;
 
@@ -46,16 +46,8 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
         rig.playAnimation("reload");
 
         long reloadTicks = (long) (item.getAnimationTimes().get("reload") * 20);
-        UUID current = rig.getRigUUID();
 
-        Bukkit.getScheduler().runTaskLater(ZombiesMain.instance, () -> {
-
-            if(PlayerDataManager.getAnimatedRig(player) == null) return;
-            if(!PlayerDataManager.getAnimatedRig(player).getRigUUID().equals(current)) return;
-            AnimatedHeldRig updatedRig = PlayerDataManager.getAnimatedRig(player);
-
-            startIdleAnimation();
-        }, reloadTicks);
+        doLater(reloadTicks, rig, this::startIdleAnimation);
     }
 
     public void startInspectAnimation(){

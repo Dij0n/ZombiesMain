@@ -1,4 +1,4 @@
-package dijon.zombiesMain.Items.CustomItems;
+package dijon.zombiesMain.Items.CustomItems.Templates;
 
 import org.bukkit.inventory.ItemStack;
 

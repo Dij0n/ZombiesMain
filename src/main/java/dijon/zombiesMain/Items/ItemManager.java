@@ -1,7 +1,7 @@
 package dijon.zombiesMain.Items;
 
 import dijon.zombiesMain.Data.Keys;
-import dijon.zombiesMain.Items.CustomItems.CustomItem;
+import dijon.zombiesMain.Items.CustomItems.Templates.CustomItem;
 import dijon.zombiesMain.Items.Guns.*;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;

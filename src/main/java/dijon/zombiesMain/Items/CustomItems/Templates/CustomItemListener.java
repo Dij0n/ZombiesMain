@@ -1,10 +1,11 @@
-package dijon.zombiesMain.Items.Guns.Shooting;
+package dijon.zombiesMain.Items.CustomItems.Templates;
 
 import dijon.zombiesMain.Data.Keys;
 import dijon.zombiesMain.Data.Players.PlayerDataManager;
 import dijon.zombiesMain.Data.Status;
-import dijon.zombiesMain.Items.CustomItems.CustomItem;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Animated;
+import dijon.zombiesMain.Items.CustomItems.Interfaces.Clickable;
+import dijon.zombiesMain.Items.CustomItems.Interfaces.Crouchable;
 import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
 import dijon.zombiesMain.Items.ItemManager;
 import dijon.zombiesMain.ZombiesMain;
@@ -13,15 +14,43 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerItemHeldEvent;
+import org.bukkit.event.player.PlayerToggleSneakEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 
-public class GunSwapListener implements Listener {
+public class CustomItemListener implements Listener {
 
-    public GunSwapListener(ZombiesMain plugin) {
+    public CustomItemListener(ZombiesMain plugin){
         plugin.getServer().getPluginManager().registerEvents(this, plugin);
+    }
+
+    @EventHandler
+    public void detectClick(PlayerInteractEvent e) {
+
+        ItemStack item = e.getPlayer().getInventory().getItemInMainHand();
+
+        if (ItemManager.isCustomItem(item)) {
+            CustomItem customItem = ItemManager.getItemByItemStack(item);
+            if(customItem instanceof Clickable clickable){
+                if(e.getAction().isRightClick()) clickable.onRightClick(e);
+                if(e.getAction().isLeftClick()) clickable.onLeftClick(e);
+            }
+        }
+    }
+
+    @EventHandler
+    public void detectCrouch(PlayerToggleSneakEvent e) {
+        ItemStack item = e.getPlayer().getInventory().getItemInMainHand();
+        if (ItemManager.isCustomItem(item)) {
+            CustomItem customItem = ItemManager.getItemByItemStack(item);
+            if(customItem instanceof Crouchable crouchable){
+                if(e.isSneaking()) crouchable.onCrouch(e);
+                else crouchable.onUncrouch(e);
+            }
+        }
     }
 
     @EventHandler(priority = EventPriority.HIGH)
@@ -75,8 +104,8 @@ public class GunSwapListener implements Listener {
             if(customItem instanceof Gun){
                 onGunSwapFrom(item, e.getPlayer());
             }
-            if(customItem instanceof Animated){
-                onAnimatedSwapFrom(e.getPlayer());
+            if(customItem instanceof Animated animated){
+                onAnimatedSwapFrom(e.getPlayer(), animated);
             }
         }
 
@@ -94,11 +123,8 @@ public class GunSwapListener implements Listener {
         PlayerDataManager.getCurrentlyEquipped(player).playUnholsterSound(player);
     }
 
-    private void onAnimatedSwapFrom(Player player){
-        if(PlayerDataManager.getAnimatedRig(player) == null) return;
-        PlayerDataManager.getAnimatedRig(player).killRig();
-        PlayerDataManager.removeAnimatedRig(player);
+    private void onAnimatedSwapFrom(Player player, Animated animated){
+        animated.getAnimator(player).removeRig();
     }
-
 
 }

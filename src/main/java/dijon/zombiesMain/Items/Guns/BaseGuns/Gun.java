@@ -4,8 +4,7 @@ import dijon.zombiesMain.Animation.SoundManager;
 import dijon.zombiesMain.Data.Keys;
 import dijon.zombiesMain.Data.Players.PlayerDataManager;
 import dijon.zombiesMain.Data.Status;
-import dijon.zombiesMain.Items.CustomItems.CustomItem;
-import dijon.zombiesMain.Items.CustomItems.HeldItemAnimator;
+import dijon.zombiesMain.Items.CustomItems.Templates.CustomItem;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Animated;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Clickable;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Crouchable;
@@ -45,6 +44,7 @@ public abstract class Gun extends CustomItem implements Clickable, Crouchable, A
 
     public Class<? extends ShooterRunnable> runnableBehavior;
     public ShooterRunnable currentRunnable = null;
+    public GunHeldItemAnimator gunHeldItemAnimator;
 
     public Gun(String gunId){
         super(gunId);
