@@ -7,8 +7,7 @@ import dijon.zombiesMain.Data.Players.PlayerDataManager;
 import dijon.zombiesMain.Data.Status;
 import dijon.zombiesMain.Entities.EntityManager;
 import dijon.zombiesMain.Entities.StaticModels.StaticModel;
-import dijon.zombiesMain.Items.CustomItems.Templates.CustomItem;
-import dijon.zombiesMain.Items.CustomItems.Interfaces.Animated;
+import dijon.zombiesMain.Items.CustomItems.Templates.CustomAnimatedItem;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Clickable;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Crouchable;
 import dijon.zombiesMain.Items.ItemManager;
@@ -27,7 +26,7 @@ import org.bukkit.util.Vector;
 import java.util.HashMap;
 import java.util.Random;
 
-public abstract class Gun extends CustomItem implements Clickable, Crouchable, Animated {
+public abstract class Gun extends CustomAnimatedItem implements Clickable, Crouchable {
 
     Player p = null;
 

@@ -3,9 +3,9 @@ package dijon.zombiesMain.Items.CustomItems;
 import dijon.zombiesMain.Data.Keys;
 import dijon.zombiesMain.Data.Players.PlayerDataManager;
 import dijon.zombiesMain.Data.Status;
-import dijon.zombiesMain.Items.CustomItems.Interfaces.Animated;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Clickable;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Crouchable;
+import dijon.zombiesMain.Items.CustomItems.Templates.CustomAnimatedItem;
 import dijon.zombiesMain.Items.CustomItems.Templates.CustomItem;
 import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
 import dijon.zombiesMain.Items.ItemManager;
@@ -74,7 +74,7 @@ public class CustomItemListener implements Listener {
             if(customItem instanceof Gun){
                 onGunSwapTo(item, e.getPlayer());
             }
-            if(customItem instanceof Animated animated){
+            if(customItem instanceof CustomAnimatedItem animated){
                 onAnimatedSwapTo(animated, e.getPlayer());
             }
         }
@@ -86,7 +86,7 @@ public class CustomItemListener implements Listener {
         Bukkit.getLogger().info(gun.getPlayer().name().toString());
     }
 
-    private void onAnimatedSwapTo(Animated animated, Player player){
+    private void onAnimatedSwapTo(CustomAnimatedItem animated, Player player){
         animated.getAnimator(player).summonRig();
     }
 
@@ -104,7 +104,7 @@ public class CustomItemListener implements Listener {
             if(customItem instanceof Gun){
                 onGunSwapFrom(item, e.getPlayer());
             }
-            if(customItem instanceof Animated animated){
+            if(customItem instanceof CustomAnimatedItem animated){
                 onAnimatedSwapFrom(e.getPlayer(), animated);
             }
         }
@@ -122,7 +122,7 @@ public class CustomItemListener implements Listener {
         item.setItemMeta(meta);
     }
 
-    private void onAnimatedSwapFrom(Player player, Animated animated){
+    private void onAnimatedSwapFrom(Player player, CustomAnimatedItem animated){
         animated.getAnimator(player).removeRig();
     }
 

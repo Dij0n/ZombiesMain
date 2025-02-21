@@ -54,7 +54,7 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
         rig.playAnimation("reload");
         SoundManager.playSoundLocally(player, gunID + ".reload");
 
-        long reloadTicks = (long) (item.getAnimationTimes().get(gunID + "reload") * 20);
+        long reloadTicks = (long) (item.getAnimationTimes().get("reload") * 20);
 
         doLater(reloadTicks, rig, this::startIdleAnimation);
     }
@@ -67,7 +67,7 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
         rig.playAnimation("inspect");
         SoundManager.playSoundLocally(player, gunID + ".inspect");
 
-        long inspectTicks = (long) (item.getAnimationTimes().get(gunID + "inspect") * 20);
+        long inspectTicks = (long) (item.getAnimationTimes().get("inspect") * 20);
 
         doLater(inspectTicks, rig, ()->{
             AnimatedHeldRig updatedRig = PlayerDataManager.getAnimatedRig(player);
@@ -83,7 +83,7 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
 
         rig.playAnimation("scopein");
 
-        long scopeInTime = (long) (item.getAnimationTimes().get(gunID + "scopein") * 20);
+        long scopeInTime = (long) (item.getAnimationTimes().get("scopein") * 20);
 
         doLater(scopeInTime, rig, ()->{
             AnimatedHeldRig updatedRig = PlayerDataManager.getAnimatedRig(player);
@@ -103,7 +103,7 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
 
         rig.playAnimation("scopeout");
 
-        long scopeOutTime = (long) (item.getAnimationTimes().get(gunID + "scopeout") * 20);
+        long scopeOutTime = (long) (item.getAnimationTimes().get("scopeout") * 20);
 
         doLater(scopeOutTime, rig, ()->{
             AnimatedHeldRig updatedRig = PlayerDataManager.getAnimatedRig(player);

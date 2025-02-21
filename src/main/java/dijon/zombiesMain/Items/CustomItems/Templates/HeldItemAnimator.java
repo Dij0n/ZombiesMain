@@ -3,7 +3,6 @@ package dijon.zombiesMain.Items.CustomItems.Templates;
 import dijon.zombiesMain.Animation.AnimatedHeldRig;
 import dijon.zombiesMain.Animation.SoundManager;
 import dijon.zombiesMain.Data.Players.PlayerDataManager;
-import dijon.zombiesMain.Items.CustomItems.Interfaces.Animated;
 import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -12,10 +11,10 @@ import java.util.UUID;
 
 public class HeldItemAnimator {
 
-    public Animated item;
+    public CustomAnimatedItem item;
     public Player player;
 
-    public HeldItemAnimator(Animated item, Player player) {
+    public HeldItemAnimator(CustomAnimatedItem item, Player player) {
         this.item = item;
         this.player = player;
     }
@@ -25,9 +24,9 @@ public class HeldItemAnimator {
         AnimatedHeldRig rig = PlayerDataManager.getAnimatedRig(player);
         if(rig != null) return;
 
-        rig = new AnimatedHeldRig(player, item.getCustomItem());
+        rig = new AnimatedHeldRig(player, item);
         rig.playAnimation("unholster");
-        SoundManager.playSoundLocally(player, item.getCustomItem().getItemID() + ".unholster");
+        SoundManager.playSoundLocally(player, item.getItemID() + ".unholster");
 
         long unHolsterTime = (long) (item.getAnimationTimes().get("unholster") * 20);
 
@@ -45,7 +44,7 @@ public class HeldItemAnimator {
     }
 
     public void removeRig(){
-        SoundManager.playSoundLocally(player, item.getCustomItem().getItemID() + ".holster");
+        SoundManager.playSoundLocally(player, item.getItemID() + ".holster");
         if(PlayerDataManager.getAnimatedRig(player) == null) return;
         PlayerDataManager.getAnimatedRig(player).killRig();
         PlayerDataManager.removeAnimatedRig(player);
