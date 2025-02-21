@@ -3,9 +3,12 @@ package dijon.zombiesMain.Entities.Templates;
 import dijon.zombiesMain.Animation.AnimatedRig;
 import org.bukkit.Location;
 
+import java.util.HashMap;
 import java.util.UUID;
 
 public abstract class CustomEntity {
+
+    public HashMap<String, Double> localAnimationMap = new HashMap<>();
 
     public String entityID;
     public AnimatedRig rig;
@@ -17,6 +20,9 @@ public abstract class CustomEntity {
     }
 
     public abstract EntityAnimator getAnimator();
+    public HashMap<String, Double> getAnimationTime(){
+        return localAnimationMap;
+    }
 
     public void summon(Location location){
         rig = new AnimatedRig(location, entityID);
@@ -28,6 +34,10 @@ public abstract class CustomEntity {
 
     public void removeRig(){
         rig.killRig();
+    }
+
+    public Location getLocation(){
+        return rig.getLocation();
     }
 
 

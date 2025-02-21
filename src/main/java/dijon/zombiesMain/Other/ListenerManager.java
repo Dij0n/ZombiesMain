@@ -2,7 +2,7 @@ package dijon.zombiesMain.Other;
 
 import dijon.zombiesMain.Data.Players.PlayerJoinEventHandler;
 import dijon.zombiesMain.Entities.CustomEntityListener;
-import dijon.zombiesMain.Items.CustomItems.Templates.CustomItemListener;
+import dijon.zombiesMain.Items.CustomItems.CustomItemListener;
 import dijon.zombiesMain.Items.Guns.Shooting.InspectListener;
 import dijon.zombiesMain.Items.Guns.Shooting.ReloadListener;
 import dijon.zombiesMain.ZombiesMain;

@@ -2,6 +2,8 @@ package dijon.zombiesMain.Items.CustomItems.Templates;
 
 import org.bukkit.inventory.ItemStack;
 
+import java.util.HashMap;
+
 public abstract class CustomItem {
 
     String itemID;

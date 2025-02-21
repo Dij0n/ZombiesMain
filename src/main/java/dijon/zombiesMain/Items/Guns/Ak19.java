@@ -5,8 +5,6 @@ import dijon.zombiesMain.Items.Guns.Shooting.Shooters.SpecialShooters.ShooterRun
 import org.bukkit.Color;
 import org.bukkit.Particle;
 
-import java.util.HashMap;
-
 public class Ak19 extends Gun {
 
     public Ak19() {
@@ -25,10 +23,10 @@ public class Ak19 extends Gun {
 
         runnableBehavior = ShooterRunnable.class;
 
-        localAnimationMap.put("reload", 1.65);
-        localAnimationMap.put("inspect", 3.15);
-        localAnimationMap.put("unholster", 1D);
-        localAnimationMap.put("scopein", 0.5);
-        localAnimationMap.put("scopeout", 0.5);
+        overallAnimationMap.put(getGunId() + "reload", 1.65);
+        overallAnimationMap.put(getGunId() + "inspect", 3.15);
+        overallAnimationMap.put(getGunId() + "unholster", 1D);
+        overallAnimationMap.put(getGunId() + "scopein", 0.5);
+        overallAnimationMap.put(getGunId() + "scopeout", 0.5);
     }
 }

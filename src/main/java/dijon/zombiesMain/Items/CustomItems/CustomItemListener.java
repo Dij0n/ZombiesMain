@@ -1,4 +1,4 @@
-package dijon.zombiesMain.Items.CustomItems.Templates;
+package dijon.zombiesMain.Items.CustomItems;
 
 import dijon.zombiesMain.Data.Keys;
 import dijon.zombiesMain.Data.Players.PlayerDataManager;
@@ -6,6 +6,7 @@ import dijon.zombiesMain.Data.Status;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Animated;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Clickable;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Crouchable;
+import dijon.zombiesMain.Items.CustomItems.Templates.CustomItem;
 import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
 import dijon.zombiesMain.Items.ItemManager;
 import dijon.zombiesMain.ZombiesMain;

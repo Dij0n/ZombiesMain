@@ -1,9 +1,12 @@
 package dijon.zombiesMain.Items.Guns.BaseGuns;
 
+import dijon.zombiesMain.Animation.AnimatedRig;
 import dijon.zombiesMain.Animation.SoundManager;
 import dijon.zombiesMain.Data.Keys;
 import dijon.zombiesMain.Data.Players.PlayerDataManager;
 import dijon.zombiesMain.Data.Status;
+import dijon.zombiesMain.Entities.EntityManager;
+import dijon.zombiesMain.Entities.StaticModels.StaticModel;
 import dijon.zombiesMain.Items.CustomItems.Templates.CustomItem;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Animated;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Clickable;
@@ -27,7 +30,6 @@ import java.util.Random;
 public abstract class Gun extends CustomItem implements Clickable, Crouchable, Animated {
 
     Player p = null;
-    public HashMap<String, Double> localAnimationMap = new HashMap<>();
 
     public String gunId;
     public int maxReserveAmmo;
@@ -71,9 +73,6 @@ public abstract class Gun extends CustomItem implements Clickable, Crouchable, A
             reserveAmmo -= ammoToReload; //If all's good all's good
             clipAmmo = maxClipAmmo;
         }
-
-
-
     }
 
     //----------------------------
@@ -136,11 +135,6 @@ public abstract class Gun extends CustomItem implements Clickable, Crouchable, A
     @Override
     public GunHeldItemAnimator getAnimator(Player player){
         return new GunHeldItemAnimator(PlayerDataManager.getCurrentlyEquipped(player));
-    }
-
-    @Override
-    public HashMap<String, Double> getAnimationTimes() {
-        return localAnimationMap;
     }
 
     //----------------------------

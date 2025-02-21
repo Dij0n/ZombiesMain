@@ -23,11 +23,11 @@ public class Colt extends Gun {
 
         runnableBehavior = SemiAutoShooter.class;
 
-        localAnimationMap.put("reload", 2.7);
-        localAnimationMap.put("inspect", 3.8);
-        localAnimationMap.put("unholster", 0.8);
-        localAnimationMap.put("scopein", 0.25);
-        localAnimationMap.put("scopeout", 0.25);
+        overallAnimationMap.put(getGunId() + "reload", 2.7);
+        overallAnimationMap.put(getGunId() + "inspect", 3.8);
+        overallAnimationMap.put(getGunId() + "unholster", 0.6);
+        overallAnimationMap.put(getGunId() + "scopein", 0.25);
+        overallAnimationMap.put(getGunId() + "scopeout", 0.25);
     }
 
 }

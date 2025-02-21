@@ -23,11 +23,11 @@ public class Olympia extends Gun {
 
         runnableBehavior = SemiAutoShooter.class;
 
-        localAnimationMap.put("reload", 1.95);
-        localAnimationMap.put("inspect", 5d);
-        localAnimationMap.put("unholster", 0.5);
-        localAnimationMap.put("scopein", 0.25);
-        localAnimationMap.put("scopeout", 0.25);
+        overallAnimationMap.put(getGunId() + "reload", 1.95);
+        overallAnimationMap.put(getGunId() + "inspect", 5d);
+        overallAnimationMap.put(getGunId() + "unholster", 0.5);
+        overallAnimationMap.put(getGunId() + "scopein", 0.25);
+        overallAnimationMap.put(getGunId() + "scopeout", 0.25);
     }
 
 }

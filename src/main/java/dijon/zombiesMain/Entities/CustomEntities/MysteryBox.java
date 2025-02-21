@@ -7,6 +7,8 @@ import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.Bukkit;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 
+import java.util.HashMap;
+
 public class MysteryBox extends CustomInteractableEntity {
 
     public MysteryBox() {
@@ -15,21 +17,13 @@ public class MysteryBox extends CustomInteractableEntity {
 
     @Override
     public void onInteract(PlayerInteractEntityEvent e) {
-        e.getPlayer().sendMessage("Hello!" + getEntityUUID());
-        getAnimator().openAnimation();
-        Bukkit.getScheduler().runTaskLater(ZombiesMain.instance, ()->{
-            getAnimator().idleOpenAnimation();
-        }, 18);
-        Bukkit.getScheduler().runTaskLater(ZombiesMain.instance, ()->{
-            getAnimator().closeAnimation();
-        }, 100);
-        Bukkit.getScheduler().runTaskLater(ZombiesMain.instance, ()->{
-            EntityManager.removeCustomEntity(this);
-        }, 115);
+
+        getAnimator().fullOpenAnimation();
+
     }
 
     @Override
     public MysteryBoxAnimator getAnimator() {
-        return new MysteryBoxAnimator(rig);
+        return new MysteryBoxAnimator(this, rig);
     }
 }

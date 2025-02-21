@@ -23,11 +23,11 @@ public class Revolver extends Gun {
 
         runnableBehavior = SemiAutoShooter.class;
 
-        localAnimationMap.put("reload", 3d);
-        localAnimationMap.put("inspect", 3d);
-        localAnimationMap.put("unholster", 1d);
-        localAnimationMap.put("scopein", 0.5);
-        localAnimationMap.put("scopeout", 0.5);
+        overallAnimationMap.put(getGunId() + "reload", 3d);
+        overallAnimationMap.put(getGunId() + "inspect", 3d);
+        overallAnimationMap.put(getGunId() + "unholster", 1d);
+        overallAnimationMap.put(getGunId() + "scopein", 0.5);
+        overallAnimationMap.put(getGunId() + "scopeout", 0.5);
     }
 
 }

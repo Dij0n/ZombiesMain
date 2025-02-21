@@ -4,6 +4,7 @@ import dijon.zombiesMain.Commands.givegun;
 import dijon.zombiesMain.Commands.givegunTC;
 import dijon.zombiesMain.Commands.listentities;
 import dijon.zombiesMain.Commands.spawnbox;
+import dijon.zombiesMain.Entities.EntityManager;
 import dijon.zombiesMain.HUD.HUDDisplay;
 import dijon.zombiesMain.Items.Guns.Shooting.Shooters.RaycastSets;
 import dijon.zombiesMain.Items.ItemManager;
@@ -22,6 +23,7 @@ public final class ZombiesMain extends JavaPlugin {
         ItemManager.initializeItemList();
         ListenerManager.initializeListeners(this);
         RaycastSets.initialize();
+        EntityManager.initializeStaticGunModels();
 
 
 

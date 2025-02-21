@@ -48,6 +48,10 @@ public class AnimatedRig {
         return rigUUID;
     }
 
+    public Location getLocation(){
+        return root.getLocation();
+    }
+
     //----HELPERS-----
 
     private void attachToRoot(){

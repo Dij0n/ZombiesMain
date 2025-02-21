@@ -5,10 +5,12 @@ import org.bukkit.Location;
 
 public class EntityAnimator {
 
+    public CustomEntity entity;
     public AnimatedRig rigReference;
     public String entityID;
 
-    public EntityAnimator(AnimatedRig rig, String entityID){
+    public EntityAnimator(CustomEntity entity, AnimatedRig rig, String entityID){
+        this.entity = entity;
         this.rigReference = rig;
         this.entityID = entityID;
     }
