@@ -1,6 +1,7 @@
 package dijon.zombiesMain.Items.CustomItems.Templates;
 
 import dijon.zombiesMain.Animation.AnimatedHeldRig;
+import dijon.zombiesMain.Animation.SoundManager;
 import dijon.zombiesMain.Data.Players.PlayerDataManager;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Animated;
 import dijon.zombiesMain.ZombiesMain;
@@ -24,8 +25,10 @@ public class HeldItemAnimator {
         AnimatedHeldRig rig = PlayerDataManager.getAnimatedRig(player);
         if(rig != null) return;
 
-        rig = new AnimatedHeldRig(player, (CustomItem) item);
+        rig = new AnimatedHeldRig(player, item.getCustomItem());
         rig.playAnimation("unholster");
+        SoundManager.playSoundLocally(player, item.getCustomItem().getItemID() + ".unholster");
+
         long unHolsterTime = (long) (item.getAnimationTimes().get("unholster") * 20);
 
         PlayerDataManager.setAnimatedRig(player, rig);
@@ -42,6 +45,7 @@ public class HeldItemAnimator {
     }
 
     public void removeRig(){
+        SoundManager.playSoundLocally(player, item.getCustomItem().getItemID() + ".holster");
         if(PlayerDataManager.getAnimatedRig(player) == null) return;
         PlayerDataManager.getAnimatedRig(player).killRig();
         PlayerDataManager.removeAnimatedRig(player);

@@ -44,7 +44,6 @@ public abstract class Gun extends CustomItem implements Clickable, Crouchable, A
 
     public Class<? extends ShooterRunnable> runnableBehavior;
     public ShooterRunnable currentRunnable = null;
-    public GunHeldItemAnimator gunHeldItemAnimator;
 
     public Gun(String gunId){
         super(gunId);
@@ -115,7 +114,6 @@ public abstract class Gun extends CustomItem implements Clickable, Crouchable, A
         if(clipAmmo >= maxClipAmmo) return;
         if(PlayerDataManager.getStatus(p).equals(Status.RELOADING)) return;
 
-        playReloadSound(p);
         getAnimator(p).startReloadAnimation();
         PlayerDataManager.setStatus(p, Status.RELOADING);
 
@@ -173,30 +171,6 @@ public abstract class Gun extends CustomItem implements Clickable, Crouchable, A
         Player localPlayer = e.getPlayer();
         if(PlayerDataManager.getCurrentlyEquipped(localPlayer) == null) return;
         getAnimator(localPlayer).stopScoping();
-    }
-
-    //----------------------------
-    //---------SOUNDS-------------
-    //----------------------------
-
-    public void playShotSound(Player p){
-        SoundManager.playSoundLocally(p, getGunId() + ".shot", 0.3f);
-    }
-
-    public void playReloadSound(Player p){
-        SoundManager.playSoundLocally(p, getGunId() + ".reload", 0.3f);
-    }
-
-    public void playInspectSound(Player p){
-        SoundManager.playSoundLocally(p, getGunId() + ".inspect", 0.3f);
-    }
-
-    public void playHolsterSound(Player p){
-        SoundManager.playSoundLocally(p, getGunId() + ".holster", 0.3f);
-    }
-
-    public void playUnholsterSound(Player p){
-        SoundManager.playSoundLocally(p, getGunId() + ".unholster", 0.3f);
     }
 
     //----------------------------

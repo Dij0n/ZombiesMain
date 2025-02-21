@@ -83,7 +83,6 @@ public class CustomItemListener implements Listener {
         Gun gun = Gun.getGunOffItemStack(item);
         PlayerDataManager.setCurrentlyEquipped(player, gun);
         Bukkit.getLogger().info(gun.getPlayer().name().toString());
-        gun.playUnholsterSound(player); //Eventually merge this into the animated interface
     }
 
     private void onAnimatedSwapTo(Animated animated, Player player){
@@ -120,7 +119,6 @@ public class CustomItemListener implements Listener {
         meta.getPersistentDataContainer().set(Keys.RESERVE.key(), PersistentDataType.INTEGER, newReserveAmmo);
 
         item.setItemMeta(meta);
-        PlayerDataManager.getCurrentlyEquipped(player).playUnholsterSound(player);
     }
 
     private void onAnimatedSwapFrom(Player player, Animated animated){

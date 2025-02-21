@@ -1,17 +1,22 @@
 package dijon.zombiesMain.Items.Guns.BaseGuns;
 
 import dijon.zombiesMain.Animation.AnimatedHeldRig;
+import dijon.zombiesMain.Animation.SoundManager;
 import dijon.zombiesMain.Data.Players.PlayerDataManager;
 import dijon.zombiesMain.Items.CustomItems.Templates.HeldItemAnimator;
 import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.Bukkit;
+import org.bukkit.Sound;
 
 import java.util.UUID;
 
 public class GunHeldItemAnimator extends HeldItemAnimator {
 
+    Gun gun;
+
     public GunHeldItemAnimator(Gun gun) {
         super(gun, gun.getPlayer());
+        this.gun = gun;
     }
 
     @Override
@@ -19,7 +24,6 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
         if(PlayerDataManager.getAnimatedRig(player) == null) return;
         AnimatedHeldRig rig = PlayerDataManager.getAnimatedRig(player);
         if(player.getPassengers().isEmpty()) return;
-
         if(rig.getCurrentAnimation().equals("idle")) return;
 
         if(player.isSneaking()){
@@ -33,6 +37,8 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
         if(PlayerDataManager.getAnimatedRig(player) == null) return;
         AnimatedHeldRig rig = PlayerDataManager.getAnimatedRig(player);
 
+        SoundManager.playSoundLocally(player, item.getCustomItem().getItemID() + ".shoot");
+
         if(player.isSneaking()){
             rig.playAnimation("scopeshoot");
         }else{
@@ -44,6 +50,7 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
         if(PlayerDataManager.getAnimatedRig(player) == null) return;
         AnimatedHeldRig rig = PlayerDataManager.getAnimatedRig(player);
         rig.playAnimation("reload");
+        SoundManager.playSoundLocally(player, item.getCustomItem().getItemID() + ".reload");
 
         long reloadTicks = (long) (item.getAnimationTimes().get("reload") * 20);
 
@@ -56,6 +63,7 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
         if(rig.getCurrentAnimation().equals("inspect")) return;
 
         rig.playAnimation("inspect");
+        SoundManager.playSoundLocally(player, item.getCustomItem().getItemID() + ".inspect");
 
         long inspectTicks = (long) (item.getAnimationTimes().get("inspect") * 20);
 
@@ -99,6 +107,8 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
             AnimatedHeldRig updatedRig = PlayerDataManager.getAnimatedRig(player);
             if(updatedRig.getCurrentAnimation().equals("shoot") || updatedRig.getCurrentAnimation().equals("scopeshoot")){
                 updatedRig.playAnimation("shoot");
+            }else if (updatedRig.getCurrentAnimation().equals("reload")){
+                //Nothing!
             }else{
                 updatedRig.playAnimation("idle");
             }

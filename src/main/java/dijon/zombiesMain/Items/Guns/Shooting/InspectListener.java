@@ -24,7 +24,6 @@ public class InspectListener implements Listener {
             e.setCancelled(true);
 
             Gun gun = Gun.getGunOffItemStack(e.getItemDrop().getItemStack());
-            gun.playInspectSound(p);
             gun.getAnimator(p).startInspectAnimation();
 
         }

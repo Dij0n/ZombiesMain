@@ -111,7 +111,6 @@ public class ShooterRunnable extends BukkitRunnable {
             Raycast ray = new Raycast(p, gunReference.getMaximumRange(), 2, gunReference.getBloomAngle(), bloomEnabled, gunReference.getParticle(), gunReference.getRandomizedDust(30));
 
             p.getWorld().spawnParticle(gunReference.getParticle(), ray.getFinalLoc(), 5, 0, 0, 0, 0, gunReference.getRandomizedDust(30), true);
-            gunReference.playShotSound(p);
 
             if(ray.getEntities() != null){
                 entityShotLanded(ray, gunReference.getRaysPerShot());
