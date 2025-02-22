@@ -4,6 +4,7 @@ import dijon.zombiesMain.Entities.CustomEntities.MysteryBox;
 import dijon.zombiesMain.Entities.EntityManager;
 import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -16,8 +17,11 @@ public class spawnbox implements CommandExecutor {
     public boolean onCommand(@NotNull CommandSender commandSender, @NotNull Command command, @NotNull String s, @NotNull String @NotNull [] strings) {
         Player player = (Player) commandSender;
 
+        Location location = player.getLocation();
+        location.setYaw(location.getYaw() - 180);
+
         Bukkit.getScheduler().runTaskLater(ZombiesMain.instance, ()->{
-            EntityManager.summonCustomEntity(player.getLocation(), new MysteryBox());
+            EntityManager.summonCustomEntity(location, new MysteryBox());
         }, 2);
 
 

@@ -23,4 +23,8 @@ public class EntityAnimator {
         rigReference.killRig();
     }
 
+    public void setRigReference(AnimatedRig rig){
+        this.rigReference = rig;
+    }
+
 }

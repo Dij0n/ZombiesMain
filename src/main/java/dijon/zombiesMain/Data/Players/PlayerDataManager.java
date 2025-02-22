@@ -3,8 +3,10 @@ package dijon.zombiesMain.Data.Players;
 import dijon.zombiesMain.Animation.AnimatedHeldRig;
 import dijon.zombiesMain.Data.Status;
 import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
+import dijon.zombiesMain.Items.ItemManager;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 
 import java.util.HashMap;
 import java.util.UUID;
@@ -82,6 +84,26 @@ public class PlayerDataManager {
     public static void setStatus(Player p, Status status) {
         playerList.putIfAbsent(p.getUniqueId(), new PlayerData(p.getUniqueId()));
         playerList.get(p.getUniqueId()).setStatus(status);
+    }
+
+
+    //------SUPER-AWESOME-GUN-METHODS!!-------
+
+    public static void applyGunToPlayer(Player p, String gunID){
+
+        //Remove old gun
+        if(getCurrentlyEquipped(p) != null){
+            getCurrentlyEquipped(p).getAnimator(p).removeRig();
+            PlayerDataManager.getCurrentlyEquipped(p).cancelShooting();
+            PlayerDataManager.setCurrentlyEquipped(p, null);
+        }
+
+        //Set new gun
+        ItemStack item = ItemManager.getItemStack(ItemManager.getItemByID(gunID));
+        p.getInventory().setItem(p.getInventory().getHeldItemSlot(), item);
+        Gun newGun = Gun.getGunOffItemStack(item);
+        PlayerDataManager.setCurrentlyEquipped(p, newGun);
+        newGun.getAnimator(p).summonRig();
     }
 
 

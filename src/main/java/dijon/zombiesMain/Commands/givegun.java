@@ -18,7 +18,7 @@ public class givegun implements CommandExecutor {
             player.sendMessage(Component.text("Incorrect usage! /givegun <gunID>"));
         }
 
-        ItemStack gun = ItemManager.getItemStack(ItemManager.getNewItemInstanceByID(strings[0]));
+        ItemStack gun = ItemManager.getItemStack(ItemManager.getItemByID(strings[0]));
 
         player.getInventory().addItem(gun);
         return true;

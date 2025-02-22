@@ -12,8 +12,8 @@ public class AnimationCommands {
     //NEW
 
     public static void summonRig(Location location, String entityID){
-        Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "execute positioned " + location.getX() + " " + location.getY() + " " + location.getZ() +  " run function animated_java:" + entityID + "/summon {args:{}}");
-        Bukkit.getLogger().info("execute positioned " + location.getX() + " " + location.getY() + " " + location.getZ() +  " run function animated_java:" + entityID + "/summon {args:{}}");
+        Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "execute positioned " + location.getX() + " " + location.getY() + " " + location.getZ() + " rotated " + location.getYaw() + " ~ run function animated_java:" + entityID + "/summon {args:{}}");
+        Bukkit.getLogger().info("execute positioned " + location.getX() + " " + location.getY() + " " + location.getZ() + " rotated " + location.getYaw() + " ~ run function animated_java:" + entityID + "/summon {args:{}}");
     }
 
     public static void removeRig(UUID uuid, String entityID){

@@ -13,6 +13,7 @@ public abstract class CustomEntity {
     public String entityID;
     public AnimatedRig rig;
     public UUID entityUUID;
+    public boolean removed = false;
 
     public CustomEntity(String entityID){
         this.entityID = entityID;
@@ -20,6 +21,7 @@ public abstract class CustomEntity {
     }
 
     public abstract EntityAnimator getAnimator();
+
     public HashMap<String, Double> getAnimationTime(){
         return localAnimationMap;
     }
@@ -33,11 +35,16 @@ public abstract class CustomEntity {
     }
 
     public void removeRig(){
+        removed = true;
         rig.killRig();
     }
 
     public Location getLocation(){
         return rig.getLocation();
+    }
+
+    public boolean isRemoved(){
+        return removed;
     }
 
 

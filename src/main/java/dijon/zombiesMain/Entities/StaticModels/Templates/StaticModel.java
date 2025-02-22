@@ -1,4 +1,4 @@
-package dijon.zombiesMain.Entities.StaticModels;
+package dijon.zombiesMain.Entities.StaticModels.Templates;
 
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -18,10 +18,9 @@ public abstract class StaticModel {
     public Vector3f scale = null;
     public Vector3f rotation = null;
 
-
     public ItemDisplay itemDisplay;
 
-    private StaticModel currentModel = this;
+    public StaticModel currentModel = this;
 
     public StaticModel(String modelPath){
         this.modelPath = modelPath;
@@ -65,7 +64,10 @@ public abstract class StaticModel {
     }
 
     public void applyModel(StaticModel model){ //ONLY FOR MYSTERY BOX FUCK THE MYSTERY BOX FUCK IT FUCK IT
+        applyModelChanges(model); //Empty for overrides
+    }
 
+    public void applyModelChanges(StaticModel model){
         Transformation transformation = itemDisplay.getTransformation();
 
         //Undo original changes

@@ -15,6 +15,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.inventory.InventoryPickupItemEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerItemHeldEvent;
 import org.bukkit.event.player.PlayerToggleSneakEvent;
@@ -83,7 +84,6 @@ public class CustomItemListener implements Listener {
     private void onGunSwapTo(ItemStack item, Player player){
         Gun gun = Gun.getGunOffItemStack(item);
         PlayerDataManager.setCurrentlyEquipped(player, gun);
-        Bukkit.getLogger().info(gun.getPlayer().name().toString());
     }
 
     private void onAnimatedSwapTo(CustomAnimatedItem animated, Player player){

@@ -1,30 +1,26 @@
 package dijon.zombiesMain.Entities;
 
 import dijon.zombiesMain.Data.Keys;
-import dijon.zombiesMain.Entities.StaticModels.RawAk19;
-import dijon.zombiesMain.Entities.StaticModels.RawColt;
-import dijon.zombiesMain.Entities.StaticModels.RawRaygun;
-import dijon.zombiesMain.Entities.StaticModels.StaticModel;
+import dijon.zombiesMain.Entities.StaticModels.*;
+import dijon.zombiesMain.Entities.StaticModels.Templates.GunStaticModel;
+import dijon.zombiesMain.Entities.StaticModels.Templates.StaticModel;
 import dijon.zombiesMain.Entities.Templates.CustomEntity;
-import dijon.zombiesMain.Items.Guns.Colt;
 import org.bukkit.Location;
-import org.bukkit.Material;
-import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Entity;
-import org.bukkit.entity.EntityType;
-import org.bukkit.entity.ItemDisplay;
-import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
 
+import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.List;
 import java.util.UUID;
 
 public class EntityManager {
 
     public static final HashMap<UUID, CustomEntity> activeCustomEntities = new HashMap<>();
     public static final HashMap<String, StaticModel> allStaticModels = new HashMap<>();
+
+    //---------------
+    //CUSTOM ENTITIES
+    //---------------
 
     public static void summonCustomEntity(Location location, CustomEntity customEntity){
         activeCustomEntities.put(customEntity.getEntityUUID(), customEntity);
@@ -47,12 +43,16 @@ public class EntityManager {
         return e.getPersistentDataContainer().has(Keys.CUSTOMENTITY.key());
     }
 
-    //STATIC MODELS
+    //---------------
+    //STATIC ENTITIES
+    //---------------
 
     public static void initializeStaticGunModels(){
         allStaticModels.put("raw_colt", new RawColt());
         allStaticModels.put("raw_ak19", new RawAk19());
         allStaticModels.put("raw_raygun", new RawRaygun());
+        allStaticModels.put("raw_m14", new RawM14());
+        allStaticModels.put("raw_olympia", new RawOlympia());
     }
 
     public static StaticModel getStaticEntity(String modelID){
@@ -65,6 +65,16 @@ public class EntityManager {
 
     public static HashMap<String, StaticModel> getAllStaticModels(){
         return allStaticModels;
+    }
+
+    public static List<GunStaticModel> getAllGunStaticModels(){
+        List<GunStaticModel> list = new ArrayList<>();
+        for(StaticModel model : getAllStaticModels().values()){
+            if(model instanceof GunStaticModel gunStaticModel){
+                list.add(gunStaticModel);
+            }
+        }
+        return list;
     }
 
 
