@@ -1,4 +1,4 @@
-package dijon.zombiesMain.Entities.Other;
+package dijon.zombiesMain.Entities.Spawnables;
 
 import dijon.zombiesMain.ZombiesMain;
 import net.kyori.adventure.text.Component;
@@ -27,8 +27,8 @@ public class PointDisplay {
         this.spawnLocation = spawnLocation;
         this.scale = scale;
 
-        textDisplay = (TextDisplay) spawnLocation.getWorld().spawnEntity(spawnLocation, EntityType.TEXT_DISPLAY);
 
+        textDisplay = (TextDisplay) spawnLocation.getWorld().spawnEntity(spawnLocation, EntityType.TEXT_DISPLAY);
         Transformation transformation = new Transformation(new Vector3f(0,0,0), new AxisAngle4f(0,0,0,0), new Vector3f(scale, scale, scale), new AxisAngle4f(0,0,0,0));
 
         int teamColor = 0xffff00;

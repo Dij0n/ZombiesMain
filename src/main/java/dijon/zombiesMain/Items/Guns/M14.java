@@ -16,18 +16,18 @@ public class M14 extends Gun {
         damage = 5;
         firePerSecond = 15;
         bloomAngle = Math.PI/90;
+        adsBloomAngle = Math.PI/300;
         raysPerShot = 1;
         maximumRange = 60;
-        particle = Particle.DUST;
-        dust = new Particle.DustOptions(Color.GRAY, 1.0F);
 
         runnableBehavior = SemiAutoShooter.class;
 
         localAnimationMap.put("reload", 2.15);
         localAnimationMap.put("inspect", 4.75);
         localAnimationMap.put("unholster", 1.05);
-        localAnimationMap.put("scopein", 0.5);
-        localAnimationMap.put("scopeout", 0.5);
+        localAnimationMap.put("holster", 0.5);
+        localAnimationMap.put("scopein", 0.25);
+        localAnimationMap.put("scopeout", 0.25);
     }
 
 }

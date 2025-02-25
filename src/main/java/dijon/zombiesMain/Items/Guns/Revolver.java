@@ -16,16 +16,16 @@ public class Revolver extends Gun {
         damage = 5;
         firePerSecond = 15;
         bloomAngle = Math.PI/90;
+        adsBloomAngle = Math.PI/300;
         raysPerShot = 1;
         maximumRange = 60;
-        particle = Particle.DUST;
-        dust = new Particle.DustOptions(Color.GRAY, 1.0F);
 
         runnableBehavior = SemiAutoShooter.class;
 
         localAnimationMap.put("reload", 3d);
-        localAnimationMap.put("inspect", 3d);
+        localAnimationMap.put("inspect", 5.634d);
         localAnimationMap.put("unholster", 1d);
+        localAnimationMap.put("holster", 1d);
         localAnimationMap.put("scopein", 0.5);
         localAnimationMap.put("scopeout", 0.5);
     }

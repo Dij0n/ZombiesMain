@@ -1,17 +1,20 @@
 package dijon.zombiesMain.Items.Guns.Shooting.Shooters.SpecialShooters;
 
+import com.destroystokyo.paper.ParticleBuilder;
 import dijon.zombiesMain.Data.Players.PlayerDataManager;
 import dijon.zombiesMain.Data.Status;
-import dijon.zombiesMain.Entities.Other.PointDisplay;
+import dijon.zombiesMain.Entities.Spawnables.PointDisplay;
 import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
 import dijon.zombiesMain.Items.Guns.Shooting.Shooters.Raycast;
 import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.*;
 import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
 import org.bukkit.entity.BlockDisplay;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.slf4j.spi.DefaultLoggingEventBuilder;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -24,6 +27,7 @@ public class ShooterRunnable extends BukkitRunnable {
     public int ticksBetweenShots;
     public double holdTimer;
     public ZombiesMain plugin;
+    public ParticleBuilder particleBuilder;
 
     int cooldownTimer = 0;
 
@@ -38,6 +42,11 @@ public class ShooterRunnable extends BukkitRunnable {
 
         ticksBetweenShots = (int) Math.ceil(20/firePerSecond);
         holdTimer = Math.max(ticksBetweenShots, 5);
+
+        particleBuilder = new ParticleBuilder(Particle.DUST_COLOR_TRANSITION);
+        particleBuilder.colorTransition(Color.GRAY, Color.BLACK);
+        particleBuilder.count(2);
+        particleBuilder.offset(0, 0, 0);
 
         start();
     }
@@ -82,7 +91,6 @@ public class ShooterRunnable extends BukkitRunnable {
 
         cooldownTimer = ticksBetweenShots;
         setZoom();
-        if(!p.isSneaking()) muzzleParticleSpawn();
 
         if(gunReference.getClipAmmo() <= 0){
             p.playSound(p, Sound.ITEM_FLINTANDSTEEL_USE, 1, 0.75f);
@@ -106,11 +114,7 @@ public class ShooterRunnable extends BukkitRunnable {
     public void fireAllShots(){
         for(int i=0;i<gunReference.getRaysPerShot();i++){
 
-            boolean bloomEnabled = !p.isSneaking();
-
-            Raycast ray = new Raycast(p, gunReference.getMaximumRange(), 2, gunReference.getBloomAngle(), bloomEnabled, gunReference.getParticle(), gunReference.getRandomizedDust(30));
-
-            p.getWorld().spawnParticle(gunReference.getParticle(), ray.getFinalLoc(), 5, 0, 0, 0, 0, gunReference.getRandomizedDust(30), true);
+            Raycast ray = new Raycast(p, gunReference.getMaximumRange(), 2, gunReference.getBloomAngle(), gunReference.getADSBloomAngle(), particleBuilder);
 
             if(ray.getEntities() != null){
                 entityShotLanded(ray, gunReference.getRaysPerShot());
@@ -133,6 +137,12 @@ public class ShooterRunnable extends BukkitRunnable {
             }
         }
         if(ray.getEntity() instanceof BlockDisplay) blockEntityShot(ray);
+    }
+
+    public void processSingeLivingEntityShot(LivingEntity victim, Raycast ray){ //Used for when only one ray is shot, simply damages enemy
+        if(victim.isDead()) return;
+        gunDamage(victim, gunReference.getDamage());
+        applyPoints(victim, ray);
     }
 
     public void addLivingEntityToHitList(LivingEntity livingEntity, Raycast ray){
@@ -159,12 +169,6 @@ public class ShooterRunnable extends BukkitRunnable {
 
             gunDamage(victim, totalDamage);
         }
-    }
-
-    public void processSingeLivingEntityShot(LivingEntity victim, Raycast ray){ //Used for when only one ray is shot, simply damages enemy
-        if(victim.isDead()) return;
-        gunDamage(victim, gunReference.getDamage());
-        applyPoints(victim, ray);
     }
 
     public void gunDamage(LivingEntity victim, double damage){ //Damages entities with the gun
@@ -202,7 +206,7 @@ public class ShooterRunnable extends BukkitRunnable {
         new PointDisplay(plugin, p, "+" + totalPoints, ray.getFinalLoc(), 2);
     }
 
-    //-----PROCESSING BLOCK ENTITIES BEING SHOT-------
+    //-----PROCESSING BLOCKS BEING SHOT-------
 
     public void blockEntityShot(Raycast ray){
         //idk something
@@ -210,7 +214,7 @@ public class ShooterRunnable extends BukkitRunnable {
 
     public void blockShotLanded(Raycast ray){
         Block blockLanded = ray.getBlockFound();
-        //BlockShotHelpers.openDoorIfDoor(blockLanded);
+        debrisParticleSpawn(blockLanded, ray.getFinalLoc());
     }
 
     public void fullCancel(){
@@ -229,18 +233,26 @@ public class ShooterRunnable extends BukkitRunnable {
     public void resetZoom(){
     }
 
-    public void muzzleParticleSpawn(){
-        Location muzzle = gunReference.getGunSmokeLocation(p);
-        Particle.DustOptions white = new Particle.DustOptions(Color.WHITE, 0.35f);
-        Color brightTeamColor = Color.fromRGB(0x4f4e3b);
-
-        brightTeamColor.setRed(Math.min(brightTeamColor.getRed() + 100, 255));
-        brightTeamColor.setBlue(Math.min(brightTeamColor.getBlue() + 100, 255));
-        brightTeamColor.setGreen(Math.min(brightTeamColor.getGreen() + 100, 255));
-
-        Particle.DustOptions brightTeamColorDust = new Particle.DustOptions(brightTeamColor, 0.35f);
-
-        p.getWorld().spawnParticle(Particle.DUST, muzzle, 3, 0, 0, 0, 0, white, true);
-        p.getWorld().spawnParticle(Particle.DUST, muzzle, 2, 0, 0, 0, 0, brightTeamColorDust, true);
+    public void debrisParticleSpawn(Block block, Location finalLoc){
+        ParticleBuilder debris = new ParticleBuilder(Particle.BLOCK);
+        debris.location(finalLoc);
+        debris.data(block.getBlockData());
+        debris.count(50);
+        debris.spawn();
     }
+
+//    public void muzzleParticleSpawn(){
+//        Location muzzle = gunReference.getGunSmokeLocation(p);
+//        Particle.DustOptions white = new Particle.DustOptions(Color.WHITE, 0.35f);
+//        Color brightTeamColor = Color.fromRGB(0x4f4e3b);
+//
+//        brightTeamColor.setRed(Math.min(brightTeamColor.getRed() + 100, 255));
+//        brightTeamColor.setBlue(Math.min(brightTeamColor.getBlue() + 100, 255));
+//        brightTeamColor.setGreen(Math.min(brightTeamColor.getGreen() + 100, 255));
+//
+//        Particle.DustOptions brightTeamColorDust = new Particle.DustOptions(brightTeamColor, 0.35f);
+//
+//        p.getWorld().spawnParticle(Particle.DUST, muzzle, 3, 0, 0, 0, 0, white, true);
+//        p.getWorld().spawnParticle(Particle.DUST, muzzle, 2, 0, 0, 0, 0, brightTeamColorDust, true);
+//    }
 }

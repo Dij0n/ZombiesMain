@@ -19,6 +19,8 @@ import org.bukkit.event.inventory.InventoryPickupItemEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerItemHeldEvent;
 import org.bukkit.event.player.PlayerToggleSneakEvent;
+import org.bukkit.event.player.PlayerToggleSprintEvent;
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
@@ -31,6 +33,9 @@ public class CustomItemListener implements Listener {
 
     @EventHandler
     public void detectClick(PlayerInteractEvent e) {
+
+        if(e.getHand() == null) return;
+        if(!e.getHand().equals(EquipmentSlot.HAND)) return;
 
         ItemStack item = e.getPlayer().getInventory().getItemInMainHand();
 
@@ -124,6 +129,19 @@ public class CustomItemListener implements Listener {
 
     private void onAnimatedSwapFrom(Player player, CustomAnimatedItem animated){
         animated.getAnimator(player).removeRig();
+    }
+
+    @EventHandler
+    public void onRun(PlayerToggleSprintEvent e){
+
+        if(PlayerDataManager.getCurrentlyEquipped(e.getPlayer()) == null) return;
+
+        if(e.getPlayer().isSprinting()){
+            PlayerDataManager.getCurrentlyEquipped(e.getPlayer()).getAnimator(e.getPlayer()).stopRunningAnimation();
+        }else{
+            PlayerDataManager.getCurrentlyEquipped(e.getPlayer()).getAnimator(e.getPlayer()).startRunningAnimation();
+        }
+
     }
 
 }

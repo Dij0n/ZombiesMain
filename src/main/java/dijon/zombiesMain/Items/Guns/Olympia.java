@@ -15,17 +15,17 @@ public class Olympia extends Gun {
         clipAmmo = maxClipAmmo;
         damage = 5;
         firePerSecond = 3;
-        bloomAngle = Math.PI/90;
+        bloomAngle = Math.PI/20;
+        adsBloomAngle = Math.PI/90;
         raysPerShot = 5;
         maximumRange = 60;
-        particle = Particle.DUST;
-        dust = new Particle.DustOptions(Color.GRAY, 1.0F);
 
         runnableBehavior = SemiAutoShooter.class;
 
-        localAnimationMap.put("reload", 1.95);
+        localAnimationMap.put("reload", 3.65d);
         localAnimationMap.put("inspect", 5d);
         localAnimationMap.put("unholster", 0.5);
+        localAnimationMap.put("holster", 0.5);
         localAnimationMap.put("scopein", 0.25);
         localAnimationMap.put("scopeout", 0.25);
     }

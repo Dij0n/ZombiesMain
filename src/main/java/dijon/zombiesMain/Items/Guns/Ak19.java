@@ -16,16 +16,16 @@ public class Ak19 extends Gun {
         damage = 5;
         firePerSecond = 10;
         bloomAngle = Math.PI/90;
+        adsBloomAngle = Math.PI/300;
         raysPerShot = 1;
         maximumRange = 60;
-        particle = Particle.DUST;
-        dust = new Particle.DustOptions(Color.GRAY, 1.0F);
 
         runnableBehavior = ShooterRunnable.class;
 
-        localAnimationMap.put("reload", 1.65);
+        localAnimationMap.put("reload", 2.525d);
         localAnimationMap.put("inspect", 3.15);
-        localAnimationMap.put("unholster", 1D);
+        localAnimationMap.put("unholster", 0.5d);
+        localAnimationMap.put("holster", 0.5d);
         localAnimationMap.put("scopein", 0.5);
         localAnimationMap.put("scopeout", 0.5);
     }

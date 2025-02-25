@@ -19,7 +19,7 @@ public class CustomEntityListener implements Listener {
     }
 
     @EventHandler
-    public void interactShop(PlayerInteractEntityEvent e){
+    public void interactEntity(PlayerInteractEntityEvent e){
 
         Entity entity = e.getRightClicked();
 

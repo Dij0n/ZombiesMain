@@ -1,4 +1,4 @@
-package dijon.zombiesMain.Entities.Other;
+package dijon.zombiesMain.Entities.Spawnables;
 
 import dijon.zombiesMain.ZombiesMain;
 import net.kyori.adventure.text.Component;

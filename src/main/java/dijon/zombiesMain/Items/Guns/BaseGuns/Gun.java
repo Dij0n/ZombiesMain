@@ -33,10 +33,9 @@ public abstract class Gun extends CustomAnimatedItem implements Clickable, Crouc
     public double damage;
     public double firePerSecond;
     public double bloomAngle;
+    public double adsBloomAngle;
     public int raysPerShot;
     public int maximumRange;
-    public Particle particle;
-    public Particle.DustOptions dust;
 
     public Class<? extends ShooterRunnable> runnableBehavior;
     public ShooterRunnable currentRunnable = null;
@@ -197,11 +196,8 @@ public abstract class Gun extends CustomAnimatedItem implements Clickable, Crouc
     public double getBloomAngle() {
         return bloomAngle;
     }
-    public Particle getParticle() {
-        return particle;
-    }
-    public Particle.DustOptions getDust() {
-        return dust;
+    public double getADSBloomAngle() {
+        return adsBloomAngle;
     }
     public Player getPlayer(){
         return p;
@@ -221,29 +217,6 @@ public abstract class Gun extends CustomAnimatedItem implements Clickable, Crouc
     //----------HELPERS-----------
     //----------------------------
 
-    public Particle.DustOptions getRandomizedDust(int variation){
-
-        Color color = this.getDust().getColor();
-
-        int red = color.getRed();
-        int green = color.getGreen();
-        int blue = color.getBlue();
-
-        int brightnessMod = randomVariation(variation);
-
-        red = clamp(red + brightnessMod, 0, 255);
-        green = clamp(green + brightnessMod, 0, 255);
-        blue = clamp(blue + brightnessMod, 0, 255);
-
-        return new Particle.DustOptions(Color.fromRGB(red, green, blue), 0.5f);
-    }
-    private int randomVariation(int variation) {
-        Random random = new Random();
-        return random.nextInt(variation * 2 + 1) - variation;
-    }
-    private int clamp(int value, int min, int max) {
-        return Math.max(min, Math.min(max, value));
-    }
     public Location getGunSmokeLocation(Player p){
         //---Vector magic to place the muzzle smoke---
         Vector playerDirectionYZeroed = p.getEyeLocation().getDirection().setY(0);

@@ -16,16 +16,16 @@ public class RayGun extends Gun {
         damage = 5;
         firePerSecond = 5;
         bloomAngle = Math.PI/90;
+        adsBloomAngle = Math.PI/300;
         raysPerShot = 1;
         maximumRange = 60;
-        particle = Particle.DUST;
-        dust = new Particle.DustOptions(Color.GRAY, 1.0F);
 
         runnableBehavior = ShooterRunnable.class;
 
         localAnimationMap.put("reload", 4.5);
         localAnimationMap.put("inspect", 4d);
         localAnimationMap.put("unholster", 0.5);
+        localAnimationMap.put("holster", 0.5);
         localAnimationMap.put("scopein", 0.15);
         localAnimationMap.put("scopeout", 0.15);
     }

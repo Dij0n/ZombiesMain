@@ -22,17 +22,62 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
     }
 
     @Override
+    public void summonRig(){
+
+        AnimatedHeldRig rig = PlayerDataManager.getAnimatedRig(player);
+        if(rig != null) return;
+
+        rig = new AnimatedHeldRig(player, item);
+        rig.playAnimation("unholster");
+        SoundManager.playSoundLocally(player, item.getItemID() + ".unholster");
+
+        long unHolsterTime = (long) (item.getAnimationTimes().get("unholster") * 20);
+
+        PlayerDataManager.setAnimatedRig(player, rig);
+
+        doLater(unHolsterTime, rig, ()->{
+            if(player.isSprinting()){
+                startRunningAnimation();
+            }else{
+                startIdleAnimation();
+            }
+        });
+    }
+
+    @Override
     public void startIdleAnimation(){
         if(PlayerDataManager.getAnimatedRig(player) == null) return;
         AnimatedHeldRig rig = PlayerDataManager.getAnimatedRig(player);
         if(player.getPassengers().isEmpty()) return;
         if(rig.getCurrentAnimation().equals("idle")) return;
 
+        player.setFoodLevel(20);
+
         if(player.isSneaking()){
             rig.playAnimation("scopeidle");
+            return;
         }else{
             rig.playAnimation("idle");
         }
+
+    }
+
+    public void startRunningAnimation(){
+        if(PlayerDataManager.getAnimatedRig(player) == null) return;
+        AnimatedHeldRig rig = PlayerDataManager.getAnimatedRig(player);
+        if(player.getPassengers().isEmpty()) return;
+        if(rig.getCurrentAnimation().equals("run")) return;
+
+        rig.playAnimation("run");
+    }
+
+    public void stopRunningAnimation(){
+        if(PlayerDataManager.getAnimatedRig(player) == null) return;
+        AnimatedHeldRig rig = PlayerDataManager.getAnimatedRig(player);
+        if(player.getPassengers().isEmpty()) return;
+        if(!rig.getCurrentAnimation().equals("run")) return;
+
+        startIdleAnimation();
     }
 
     public void startShootingAnimation(){
@@ -40,6 +85,8 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
         AnimatedHeldRig rig = PlayerDataManager.getAnimatedRig(player);
 
         SoundManager.playSoundLocally(player, gunID + ".shoot");
+
+        player.setFoodLevel(6);
 
         if(player.isSneaking()){
             rig.playAnimation("scopeshoot");
@@ -54,6 +101,8 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
         rig.playAnimation("reload");
         SoundManager.playSoundLocally(player, gunID + ".reload");
 
+        player.setFoodLevel(6);
+
         long reloadTicks = (long) (item.getAnimationTimes().get("reload") * 20);
 
         doLater(reloadTicks, rig, this::startIdleAnimation);
@@ -66,6 +115,8 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
 
         rig.playAnimation("inspect");
         SoundManager.playSoundLocally(player, gunID + ".inspect");
+
+        player.setFoodLevel(6);
 
         long inspectTicks = (long) (item.getAnimationTimes().get("inspect") * 20);
 
@@ -82,6 +133,8 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
         if(rig.getCurrentAnimation().equals("inspect")) return;
 
         rig.playAnimation("scopein");
+
+        player.setFoodLevel(6);
 
         long scopeInTime = (long) (item.getAnimationTimes().get("scopein") * 20);
 
@@ -111,8 +164,10 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
                 updatedRig.playAnimation("shoot");
             }else if (updatedRig.getCurrentAnimation().equals("reload")){
                 //Nothing!
+            }else if(updatedRig.getCurrentAnimation().equals("run")){
+                //Nothing again!
             }else{
-                updatedRig.playAnimation("idle");
+                startIdleAnimation();
             }
         });
     }

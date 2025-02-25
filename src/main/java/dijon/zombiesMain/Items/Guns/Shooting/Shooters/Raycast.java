@@ -1,9 +1,11 @@
 package dijon.zombiesMain.Items.Guns.Shooting.Shooters;
 
-import dijon.zombiesMain.Entities.Other.HitMarker;
+import com.destroystokyo.paper.ParticleBuilder;
+import dijon.zombiesMain.Entities.Spawnables.HitMarker;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -11,6 +13,7 @@ import org.bukkit.util.Vector;
 
 import java.util.Collection;
 import java.util.HashSet;
+import java.util.Objects;
 import java.util.Set;
 
 public class Raycast {
@@ -20,6 +23,13 @@ public class Raycast {
         ENTITY,
         AIR
     }
+    public enum BlockTargetType{
+        HIT,
+        IGNORE,
+        SLAB_BOTTOM,
+        SLAB_TOP
+    }
+
 
     //These are Initialized
     Location initialLoc;
@@ -27,8 +37,7 @@ public class Raycast {
     double maxDist;
     double dist = 0;
     double interval;
-    Particle particle;
-    Particle.DustOptions dust;
+    ParticleBuilder particleBuilder;
     Vector bloomifiedVector;
 
 
@@ -36,6 +45,7 @@ public class Raycast {
     TargetType target;
     Location finalLoc;
     Block blockFound = null;
+    BlockFace blockFaceFound = null;
     Set<Entity> entities = new HashSet<>();
 
     public Raycast(Player p, double maxDist) {
@@ -46,20 +56,20 @@ public class Raycast {
         raycast(false);
     }
 
-    public Raycast(Player p, double maxDist, double interval, double bloomAngle, boolean bloomEnabled, Particle particle, Particle.DustOptions dust) {
+    public Raycast(Player p, double maxDist, double interval, double bloomAngle, double adsBloom, ParticleBuilder particleBuilder) {
         this.p = p;
         this.initialLoc = p.getEyeLocation();
         this.maxDist = maxDist;
-        this.particle = particle;
-        this.dust = dust;
+        this.particleBuilder = particleBuilder;
         this.interval = interval;
 
 
-        if(bloomEnabled){
-            bloomifiedVector = randomBloomModifier(p.getEyeLocation().getDirection(), bloomAngle);
+        if(p.isSneaking()){
+            bloomifiedVector = randomBloomModifier(p.getEyeLocation().getDirection(), adsBloom);
         }else{
-            bloomifiedVector = p.getEyeLocation().getDirection();
+            bloomifiedVector = randomBloomModifier(p.getEyeLocation().getDirection(), bloomAngle);
         }
+
 
         bloomifiedVector.multiply(0.5);
 
@@ -69,9 +79,12 @@ public class Raycast {
     private void moveForward(){
         initialLoc.add(bloomifiedVector);
     }
+
     private boolean blockCheck(){
-        return !RaycastSets.rayCastIgnored.contains(p.getWorld().getBlockAt(initialLoc).getType());
+        BlockTargetType blockTargetType = RaycastSets.getBlockValidity(p.getWorld().getBlockAt(initialLoc));
+        return !blockTargetType.equals(BlockTargetType.IGNORE);
     }
+
     private boolean entityCheck(){
         entities.clear();
 
@@ -87,8 +100,9 @@ public class Raycast {
     private void raycast(boolean intervalEnabled){
         dist += 0.5;
 
-        if(dist % interval == 0 && intervalEnabled && dist > 2){
-            initialLoc.getWorld().spawnParticle(particle, initialLoc, 5, 0, 0, 0, 0, dust, true);
+        if(dist % interval == 0 && intervalEnabled && dist > 3){
+//            particleBuilder.location(initialLoc);
+//            particleBuilder.spawn();
         }
 
         if(!(blockCheck() || entityCheck())){
@@ -100,15 +114,17 @@ public class Raycast {
             moveForward();
             raycast(intervalEnabled);
         }else{
+            finalLoc = initialLoc;
+            if(entityCheck()){
+                target = TargetType.ENTITY; //Entities have a higher priority, and so are checked first
+                HitMarker.newHitMarker(p);
+                return;
+            }
             if(blockCheck()){
                 blockFound = p.getWorld().getBlockAt(initialLoc);
+                blockFaceFound = blockFound.getFace(p.getWorld().getBlockAt(initialLoc.clone().subtract(bloomifiedVector)));
                 target = TargetType.BLOCK;
             }
-            if(entityCheck()){
-                target = TargetType.ENTITY; //Entities have a higher priority, and so are checked last
-                HitMarker.newHitMarker(p);
-            }
-            finalLoc = initialLoc;
         }
     }
 
@@ -144,8 +160,14 @@ public class Raycast {
     public Location getFinalLoc() {
         return finalLoc;
     }
+    public Location getFinalLocOneTickBehind() {
+        return finalLoc.clone().subtract(bloomifiedVector);
+    }
     public Block getBlockFound() {
         return blockFound;
+    }
+    public BlockFace getBlockFaceFound() {
+        return blockFaceFound;
     }
     public Collection<Entity> getEntities() {
         if(entities.isEmpty()) return null;
@@ -159,7 +181,7 @@ public class Raycast {
     public boolean isHeadshot(){
         Entity victim = getEntity();
         if (victim == null) return false;
-        double distToHead= victim.getLocation().distance(finalLoc);
+        double distToHead = victim.getLocation().distance(finalLoc);
 
         return (distToHead >= 1.64D);
     }
