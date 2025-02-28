@@ -1,16 +1,9 @@
-package dijon.zombiesMain.Entities.CustomEntities;
+package dijon.zombiesMain.Entities.CustomEntities.MysteryBox;
 
 import dijon.zombiesMain.Data.Players.PlayerDataManager;
-import dijon.zombiesMain.Entities.EntityManager;
 import dijon.zombiesMain.Entities.Templates.CustomInteractableEntity;
-import dijon.zombiesMain.Entities.Templates.EntityAnimator;
-import dijon.zombiesMain.Items.ItemManager;
-import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.Bukkit;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
-import org.bukkit.inventory.ItemStack;
-
-import java.util.HashMap;
 
 public class MysteryBox extends CustomInteractableEntity {
 
@@ -19,6 +12,8 @@ public class MysteryBox extends CustomInteractableEntity {
     public MysteryBox() {
         super("mysterybox");
         animator = new MysteryBoxAnimator(this, rig);
+        horiWidth = 2;
+        vertiWidth = 2;
     }
 
     @Override
@@ -31,6 +26,10 @@ public class MysteryBox extends CustomInteractableEntity {
             String gunID = getAnimator().getRollingGunDisplay().getGunID();
             PlayerDataManager.applyGunToPlayer(e.getPlayer(), gunID);
         }
+    }
+
+    public void restart(){
+        animator = new MysteryBoxAnimator(this, rig);
     }
 
     @Override

@@ -101,8 +101,8 @@ public class Raycast {
         dist += 0.5;
 
         if(dist % interval == 0 && intervalEnabled && dist > 3){
-//            particleBuilder.location(initialLoc);
-//            particleBuilder.spawn();
+            particleBuilder.location(initialLoc);
+            particleBuilder.spawn();
         }
 
         if(!(blockCheck() || entityCheck())){

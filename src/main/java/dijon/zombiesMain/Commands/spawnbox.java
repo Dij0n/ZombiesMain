@@ -1,6 +1,6 @@
 package dijon.zombiesMain.Commands;
 
-import dijon.zombiesMain.Entities.CustomEntities.MysteryBox;
+import dijon.zombiesMain.Entities.CustomEntities.MysteryBox.MysteryBox;
 import dijon.zombiesMain.Entities.EntityManager;
 import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.Bukkit;

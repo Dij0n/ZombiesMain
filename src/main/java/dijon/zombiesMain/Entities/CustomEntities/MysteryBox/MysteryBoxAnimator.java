@@ -1,11 +1,9 @@
-package dijon.zombiesMain.Entities.CustomEntities;
+package dijon.zombiesMain.Entities.CustomEntities.MysteryBox;
 
 import dijon.zombiesMain.Animation.AnimatedRig;
 import dijon.zombiesMain.Entities.EntityManager;
 import dijon.zombiesMain.Entities.StaticModels.RawColt;
 import dijon.zombiesMain.Entities.StaticModels.Templates.GunStaticModel;
-import dijon.zombiesMain.Entities.StaticModels.Templates.StaticModel;
-import dijon.zombiesMain.Entities.Templates.CustomEntity;
 import dijon.zombiesMain.Entities.Templates.EntityAnimator;
 import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.Bukkit;
@@ -15,6 +13,8 @@ import org.bukkit.scheduler.BukkitRunnable;
 import java.util.*;
 
 public class MysteryBoxAnimator extends EntityAnimator {
+
+    MysteryBox entity;
 
     final int OPENING_TIME = 18;
     final int IDLE_TIME = 200;
@@ -31,8 +31,9 @@ public class MysteryBoxAnimator extends EntityAnimator {
 
     BukkitRunnable gunRoller;
 
-    public MysteryBoxAnimator(CustomEntity entity, AnimatedRig rig) {
-        super(entity, rig, "mysterybox");
+    public MysteryBoxAnimator(MysteryBox entity, AnimatedRig rig) {
+        super(rig, "mysterybox");
+        this.entity = entity;
     }
 
     public void fullOpenAnimation(){
@@ -79,7 +80,8 @@ public class MysteryBoxAnimator extends EntityAnimator {
             @Override
             public void run() {
                 if(entity.isRemoved()) return;
-                EntityManager.removeCustomEntity(entity);
+                idleAnimation();
+                entity.restart();
             }
         };
     }

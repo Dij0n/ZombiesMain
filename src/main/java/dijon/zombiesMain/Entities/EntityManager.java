@@ -8,10 +8,7 @@ import dijon.zombiesMain.Entities.Templates.CustomEntity;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 
 public class EntityManager {
 
@@ -41,6 +38,30 @@ public class EntityManager {
 
     public static boolean isCustomEntity(Entity e){
         return e.getPersistentDataContainer().has(Keys.CUSTOMENTITY.key());
+    }
+
+    public static void killAllCustomEntities(){
+        List<CustomEntity> toRemove = new ArrayList<>(activeCustomEntities.values());
+
+        for (CustomEntity entity : toRemove) {
+            removeCustomEntity(entity);
+        }
+    }
+
+    public static void killNearCustomEntities(Location location, int surrounding){
+
+        List<CustomEntity> toRemove = new ArrayList<>();
+
+        for (CustomEntity entity : activeCustomEntities.values()) {
+            if (!entity.getLocation().getWorld().equals(location.getWorld())) continue;
+            if (entity.getLocation().distance(location) < surrounding) {
+                toRemove.add(entity);
+            }
+        }
+
+        for (CustomEntity entity : toRemove) {
+            removeCustomEntity(entity);
+        }
     }
 
     //---------------

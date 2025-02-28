@@ -19,7 +19,7 @@ public class HUDDisplay extends BukkitRunnable {
     public void run() {
         for(Player p : Bukkit.getOnlinePlayers()){
 
-            if(PlayerDataManager.getCurrentlyEquipped(p) == null) return;
+            if(PlayerDataManager.getCurrentlyEquipped(p) == null) continue;
 
             Gun gun = PlayerDataManager.getCurrentlyEquipped(p);
             int ammo = gun.getClipAmmo();

@@ -1,6 +1,7 @@
 package dijon.zombiesMain.Entities.Templates;
 
 import dijon.zombiesMain.Animation.AnimatedRig;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 
 import java.util.HashMap;
@@ -32,6 +33,9 @@ public abstract class CustomEntity {
 
     public UUID getEntityUUID(){
         return entityUUID;
+    }
+    public String getEntityID(){
+        return entityID;
     }
 
     public void removeRig(){

@@ -9,3 +9,7 @@ commands:
     usage: /listentities
   spawnbox:
     usage: /spawnbox
+  killnearcustom:
+    usage: /killnearcustom
+  spawnperk:
+    usage: /spawnperk

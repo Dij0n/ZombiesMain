@@ -84,8 +84,6 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
         if(PlayerDataManager.getAnimatedRig(player) == null) return;
         AnimatedHeldRig rig = PlayerDataManager.getAnimatedRig(player);
 
-        SoundManager.playSoundLocally(player, gunID + ".shoot");
-
         player.setFoodLevel(6);
 
         if(player.isSneaking()){

@@ -1,6 +1,7 @@
 package dijon.zombiesMain.Items.Guns.Shooting.Shooters.SpecialShooters;
 
 import com.destroystokyo.paper.ParticleBuilder;
+import dijon.zombiesMain.Animation.SoundManager;
 import dijon.zombiesMain.Data.Players.PlayerDataManager;
 import dijon.zombiesMain.Data.Status;
 import dijon.zombiesMain.Entities.Spawnables.PointDisplay;
@@ -105,6 +106,8 @@ public class ShooterRunnable extends BukkitRunnable {
         if(!gunReference.getAnimator(p).getCurrentStatus().equals("shoot")){
             gunReference.getAnimator(p).startShootingAnimation();
         }
+
+        SoundManager.playSoundLocally(p, gunReference.getGunId() + ".shoot");
 
         fireAllShots();
 

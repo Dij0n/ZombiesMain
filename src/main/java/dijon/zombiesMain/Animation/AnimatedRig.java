@@ -1,5 +1,8 @@
 package dijon.zombiesMain.Animation;
 
+import dijon.zombiesMain.Entities.Templates.CustomEntity;
+import dijon.zombiesMain.Items.CustomItems.Interfaces.Recolor;
+import dijon.zombiesMain.Items.CustomItems.Templates.CustomItem;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.ItemDisplay;
@@ -21,6 +24,36 @@ public class AnimatedRig {
         this.spawnLocation = spawnLocation;
 
         AnimationCommands.summonRig(spawnLocation, entityID);
+
+        attachToRoot();
+        this.rigUUID = root.getUniqueId();
+        playAnimation("idle");
+    }
+
+    public AnimatedRig(Location spawnLocation, CustomItem customItem){
+        this.entityID = customItem.getItemID();
+        this.spawnLocation = spawnLocation;
+
+        if(customItem instanceof Recolor recolor){
+            AnimationCommands.summonRigRecolor(spawnLocation, entityID, recolor.getRecolorID());
+        }else{
+            AnimationCommands.summonRig(spawnLocation, entityID);
+        }
+
+        attachToRoot();
+        this.rigUUID = root.getUniqueId();
+        playAnimation("idle");
+    }
+
+    public AnimatedRig(Location spawnLocation, CustomEntity customEntity){
+        this.entityID = customEntity.getEntityID();
+        this.spawnLocation = spawnLocation;
+
+        if(customEntity instanceof Recolor recolor){
+            AnimationCommands.summonRigRecolor(spawnLocation, entityID, recolor.getRecolorID());
+        }else{
+            AnimationCommands.summonRig(spawnLocation, entityID);
+        }
 
         attachToRoot();
         this.rigUUID = root.getUniqueId();

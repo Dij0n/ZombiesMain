@@ -1,9 +1,6 @@
 package dijon.zombiesMain;
 
-import dijon.zombiesMain.Commands.givegun;
-import dijon.zombiesMain.Commands.givegunTC;
-import dijon.zombiesMain.Commands.listentities;
-import dijon.zombiesMain.Commands.spawnbox;
+import dijon.zombiesMain.Commands.*;
 import dijon.zombiesMain.Entities.EntityManager;
 import dijon.zombiesMain.HUD.HUDDisplay;
 import dijon.zombiesMain.Items.Guns.Shooting.Shooters.RaycastSets;
@@ -32,6 +29,9 @@ public final class ZombiesMain extends JavaPlugin {
         this.getCommand("givegun").setTabCompleter(new givegunTC());
         this.getCommand("listentities").setExecutor(new listentities());
         this.getCommand("spawnbox").setExecutor(new spawnbox());
+        this.getCommand("killnearcustom").setExecutor(new killnearcustom());
+        this.getCommand("spawnperk").setExecutor(new spawnperk());
+        this.getCommand("spawnperk").setTabCompleter(new spawnperkTC());
 
         new TestRunnable().runTaskTimer(this, 0, 1);
         new HUDDisplay(this).runTaskTimer(this, 0, 1);
@@ -40,7 +40,7 @@ public final class ZombiesMain extends JavaPlugin {
 
     @Override
     public void onDisable() {
-        // Plugin shutdown logic
+        EntityManager.killAllCustomEntities();
     }
 
     //TODO:

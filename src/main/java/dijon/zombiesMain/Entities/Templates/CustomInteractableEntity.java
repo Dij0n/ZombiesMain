@@ -11,6 +11,8 @@ import org.bukkit.persistence.PersistentDataType;
 public abstract class CustomInteractableEntity extends CustomEntity{
 
     Interaction interaction;
+    public float horiWidth;
+    public float vertiWidth;
 
     public CustomInteractableEntity(String entityID) {
         super(entityID);
@@ -20,8 +22,8 @@ public abstract class CustomInteractableEntity extends CustomEntity{
     public void summon(Location location){
         rig = new AnimatedRig(location, entityID);
         interaction = (Interaction) location.getWorld().spawnEntity(location, EntityType.INTERACTION);
-        interaction.setInteractionHeight(2);
-        interaction.setInteractionWidth(2);
+        interaction.setInteractionHeight(vertiWidth);
+        interaction.setInteractionWidth(horiWidth);
         interaction.getPersistentDataContainer().set(Keys.CUSTOMENTITY.key(), PersistentDataType.STRING, entityUUID.toString());
     }
 

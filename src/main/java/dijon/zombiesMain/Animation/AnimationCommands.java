@@ -13,7 +13,10 @@ public class AnimationCommands {
 
     public static void summonRig(Location location, String entityID){
         Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "execute positioned " + location.getX() + " " + location.getY() + " " + location.getZ() + " rotated " + location.getYaw() + " ~ run function animated_java:" + entityID + "/summon {args:{}}");
-        Bukkit.getLogger().info("execute positioned " + location.getX() + " " + location.getY() + " " + location.getZ() + " rotated " + location.getYaw() + " ~ run function animated_java:" + entityID + "/summon {args:{}}");
+    }
+
+    public static void summonRigRecolor(Location location, String entityID, String recolorID){
+        Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "execute positioned " + location.getX() + " " + location.getY() + " " + location.getZ() + " rotated " + location.getYaw() + " ~ run function animated_java:" + entityID + "/summon {args:{}}");
     }
 
     public static void removeRig(UUID uuid, String entityID){
