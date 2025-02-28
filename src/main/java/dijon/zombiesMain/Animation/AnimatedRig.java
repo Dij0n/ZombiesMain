@@ -3,10 +3,8 @@ package dijon.zombiesMain.Animation;
 import dijon.zombiesMain.Entities.Templates.CustomEntity;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Recolor;
 import dijon.zombiesMain.Items.CustomItems.Templates.CustomItem;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.ItemDisplay;
-import org.jetbrains.annotations.ApiStatus;
 
 import java.util.UUID;
 
@@ -35,7 +33,8 @@ public class AnimatedRig {
         this.spawnLocation = spawnLocation;
 
         if(customItem instanceof Recolor recolor){
-            AnimationCommands.summonRigRecolor(spawnLocation, entityID, recolor.getRecolorID());
+            AnimationCommands.summonRigRecolor(spawnLocation, recolor.getParentID(), recolor.getRecolorID());
+            this.entityID = recolor.getParentID();
         }else{
             AnimationCommands.summonRig(spawnLocation, entityID);
         }
@@ -50,7 +49,8 @@ public class AnimatedRig {
         this.spawnLocation = spawnLocation;
 
         if(customEntity instanceof Recolor recolor){
-            AnimationCommands.summonRigRecolor(spawnLocation, entityID, recolor.getRecolorID());
+            AnimationCommands.summonRigRecolor(spawnLocation, recolor.getParentID(), recolor.getRecolorID());
+            this.entityID = recolor.getParentID();
         }else{
             AnimationCommands.summonRig(spawnLocation, entityID);
         }

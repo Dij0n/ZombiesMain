@@ -15,8 +15,8 @@ public class AnimationCommands {
         Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "execute positioned " + location.getX() + " " + location.getY() + " " + location.getZ() + " rotated " + location.getYaw() + " ~ run function animated_java:" + entityID + "/summon {args:{}}");
     }
 
-    public static void summonRigRecolor(Location location, String entityID, String recolorID){
-        Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "execute positioned " + location.getX() + " " + location.getY() + " " + location.getZ() + " rotated " + location.getYaw() + " ~ run function animated_java:" + entityID + "/summon {args:{}}");
+    public static void summonRigRecolor(Location location, String parentID, String recolorID){
+        Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "execute positioned " + location.getX() + " " + location.getY() + " " + location.getZ() + " rotated " + location.getYaw() + " ~ run function animated_java:" + parentID + "/summon {args:{}}");
     }
 
     public static void removeRig(UUID uuid, String entityID){

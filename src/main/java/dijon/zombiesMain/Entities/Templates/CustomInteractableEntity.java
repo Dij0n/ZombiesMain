@@ -20,7 +20,7 @@ public abstract class CustomInteractableEntity extends CustomEntity{
 
     @Override
     public void summon(Location location){
-        rig = new AnimatedRig(location, entityID);
+        rig = new AnimatedRig(location, this);
         interaction = (Interaction) location.getWorld().spawnEntity(location, EntityType.INTERACTION);
         interaction.setInteractionHeight(vertiWidth);
         interaction.setInteractionWidth(horiWidth);

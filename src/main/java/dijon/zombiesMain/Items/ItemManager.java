@@ -20,6 +20,8 @@ public class ItemManager {
         itemList.put("revolver", new Revolver());
         itemList.put("raygun", new RayGun());
         itemList.put("m14", new M14());
+
+        itemList.put("colt_blue", new BlueColt());
     }
 
     public static boolean isCustomItem(ItemStack itemStack){

@@ -23,8 +23,6 @@ public final class ZombiesMain extends JavaPlugin {
         EntityManager.initializeStaticGunModels();
 
 
-
-
         this.getCommand("givegun").setExecutor(new givegun());
         this.getCommand("givegun").setTabCompleter(new givegunTC());
         this.getCommand("listentities").setExecutor(new listentities());

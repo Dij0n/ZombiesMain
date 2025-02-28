@@ -28,7 +28,7 @@ public abstract class CustomEntity {
     }
 
     public void summon(Location location){
-        rig = new AnimatedRig(location, entityID);
+        rig = new AnimatedRig(location, this);
     }
 
     public UUID getEntityUUID(){
