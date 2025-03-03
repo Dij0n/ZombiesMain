@@ -34,10 +34,10 @@ public class spawnperk implements CommandExecutor {
         String finalString = string;
         Bukkit.getScheduler().runTaskLater(ZombiesMain.instance, ()->{
             switch (finalString){
-                case "speed" -> EntityManager.summonCustomEntity(location, new SpeedMachine());
-                case "double" -> EntityManager.summonCustomEntity(location, new DoubleMachine());
-                case "mule" -> EntityManager.summonCustomEntity(location, new MuleMachine());
-                default -> EntityManager.summonCustomEntity(location, new JugMachine());
+                case "speed" -> EntityManager.summonCustomEntity(location, SpeedMachine.class);
+                case "double" -> EntityManager.summonCustomEntity(location, DoubleMachine.class);
+                case "mule" -> EntityManager.summonCustomEntity(location, MuleMachine.class);
+                default -> EntityManager.summonCustomEntity(location, JugMachine.class);
             }
         }, 2);
 

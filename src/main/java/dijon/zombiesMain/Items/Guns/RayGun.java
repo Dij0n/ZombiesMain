@@ -3,6 +3,7 @@ package dijon.zombiesMain.Items.Guns;
 import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
 import dijon.zombiesMain.Items.Guns.Shooting.Shooters.SpecialShooters.ShooterRunnable;
 import org.bukkit.Color;
+import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
 
 public class RayGun extends Gun {
@@ -28,6 +29,11 @@ public class RayGun extends Gun {
         localAnimationMap.put("holster", 0.5);
         localAnimationMap.put("scopein", 0.15);
         localAnimationMap.put("scopeout", 0.15);
+    }
+
+    @Override
+    public NamespacedKey getStaticModelPath(){
+        return new NamespacedKey("minecraft", "rawguns/raw_raygun");
     }
 
 }

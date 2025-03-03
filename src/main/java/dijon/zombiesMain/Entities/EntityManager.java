@@ -19,9 +19,18 @@ public class EntityManager {
     //CUSTOM ENTITIES
     //---------------
 
-    public static void summonCustomEntity(Location location, CustomEntity customEntity){
-        activeCustomEntities.put(customEntity.getEntityUUID(), customEntity);
-        customEntity.summon(location);
+    public static CustomEntity summonCustomEntity(Location location, Class<? extends CustomEntity> customEntityClass){
+        try {
+
+            CustomEntity customEntity = customEntityClass.getDeclaredConstructor().newInstance();
+            activeCustomEntities.put(customEntity.getEntityUUID(), customEntity);
+            customEntity.summon(location);
+            return customEntity;
+
+        } catch (Exception _){
+
+        }
+        return null;
     }
 
     public static void removeCustomEntity(CustomEntity entity){
@@ -76,7 +85,7 @@ public class EntityManager {
         allStaticModels.put("raw_olympia", new RawOlympia());
     }
 
-    public static StaticModel getStaticEntity(String modelID){
+    public static StaticModel getNewStaticEntity(String modelID){
         try{
             return allStaticModels.get(modelID).getClass().getDeclaredConstructor().newInstance();
         } catch (Exception e) {

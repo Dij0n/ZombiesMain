@@ -3,6 +3,7 @@ package dijon.zombiesMain.Items.Guns;
 import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
 import dijon.zombiesMain.Items.Guns.Shooting.Shooters.SpecialShooters.ShooterRunnable;
 import org.bukkit.Color;
+import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
 
 public class Ak19 extends Gun {
@@ -28,5 +29,10 @@ public class Ak19 extends Gun {
         localAnimationMap.put("holster", 0.5d);
         localAnimationMap.put("scopein", 0.5);
         localAnimationMap.put("scopeout", 0.5);
+    }
+
+    @Override
+    public NamespacedKey getStaticModelPath(){
+        return new NamespacedKey("minecraft", "rawguns/raw_ak19");
     }
 }

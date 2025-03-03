@@ -1,6 +1,5 @@
-package dijon.zombiesMain.Commands;
+package dijon.zombiesMain.Commands.givegun;
 
-import dijon.zombiesMain.Items.ItemManager;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
@@ -8,6 +7,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 
 public class givegunTC implements TabCompleter {
@@ -17,7 +17,10 @@ public class givegunTC implements TabCompleter {
         ArrayList<String> completions = new ArrayList<>();
 
         if (strings.length == 1) {
-            completions.addAll(ItemManager.itemList.keySet());
+            completions.addAll(GunGiveDatabase.gunAndSkinList.keySet());
+        }
+        if (strings.length == 2) {
+            completions.addAll(GunGiveDatabase.gunAndSkinList.getOrDefault(strings[0], new HashSet<>()));
         }
 
         return completions;

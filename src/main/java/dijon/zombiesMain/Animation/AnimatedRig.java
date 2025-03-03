@@ -3,8 +3,13 @@ package dijon.zombiesMain.Animation;
 import dijon.zombiesMain.Entities.Templates.CustomEntity;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Recolor;
 import dijon.zombiesMain.Items.CustomItems.Templates.CustomItem;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.NamespacedKey;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.ItemDisplay;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 
 import java.util.UUID;
 
@@ -33,13 +38,16 @@ public class AnimatedRig {
         this.spawnLocation = spawnLocation;
 
         if(customItem instanceof Recolor recolor){
-            AnimationCommands.summonRigRecolor(spawnLocation, recolor.getParentID(), recolor.getRecolorID());
+            AnimationCommands.summonRig(spawnLocation, recolor.getParentID());
             this.entityID = recolor.getParentID();
+            attachToRoot();
+            changeToRecolor(recolor);
         }else{
             AnimationCommands.summonRig(spawnLocation, entityID);
+            attachToRoot();
         }
 
-        attachToRoot();
+
         this.rigUUID = root.getUniqueId();
         playAnimation("idle");
     }
@@ -49,10 +57,13 @@ public class AnimatedRig {
         this.spawnLocation = spawnLocation;
 
         if(customEntity instanceof Recolor recolor){
-            AnimationCommands.summonRigRecolor(spawnLocation, recolor.getParentID(), recolor.getRecolorID());
+            AnimationCommands.summonRig(spawnLocation, recolor.getParentID());
             this.entityID = recolor.getParentID();
+            attachToRoot();
+            changeToRecolor(recolor);
         }else{
             AnimationCommands.summonRig(spawnLocation, entityID);
+            attachToRoot();
         }
 
         attachToRoot();
@@ -92,6 +103,21 @@ public class AnimatedRig {
             if(itemDisplay.getScoreboardTags().contains("aj." + entityID + ".root")){
                 this.root = itemDisplay;
                 return;
+            }
+        }
+    }
+
+    private void changeToRecolor(Recolor recolor){
+        for(Entity e : root.getPassengers()){
+            if(e instanceof ItemDisplay itemDisplay){
+
+                String key = itemDisplay.getItemStack().getItemMeta().getItemModel().getKey().replace(recolor.getParentID(), recolor.getRecolorID());
+
+                ItemStack itemStack = itemDisplay.getItemStack();
+                ItemMeta meta = itemStack.getItemMeta();
+                meta.setItemModel(new NamespacedKey("animated_java", key));
+                itemStack.setItemMeta(meta);
+                itemDisplay.setItemStack(itemStack);
             }
         }
     }

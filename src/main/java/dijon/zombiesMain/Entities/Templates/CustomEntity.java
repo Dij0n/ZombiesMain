@@ -16,6 +16,10 @@ public abstract class CustomEntity {
     public UUID entityUUID;
     public boolean removed = false;
 
+    public int testInteger = 0;
+
+
+
     public CustomEntity(String entityID){
         this.entityID = entityID;
         this.entityUUID = UUID.randomUUID();
@@ -51,5 +55,11 @@ public abstract class CustomEntity {
         return removed;
     }
 
+    public int getTestInteger() {
+        return testInteger;
+    }
 
+    public void setTestInteger(int testInteger) {
+        this.testInteger = testInteger;
+    }
 }

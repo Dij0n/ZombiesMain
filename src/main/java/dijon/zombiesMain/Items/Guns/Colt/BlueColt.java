@@ -1,9 +1,6 @@
-package dijon.zombiesMain.Items.Guns;
+package dijon.zombiesMain.Items.Guns.Colt;
 
-import dijon.zombiesMain.Data.Players.PlayerDataManager;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Recolor;
-import dijon.zombiesMain.Items.Guns.BaseGuns.GunHeldItemAnimator;
-import org.bukkit.entity.Player;
 
 public class BlueColt extends Colt implements Recolor{
 
@@ -13,7 +10,7 @@ public class BlueColt extends Colt implements Recolor{
 
     @Override
     public String getRecolorID() {
-        return "blue";
+        return "colt/blue";
     }
 
     @Override

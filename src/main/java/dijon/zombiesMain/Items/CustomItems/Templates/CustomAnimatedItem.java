@@ -1,5 +1,6 @@
 package dijon.zombiesMain.Items.CustomItems.Templates;
 
+import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
@@ -17,6 +18,10 @@ public abstract class CustomAnimatedItem extends CustomItem{
 
     public HashMap<String, Double> getAnimationTimes(){
         return localAnimationMap;
+    }
+
+    public NamespacedKey getStaticModelPath(){
+        return null;
     }
 
 

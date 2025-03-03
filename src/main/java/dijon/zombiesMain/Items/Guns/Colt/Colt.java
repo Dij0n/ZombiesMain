@@ -1,9 +1,8 @@
-package dijon.zombiesMain.Items.Guns;
+package dijon.zombiesMain.Items.Guns.Colt;
 
 import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
 import dijon.zombiesMain.Items.Guns.Shooting.Shooters.SpecialShooters.SemiAutoShooter;
-import org.bukkit.Color;
-import org.bukkit.Particle;
+import org.bukkit.NamespacedKey;
 
 public class Colt extends Gun {
 
@@ -28,6 +27,11 @@ public class Colt extends Gun {
         localAnimationMap.put("holster", 0.5);
         localAnimationMap.put("scopein", 0.25);
         localAnimationMap.put("scopeout", 0.25);
+    }
+
+    @Override
+    public NamespacedKey getStaticModelPath(){
+        return new NamespacedKey("minecraft", "rawguns/raw_colt");
     }
 
 }

@@ -121,6 +121,7 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
         doLater(inspectTicks, rig, ()->{
             AnimatedHeldRig updatedRig = PlayerDataManager.getAnimatedRig(player);
             updatedRig.playAnimation("idle");
+            player.setFoodLevel(20);
         });
     }
 

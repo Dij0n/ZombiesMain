@@ -137,6 +137,24 @@ public abstract class StaticModel {
         itemDisplay.setTransformation(transformation);
     }
 
+    public void setTransform(double x, double y, double z){
+        Transformation transformation = itemDisplay.getTransformation();
+        transformation.getTranslation().set((float) x, (float) y, (float) z);
+        itemDisplay.setTransformation(transformation);
+    }
+
+    public void scale(double x, double y, double z){
+        Transformation transformation = itemDisplay.getTransformation();
+        transformation.getScale().add((float) x, (float) y, (float) z);
+        itemDisplay.setTransformation(transformation);
+    }
+
+    public void setScale(double x, double y, double z){
+        Transformation transformation = itemDisplay.getTransformation();
+        transformation.getScale().set((float) x, (float) y, (float) z);
+        itemDisplay.setTransformation(transformation);
+    }
+
     public void setInterpolation(){
         itemDisplay.setInterpolationDelay(0);
         itemDisplay.setInterpolationDuration(1);
