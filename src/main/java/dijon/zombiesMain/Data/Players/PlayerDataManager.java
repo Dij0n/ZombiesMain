@@ -101,14 +101,15 @@ public class PlayerDataManager {
     }
 
     public static void applyAnimatedHeldToPlayer(Player p, CustomAnimatedItem customAnimatedItem){
+
+        if(getAnimatedRig(p) != null){
+            getAnimatedRig(p).getCustomAnimatedItem().getAnimator(p).removeRig();
+        }
+
         //Remove old gun if exists
         if(getCurrentlyEquipped(p) != null){
             getCurrentlyEquipped(p).cancelShooting();
             setCurrentlyEquipped(p, null);
-        }
-
-        if(getAnimatedRig(p) != null){
-            getAnimatedRig(p).getCustomAnimatedItem().getAnimator(p).removeRig();
         }
 
         //Set new item
