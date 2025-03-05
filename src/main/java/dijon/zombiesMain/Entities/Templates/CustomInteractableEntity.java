@@ -25,6 +25,8 @@ public abstract class CustomInteractableEntity extends CustomEntity{
         interaction.setInteractionHeight(vertiWidth);
         interaction.setInteractionWidth(horiWidth);
         interaction.getPersistentDataContainer().set(Keys.CUSTOMENTITY.key(), PersistentDataType.STRING, entityUUID.toString());
+
+
     }
 
     @Override

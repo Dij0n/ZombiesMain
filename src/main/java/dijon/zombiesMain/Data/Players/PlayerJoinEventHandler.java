@@ -20,8 +20,8 @@ public class PlayerJoinEventHandler implements Listener {
 
     @EventHandler
     public void onPlayerLeave(PlayerQuitEvent e){
-        if(PlayerDataManager.getCurrentlyEquipped(e.getPlayer()) == null) return;
-        PlayerDataManager.getCurrentlyEquipped(e.getPlayer()).getAnimator(e.getPlayer()).removeRig();
+        if(PlayerDataManager.getAnimatedRig(e.getPlayer()) == null) return;
+        PlayerDataManager.getAnimatedRig(e.getPlayer()).getCustomAnimatedItem().getAnimator(e.getPlayer()).removeRig();
     }
 
 }

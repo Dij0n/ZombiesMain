@@ -1,5 +1,6 @@
 package dijon.zombiesMain.Entities;
 
+import dijon.zombiesMain.Animation.AnimatedRig;
 import dijon.zombiesMain.Data.Keys;
 import dijon.zombiesMain.Entities.StaticModels.*;
 import dijon.zombiesMain.Entities.StaticModels.Templates.GunStaticModel;
@@ -21,16 +22,14 @@ public class EntityManager {
 
     public static CustomEntity summonCustomEntity(Location location, Class<? extends CustomEntity> customEntityClass){
         try {
-
             CustomEntity customEntity = customEntityClass.getDeclaredConstructor().newInstance();
             activeCustomEntities.put(customEntity.getEntityUUID(), customEntity);
             customEntity.summon(location);
             return customEntity;
 
-        } catch (Exception _){
-
+        } catch (Exception e){
+            throw new RuntimeException(e);
         }
-        return null;
     }
 
     public static void removeCustomEntity(CustomEntity entity){
@@ -39,6 +38,7 @@ public class EntityManager {
             activeCustomEntities.get(entity.getEntityUUID()).removeRig();
         }
         activeCustomEntities.remove(entity.getEntityUUID());
+
     }
 
     public static CustomEntity getCustomEntity(UUID uuid){
@@ -54,6 +54,7 @@ public class EntityManager {
 
         for (CustomEntity entity : toRemove) {
             removeCustomEntity(entity);
+
         }
     }
 

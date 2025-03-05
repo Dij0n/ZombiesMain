@@ -1,5 +1,6 @@
 package dijon.zombiesMain.Animation;
 
+import dijon.zombiesMain.Items.CustomItems.Templates.CustomAnimatedItem;
 import dijon.zombiesMain.Items.CustomItems.Templates.CustomItem;
 import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.entity.Display;
@@ -8,8 +9,12 @@ import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.Player;
 
 public class AnimatedHeldRig extends AnimatedRig{
-    public AnimatedHeldRig(Player player, CustomItem item) {
+
+    CustomAnimatedItem customAnimatedItem;
+
+    public AnimatedHeldRig(Player player, CustomAnimatedItem item) {
         super(player.getLocation(), item);
+        this.customAnimatedItem = item;
 
         player.addPassenger(root);
 
@@ -24,5 +29,9 @@ public class AnimatedHeldRig extends AnimatedRig{
                 itemDisplay.setBillboard(Display.Billboard.CENTER);
             }
         }
+    }
+
+    public CustomAnimatedItem getCustomAnimatedItem() {
+        return customAnimatedItem;
     }
 }

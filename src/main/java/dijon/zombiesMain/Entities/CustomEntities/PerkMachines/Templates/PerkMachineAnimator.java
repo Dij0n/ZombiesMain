@@ -9,12 +9,12 @@ public class PerkMachineAnimator extends EntityAnimator {
 
     PerkMachine entity;
 
-    public PerkMachineAnimator(PerkMachine entity, AnimatedRig rig, String entityID) {
-        super(rig, entityID);
+    public PerkMachineAnimator(PerkMachine entity, AnimatedRig rig) {
+        super(rig);
         this.entity = entity;
     }
 
-    public void getPerkAnimation(){
+    public void playPerkAnimation(){
 
         long duration = (long) (entity.getAnimationTime().get("getPerk") * 20);
 

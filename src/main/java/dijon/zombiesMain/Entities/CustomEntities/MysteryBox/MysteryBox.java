@@ -2,6 +2,7 @@ package dijon.zombiesMain.Entities.CustomEntities.MysteryBox;
 
 import dijon.zombiesMain.Data.Players.PlayerDataManager;
 import dijon.zombiesMain.Entities.Templates.CustomInteractableEntity;
+import dijon.zombiesMain.Items.ItemManager;
 import org.bukkit.Bukkit;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 
@@ -24,7 +25,7 @@ public class MysteryBox extends CustomInteractableEntity {
             getAnimator().earlyCancel();
 
             String gunID = getAnimator().getRollingGunDisplay().getGunID();
-            PlayerDataManager.applyGunToPlayer(e.getPlayer(), gunID);
+            PlayerDataManager.applyAnimatedHeldToPlayer(e.getPlayer(), gunID);
         }
     }
 

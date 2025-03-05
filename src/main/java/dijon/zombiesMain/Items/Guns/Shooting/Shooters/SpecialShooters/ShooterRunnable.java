@@ -107,7 +107,7 @@ public class ShooterRunnable extends BukkitRunnable {
             gunReference.getAnimator(p).startShootingAnimation();
         }
 
-        SoundManager.playSoundLocally(p, gunReference, ".shoot", 0.3f);
+        SoundManager.playSoundLocally(p.getLocation(), gunReference, ".shoot", 0.3f);
 
         fireAllShots();
 

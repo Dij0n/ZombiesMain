@@ -29,7 +29,7 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
 
         rig = new AnimatedHeldRig(player, item);
         rig.playAnimation("unholster");
-        SoundManager.playSoundLocally(player, item, ".unholster", 0.3f);
+        SoundManager.playSoundLocally(player.getLocation(), item, ".unholster", 0.3f);
 
         long unHolsterTime = (long) (item.getAnimationTimes().get("unholster") * 20);
 
@@ -97,7 +97,7 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
         if(PlayerDataManager.getAnimatedRig(player) == null) return;
         AnimatedHeldRig rig = PlayerDataManager.getAnimatedRig(player);
         rig.playAnimation("reload");
-        SoundManager.playSoundLocally(player, gun, ".reload", 0.3f);
+        SoundManager.playSoundLocally(player.getLocation(), gun, ".reload", 0.3f);
 
         player.setFoodLevel(6);
 
@@ -112,7 +112,7 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
         if(rig.getCurrentAnimation().equals("inspect")) return;
 
         rig.playAnimation("inspect");
-        SoundManager.playSoundLocally(player, gun, ".inspect", 0.3f);
+        SoundManager.playSoundLocally(player.getLocation(), gun, ".inspect", 0.3f);
 
         player.setFoodLevel(6);
 

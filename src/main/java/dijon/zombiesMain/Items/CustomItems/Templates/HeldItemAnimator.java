@@ -26,7 +26,7 @@ public class HeldItemAnimator {
 
         rig = new AnimatedHeldRig(player, item);
         rig.playAnimation("unholster");
-        SoundManager.playSoundLocally(player, item, ".unholster", 0.3f);
+        SoundManager.playSoundLocally(player.getLocation(), item, ".unholster", 0.3f);
 
         long unHolsterTime = (long) (item.getAnimationTimes().get("unholster") * 20);
 
@@ -44,10 +44,10 @@ public class HeldItemAnimator {
     }
 
     public void removeRig(){
-        SoundManager.playSoundLocally(player, item, ".holster", 0.3f);
-        if(PlayerDataManager.getAnimatedRig(player) == null) return;
-        PlayerDataManager.getAnimatedRig(player).killRig();
-        PlayerDataManager.removeAnimatedRig(player);
+        SoundManager.playSoundLocally(player.getLocation(), item, ".holster", 0.3f);
+        if(PlayerDataManager.getAnimatedRig(player) != null){
+            PlayerDataManager.removeAnimatedRig(player);
+        }
     }
 
     public void startIdleAnimation(){

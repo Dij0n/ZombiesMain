@@ -48,11 +48,7 @@ public class ItemManager {
     }
 
     public static CustomItem getItemByID(String id){
-        try{
-            return itemList.getOrDefault(id, new Colt());
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        return itemList.getOrDefault(id, new Colt());
     }
 
     public static CustomItem getItemByItemStack(ItemStack itemStack){

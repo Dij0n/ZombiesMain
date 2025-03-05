@@ -9,13 +9,13 @@ public abstract class PerkMachine extends CustomInteractableEntity {
 
     public PerkMachine(String entityID) {
         super(entityID);
-        animator = new PerkMachineAnimator(this, rig, entityID);
+        animator = new PerkMachineAnimator(this, rig);
     }
 
     @Override
     public void onInteract(PlayerInteractEntityEvent e) {
         if(rig.getCurrentAnimation().equals("idle")){
-            getAnimator().getPerkAnimation();
+            getAnimator().playPerkAnimation();
         }
     }
 

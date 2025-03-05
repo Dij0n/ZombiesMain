@@ -6,11 +6,9 @@ import org.bukkit.Location;
 public class EntityAnimator {
 
     public AnimatedRig rigReference;
-    public String entityID;
 
-    public EntityAnimator(AnimatedRig rig, String entityID){
+    public EntityAnimator(AnimatedRig rig){
         this.rigReference = rig;
-        this.entityID = entityID;
     }
 
     public void setRigReference(AnimatedRig rig){

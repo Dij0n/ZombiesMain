@@ -2,6 +2,8 @@ package dijon.zombiesMain.Data.Players;
 
 import dijon.zombiesMain.Animation.AnimatedHeldRig;
 import dijon.zombiesMain.Data.Status;
+import dijon.zombiesMain.Items.CustomItems.Templates.CustomAnimatedItem;
+import dijon.zombiesMain.Items.CustomItems.Templates.CustomItem;
 import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
 import dijon.zombiesMain.Items.ItemManager;
 import org.bukkit.Bukkit;
@@ -73,6 +75,8 @@ public class PlayerDataManager {
     }
 
     public static void removeAnimatedRig(Player p) {
+        if(getAnimatedRig(p) == null) return; //Safety
+        getAnimatedRig(p).killRig();
         playerList.putIfAbsent(p.getUniqueId(), new PlayerData(p.getUniqueId()));
         playerList.get(p.getUniqueId()).setHeldAnimatedRig(null);
     }
@@ -89,21 +93,34 @@ public class PlayerDataManager {
 
     //------SUPER-AWESOME-GUN-METHODS!!-------
 
-    public static void applyGunToPlayer(Player p, String gunID){
+    public static void applyAnimatedHeldToPlayer(Player p, String itemID){
+        CustomItem item = ItemManager.getItemByID(itemID);
+        if(item instanceof CustomAnimatedItem customAnimatedItem){
+            applyAnimatedHeldToPlayer(p, customAnimatedItem);
+        }
+    }
 
-        //Remove old gun
+    public static void applyAnimatedHeldToPlayer(Player p, CustomAnimatedItem customAnimatedItem){
+        //Remove old gun if exists
         if(getCurrentlyEquipped(p) != null){
-            getCurrentlyEquipped(p).getAnimator(p).removeRig();
-            PlayerDataManager.getCurrentlyEquipped(p).cancelShooting();
-            PlayerDataManager.setCurrentlyEquipped(p, null);
+            getCurrentlyEquipped(p).cancelShooting();
+            setCurrentlyEquipped(p, null);
         }
 
-        //Set new gun
-        ItemStack item = ItemManager.getItemStack(ItemManager.getItemByID(gunID));
+        if(getAnimatedRig(p) != null){
+            getAnimatedRig(p).getCustomAnimatedItem().getAnimator(p).removeRig();
+        }
+
+        //Set new item
+        ItemStack item = ItemManager.getItemStack(customAnimatedItem);
         p.getInventory().setItem(p.getInventory().getHeldItemSlot(), item);
-        Gun newGun = Gun.getGunOffItemStack(item);
-        PlayerDataManager.setCurrentlyEquipped(p, newGun);
-        newGun.getAnimator(p).summonRig();
+
+        if(customAnimatedItem instanceof Gun){
+            Gun newGun = Gun.getGunOffItemStack(item);
+            PlayerDataManager.setCurrentlyEquipped(p, newGun);
+        }
+
+        customAnimatedItem.getAnimator(p).summonRig();
     }
 
 

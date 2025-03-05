@@ -1,6 +1,7 @@
 package dijon.zombiesMain.Entities.CustomEntities.MysteryBox;
 
 import dijon.zombiesMain.Animation.AnimatedRig;
+import dijon.zombiesMain.Animation.SoundManager;
 import dijon.zombiesMain.Entities.EntityManager;
 import dijon.zombiesMain.Entities.StaticModels.RawColt;
 import dijon.zombiesMain.Entities.StaticModels.Templates.GunStaticModel;
@@ -32,7 +33,7 @@ public class MysteryBoxAnimator extends EntityAnimator {
     BukkitRunnable gunRoller;
 
     public MysteryBoxAnimator(MysteryBox entity, AnimatedRig rig) {
-        super(rig, "mysterybox");
+        super(rig);
         this.entity = entity;
     }
 

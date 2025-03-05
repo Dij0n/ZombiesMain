@@ -3,6 +3,7 @@ package dijon.zombiesMain.Animation;
 import dijon.zombiesMain.Entities.Templates.CustomEntity;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Recolor;
 import dijon.zombiesMain.Items.CustomItems.Templates.CustomItem;
+import org.bukkit.Location;
 import org.bukkit.SoundCategory;
 import org.bukkit.entity.Player;
 
@@ -23,7 +24,7 @@ public class SoundManager {
         p.getWorld().playSound(p.getLocation(), sound, SoundCategory.PLAYERS, 0.5f, getShiftedPitch(pitchShift));
     }
 
-    public static void playSoundLocally(Player p, CustomItem customItem, String sound, float pitchShift) {
+    public static void playSoundLocally(Location location, CustomItem customItem, String sound, float pitchShift) {
         String soundName;
         if(customItem instanceof Recolor recolor){
             soundName = recolor.getParentID() + sound;
@@ -31,10 +32,10 @@ public class SoundManager {
             soundName = customItem.getItemID() + sound;
         }
 
-        p.getWorld().playSound(p.getLocation(), soundName, SoundCategory.PLAYERS, 0.5f, getShiftedPitch(pitchShift));
+        location.getWorld().playSound(location, soundName, SoundCategory.PLAYERS, 0.5f, getShiftedPitch(pitchShift));
     }
 
-    public static void playSoundLocally(Player p, CustomEntity customEntity, String sound, float pitchShift) {
+    public static void playSoundLocally(Location location, CustomEntity customEntity, String sound, float pitchShift) {
         String soundName;
         if(customEntity instanceof Recolor recolor){
             soundName = recolor.getParentID() + sound;
@@ -42,7 +43,7 @@ public class SoundManager {
             soundName = customEntity.getEntityID() + sound;
         }
 
-        p.getWorld().playSound(p.getLocation(), soundName, SoundCategory.PLAYERS, 0.5f, getShiftedPitch(pitchShift));
+        location.getWorld().playSound(location, soundName, SoundCategory.PLAYERS, 0.5f, getShiftedPitch(pitchShift));
     }
 
 
