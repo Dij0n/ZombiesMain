@@ -1,9 +1,12 @@
 package dijon.zombiesMain;
 
-import dijon.zombiesMain.Commands.*;
+import dijon.zombiesMain.Commands.entities.*;
 import dijon.zombiesMain.Commands.givegun.givegun;
 import dijon.zombiesMain.Commands.givegun.GunGiveDatabase;
 import dijon.zombiesMain.Commands.givegun.givegunTC;
+import dijon.zombiesMain.Commands.perks.clearperks;
+import dijon.zombiesMain.Commands.perks.testcommand;
+import dijon.zombiesMain.Data.Perks.Enums.Perk;
 import dijon.zombiesMain.Entities.EntityManager;
 import dijon.zombiesMain.HUD.HUDDisplay;
 import dijon.zombiesMain.Items.Guns.Shooting.Shooters.RaycastSets;
@@ -25,6 +28,7 @@ public final class ZombiesMain extends JavaPlugin {
         RaycastSets.initialize();
         EntityManager.initializeStaticGunModels();
         GunGiveDatabase.initialize();
+        Perk.initializePerkList();
 
 
         this.getCommand("givegun").setExecutor(new givegun());
@@ -34,9 +38,11 @@ public final class ZombiesMain extends JavaPlugin {
         this.getCommand("killnearcustom").setExecutor(new killnearcustom());
         this.getCommand("spawnperk").setExecutor(new spawnperk());
         this.getCommand("spawnperk").setTabCompleter(new spawnperkTC());
+        this.getCommand("clearperks").setExecutor(new clearperks());
+        this.getCommand("testcommand").setExecutor(new testcommand());
 
         new TestRunnable().runTaskTimer(this, 0, 1);
-        new HUDDisplay(this).runTaskTimer(this, 0, 1);
+        new HUDDisplay().runTaskTimer(this, 0, 1);
 
     }
 

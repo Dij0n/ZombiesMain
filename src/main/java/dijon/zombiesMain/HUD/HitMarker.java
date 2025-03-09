@@ -1,4 +1,4 @@
-package dijon.zombiesMain.Entities.Spawnables;
+package dijon.zombiesMain.HUD;
 
 import dijon.zombiesMain.ZombiesMain;
 import net.kyori.adventure.text.Component;
@@ -39,11 +39,11 @@ public class HitMarker extends BukkitRunnable {
 
     public String getMarkerChar(int count){
         return switch (count){
-            case 0 -> "\uE01A";
-            case 1 -> "\uE01B";
-            case 2 -> "\uE01C";
-            case 3 -> "\uE01D";
-            default -> "\uE01E";
+            case 0 -> TextHelper.HITMARKERS.getFirst();
+            case 1 -> TextHelper.HITMARKERS.get(1);
+            case 2 -> TextHelper.HITMARKERS.get(2);
+            case 3 -> TextHelper.HITMARKERS.get(3);
+            default -> TextHelper.HITMARKERS.get(4);
         };
     }
 

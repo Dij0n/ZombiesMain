@@ -1,8 +1,7 @@
-package dijon.zombiesMain.Commands;
+package dijon.zombiesMain.Commands.entities;
 
 import dijon.zombiesMain.Entities.CustomEntities.MysteryBox.MysteryBox;
 import dijon.zombiesMain.Entities.EntityManager;
-import dijon.zombiesMain.Entities.StaticModels.RawRaygun;
 import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;

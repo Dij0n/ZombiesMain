@@ -13,3 +13,7 @@ commands:
     usage: /killnearcustom
   spawnperk:
     usage: /spawnperk
+  clearperks:
+    usage: /clearperks
+  testcommand:
+    usage: /testcommand

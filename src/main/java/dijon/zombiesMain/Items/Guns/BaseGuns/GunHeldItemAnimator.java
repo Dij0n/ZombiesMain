@@ -178,16 +178,6 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
         return rig.getCurrentAnimation();
     }
 
-    public void doLater(long ticks, AnimatedHeldRig rig, Runnable runnable){
-        UUID current = rig.getRigUUID();
-        Bukkit.getScheduler().runTaskLater(ZombiesMain.instance, ()->{
-            if(PlayerDataManager.getAnimatedRig(player) == null) return;
-            if(!PlayerDataManager.getAnimatedRig(player).getRigUUID().equals(current)) return;
-
-            runnable.run();
-        }, ticks);
-    }
-
 
 
 }

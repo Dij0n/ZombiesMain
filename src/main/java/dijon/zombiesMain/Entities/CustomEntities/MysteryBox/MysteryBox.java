@@ -11,10 +11,8 @@ public class MysteryBox extends CustomInteractableEntity {
     MysteryBoxAnimator animator;
 
     public MysteryBox() {
-        super("mysterybox");
+        super("mysterybox", 2, 2);
         animator = new MysteryBoxAnimator(this, rig);
-        horiWidth = 2;
-        vertiWidth = 2;
     }
 
     @Override

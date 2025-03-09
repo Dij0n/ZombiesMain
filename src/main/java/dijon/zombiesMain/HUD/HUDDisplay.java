@@ -1,112 +1,76 @@
 package dijon.zombiesMain.HUD;
 
+import dijon.zombiesMain.Data.Perks.Enums.Perk;
 import dijon.zombiesMain.Data.Players.PlayerDataManager;
 import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
 import dijon.zombiesMain.ZombiesMain;
+import net.kyori.adventure.bossbar.BossBar;
+import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 
+import java.security.KeyStore;
+import java.util.HashMap;
+import java.util.List;
+import java.util.PrimitiveIterator;
+import java.util.UUID;
+
 public class HUDDisplay extends BukkitRunnable {
 
-    ZombiesMain plugin;
-
-    public HUDDisplay(ZombiesMain plugin){
-        this.plugin = plugin;
-    }
+    public static final HashMap<UUID, BossBar> bossBarMap = new HashMap<>();
 
     @Override
     public void run() {
         for(Player p : Bukkit.getOnlinePlayers()){
+            showActionBar(p);
+            showBossBar(p);
+        }
+    }
 
-            if(PlayerDataManager.getCurrentlyEquipped(p) == null) continue;
+    private void showActionBar(Player p){
+        String space = "";
+        String ammoString = "";
+        String reserveString = "";
 
+        if(PlayerDataManager.getCurrentlyEquipped(p) != null){
             Gun gun = PlayerDataManager.getCurrentlyEquipped(p);
             int ammo = gun.getClipAmmo();
             int reserveAmmo = gun.getReserveAmmo();
             int points = PlayerDataManager.getPoints(p);
+            space = TextHelper.SPACE;
+            ammoString = TextHelper.getBigStringOfNum(ammo);
+            reserveString = TextHelper.getSmallStringOfNum(reserveAmmo);
+        }
 
-            String space = NumberCodes.SPACE.toString();
-            String ammoString = getBigStringOfNum(ammo);
-            String reserveString = getSmallStringOfNum(reserveAmmo);
+        List<Perk> perkList = PlayerDataManager.getPerks(p);
 
-            p.sendActionBar(space + ammoString + " " + reserveString);
+        String perkListString = TextHelper.getPerkList(perkList);
+
+        //p.sendActionBar(space + ammoString + " " + reserveString);
+        p.sendActionBar(perkListString);
+    }
+
+    private void showBossBar(Player p){
+        reloadBossBars(p);
+        BossBar bossBar = bossBarMap.get(p.getUniqueId());
+        bossBar.name(Component.text(TextHelper.getPerkList(PlayerDataManager.getPerks(p))));
+    }
+
+    private void reloadBossBars(Player p){
+        if(!bossBarMap.containsKey(p.getUniqueId())){
+            BossBar bossBar = BossBar.bossBar(Component.text(""), 0, BossBar.Color.WHITE, BossBar.Overlay.PROGRESS);
+            bossBar.addViewer(p);
+            bossBarMap.put(p.getUniqueId(), bossBar);
         }
     }
 
-    public String intToBigText(int num){
-        NumberCodes text = switch (num) {
-            case 1 -> NumberCodes.ONE;
-            case 2 -> NumberCodes.TWO;
-            case 3 -> NumberCodes.THREE;
-            case 4 -> NumberCodes.FOUR;
-            case 5 -> NumberCodes.FIVE;
-            case 6 -> NumberCodes.SIX;
-            case 7 -> NumberCodes.SEVEN;
-            case 8 -> NumberCodes.EIGHT;
-            case 9 -> NumberCodes.NINE;
-            default -> NumberCodes.ZERO;
-        };
-        return text.toString();
+    //HELPERS
+
+    public static void playerLeave(Player p){
+        if(!bossBarMap.containsKey(p.getUniqueId())) return;
+        bossBarMap.get(p.getUniqueId()).removeViewer(p);
+        bossBarMap.remove(p.getUniqueId());
     }
 
-    public String intToSmallText(int num){
-        NumberCodes text = switch (num) {
-            case 1 -> NumberCodes.ONES;
-            case 2 -> NumberCodes.TWOS;
-            case 3 -> NumberCodes.THREES;
-            case 4 -> NumberCodes.FOURS;
-            case 5 -> NumberCodes.FIVES;
-            case 6 -> NumberCodes.SIXS;
-            case 7 -> NumberCodes.SEVENS;
-            case 8 -> NumberCodes.EIGHTS;
-            case 9 -> NumberCodes.NINES;
-            default -> NumberCodes.ZEROS;
-        };
-        return text.toString();
-    }
-
-    public String getBigStringOfNum(int number){
-        //MEMOIZATION SO THAT NUMBER ISN'T CALCULATED INFINITELY
-        if(number < 10){
-            return intToBigText(number);
-        }
-        if(number < 100){
-            String string = "";
-
-            string += intToBigText((int) Math.floor((double) number / 10));
-            string += intToBigText(number % 10);
-            return string;
-        }
-        if(number < 1000){
-            String string = "";
-            string += intToBigText((int) Math.floor((double) number / 100));
-            string += intToBigText((int) Math.floor((double) (number % 100) / 10));
-            string += intToBigText(number % 10);
-            return string;
-        }
-        return "";
-    }
-
-    public String getSmallStringOfNum(int number){
-        //MEMOIZATION SO THAT NUMBER ISN'T CALCULATED INFINITELY
-        if(number < 10){
-            return intToSmallText(number);
-        }
-        if(number < 100){
-            String string = "";
-
-            string += intToSmallText((int) Math.floor((double) number / 10));
-            string += intToSmallText(number % 10);
-            return string;
-        }
-        if(number < 1000){
-            String string = "";
-            string += intToSmallText((int) Math.floor((double) number / 100));
-            string += intToSmallText((int) Math.floor((double) (number % 100) / 10));
-            string += intToSmallText(number % 10);
-            return string;
-        }
-        return "";
-    }
 }

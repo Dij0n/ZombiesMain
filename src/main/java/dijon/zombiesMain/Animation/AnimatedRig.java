@@ -66,7 +66,6 @@ public class AnimatedRig {
             attachToRoot();
         }
 
-        attachToRoot();
         this.rigUUID = root.getUniqueId();
         playAnimation("idle");
     }

@@ -1,9 +1,12 @@
 package dijon.zombiesMain.Data.Players;
 
 import dijon.zombiesMain.Animation.AnimatedHeldRig;
+import dijon.zombiesMain.Data.Perks.Enums.Perk;
 import dijon.zombiesMain.Data.Status;
 import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 public class PlayerData {
@@ -13,7 +16,7 @@ public class PlayerData {
     UUID uuid;
     int points;
     Status status;
-
+    List<Perk> perks;
 
     public PlayerData(UUID uuid){
         currentlyEquipped = null;
@@ -21,6 +24,7 @@ public class PlayerData {
         status = Status.IDLE;
         this.uuid = uuid;
         points = 0;
+        perks = new ArrayList<>();
     }
 
     //GETTER SETTER HELL
@@ -53,5 +57,21 @@ public class PlayerData {
     }
     public void setHeldAnimatedRig(AnimatedHeldRig heldAnimatedRig) {
         this.heldAnimatedRig = heldAnimatedRig;
+    }
+
+    public List<Perk> getPerks(){
+        return perks;
+    }
+
+    public void addPerk(Perk perk){
+        perks.add(perk);
+    }
+
+    public void removePerk(Perk perk){
+        perks.remove(perk);
+    }
+
+    public void clearPerks(){
+        perks.clear();
     }
 }

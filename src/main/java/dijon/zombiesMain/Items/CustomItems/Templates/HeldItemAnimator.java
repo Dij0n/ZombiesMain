@@ -32,15 +32,7 @@ public class HeldItemAnimator {
 
         PlayerDataManager.setAnimatedRig(player, rig);
 
-        UUID current = rig.getRigUUID();
-
-        Bukkit.getScheduler().runTaskLater(ZombiesMain.instance, ()->{
-
-            if(PlayerDataManager.getAnimatedRig(player) == null) return;
-            if(!PlayerDataManager.getAnimatedRig(player).getRigUUID().equals(current)) return;
-
-            startIdleAnimation();
-        }, unHolsterTime);
+        doLater(unHolsterTime, rig, this::startIdleAnimation);
     }
 
     public void removeRig(){
@@ -57,6 +49,16 @@ public class HeldItemAnimator {
 
         if(rig.getCurrentAnimation().equals("idle")) return;
         rig.playAnimation("idle");
+    }
+
+    public void doLater(long ticks, AnimatedHeldRig rig, Runnable runnable){
+        UUID current = rig.getRigUUID();
+        Bukkit.getScheduler().runTaskLater(ZombiesMain.instance, ()->{
+            if(PlayerDataManager.getAnimatedRig(player) == null) return;
+            if(!PlayerDataManager.getAnimatedRig(player).getRigUUID().equals(current)) return;
+
+            runnable.run();
+        }, ticks);
     }
 
 }

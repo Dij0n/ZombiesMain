@@ -1,6 +1,8 @@
 package dijon.zombiesMain.Data.Players;
 
 import dijon.zombiesMain.Animation.AnimatedHeldRig;
+import dijon.zombiesMain.Data.Perks.Enums.Perk;
+import dijon.zombiesMain.Data.Perks.Templates.OnEquip;
 import dijon.zombiesMain.Data.Status;
 import dijon.zombiesMain.Items.CustomItems.Templates.CustomAnimatedItem;
 import dijon.zombiesMain.Items.CustomItems.Templates.CustomItem;
@@ -10,8 +12,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.HashMap;
-import java.util.UUID;
+import java.util.*;
 
 public class PlayerDataManager {
 
@@ -22,7 +23,10 @@ public class PlayerDataManager {
         playerList.put(uuid, new PlayerData(uuid));
     }
 
+    //------------------
     //------POINTS------
+    //------------------
+
     public static void increasePoints(Player p, int points){
         if(playerList.containsKey(p.getUniqueId())){
             playerList.get(p.getUniqueId()).incPoints(points);
@@ -32,25 +36,18 @@ public class PlayerDataManager {
         }
     }
     public static void decreasePoints(Player p, int points){
-        if(playerList.containsKey(p.getUniqueId())){
-            playerList.get(p.getUniqueId()).decPoints(points);
-        }else{
-            PlayerData pd = new PlayerData(p.getUniqueId());
-            playerList.put(p.getUniqueId(), pd);
-        }
+        playerList.putIfAbsent(p.getUniqueId(), new PlayerData(p.getUniqueId()));
+        playerList.get(p.getUniqueId()).decPoints(points);
     }
     public static int getPoints(Player p){
-        if(playerList.containsKey(p.getUniqueId())){
-            return playerList.get(p.getUniqueId()).getPoints();
-        }else{
-            PlayerData pd = new PlayerData(p.getUniqueId());
-            playerList.put(p.getUniqueId(), pd);
-            return 0;
-        }
+        playerList.putIfAbsent(p.getUniqueId(), new PlayerData(p.getUniqueId()));
+        return playerList.get(p.getUniqueId()).getPoints();
     }
 
-
+    //---------------
     //------GUN------
+    //---------------
+
     public static Gun getCurrentlyEquipped(Player p) {
         return playerList.getOrDefault(p.getUniqueId(), new PlayerData(p.getUniqueId())).getCurrentlyEquipped();
     }
@@ -63,7 +60,55 @@ public class PlayerDataManager {
         }
     }
 
+    //-----------------
+    //------PERKS------
+    //-----------------
+
+    public static List<Perk> getPerks(Player p){
+        playerList.putIfAbsent(p.getUniqueId(), new PlayerData(p.getUniqueId()));
+        return playerList.get(p.getUniqueId()).getPerks();
+    }
+
+    public static boolean hasPerk(Player p, Perk perk){
+        return getPerks(p).contains(perk);
+    }
+
+    public static void addPerk(Player p, Perk perk){
+        playerList.putIfAbsent(p.getUniqueId(), new PlayerData(p.getUniqueId()));
+        playerList.get(p.getUniqueId()).addPerk(perk);
+        if(perk.getPerk() instanceof OnEquip onEquip){
+            onEquip.onEquip(p);
+        }
+    }
+
+    public static void removePerk(Player p, Perk perk){
+        playerList.putIfAbsent(p.getUniqueId(), new PlayerData(p.getUniqueId()));
+        playerList.get(p.getUniqueId()).removePerk(perk);
+        if(perk.getPerk() instanceof OnEquip onEquip){
+            onEquip.onDequip(p);
+        }
+    }
+
+    public static void clearPerks(Player p){
+        playerList.putIfAbsent(p.getUniqueId(), new PlayerData(p.getUniqueId()));
+
+        Set<OnEquip> deEquipList = new HashSet<>();
+        for(Perk perk : playerList.get(p.getUniqueId()).getPerks()){
+            if(perk.getPerk() instanceof OnEquip onEquip){
+                deEquipList.add(onEquip);
+            }
+        }
+
+        playerList.get(p.getUniqueId()).clearPerks();
+
+        for(OnEquip onEquip : deEquipList){
+            onEquip.onDequip(p);
+        }
+    }
+
+    //--------------------
     //------ANIMATED------
+    //--------------------
 
     public static AnimatedHeldRig getAnimatedRig(Player p) {
         return playerList.getOrDefault(p.getUniqueId(), new PlayerData(p.getUniqueId())).getHeldAnimatedRig();

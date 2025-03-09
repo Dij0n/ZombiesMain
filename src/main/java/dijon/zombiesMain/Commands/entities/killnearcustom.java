@@ -1,4 +1,4 @@
-package dijon.zombiesMain.Commands;
+package dijon.zombiesMain.Commands.entities;
 
 import dijon.zombiesMain.Entities.EntityManager;
 import org.bukkit.command.Command;

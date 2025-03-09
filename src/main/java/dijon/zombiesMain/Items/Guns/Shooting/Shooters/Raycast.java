@@ -1,9 +1,8 @@
 package dijon.zombiesMain.Items.Guns.Shooting.Shooters;
 
 import com.destroystokyo.paper.ParticleBuilder;
-import dijon.zombiesMain.Entities.Spawnables.HitMarker;
+import dijon.zombiesMain.HUD.HitMarker;
 import org.bukkit.Location;
-import org.bukkit.Particle;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Entity;
@@ -13,7 +12,6 @@ import org.bukkit.util.Vector;
 
 import java.util.Collection;
 import java.util.HashSet;
-import java.util.Objects;
 import java.util.Set;
 
 public class Raycast {

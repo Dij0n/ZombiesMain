@@ -1,6 +1,5 @@
-package dijon.zombiesMain.Commands;
+package dijon.zombiesMain.Commands.entities;
 
-import dijon.zombiesMain.Entities.CustomEntities.MysteryBox.MysteryBox;
 import dijon.zombiesMain.Entities.CustomEntities.PerkMachines.DoubleMachine;
 import dijon.zombiesMain.Entities.CustomEntities.PerkMachines.JugMachine;
 import dijon.zombiesMain.Entities.CustomEntities.PerkMachines.MuleMachine;
