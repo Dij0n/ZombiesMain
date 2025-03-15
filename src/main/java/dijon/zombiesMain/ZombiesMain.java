@@ -42,7 +42,7 @@ public final class ZombiesMain extends JavaPlugin {
         this.getCommand("testcommand").setExecutor(new testcommand());
 
         new TestRunnable().runTaskTimer(this, 0, 1);
-        new HUDDisplay().runTaskTimer(this, 0, 1);
+        new HUDDisplay().runTaskTimerAsynchronously(this, 0, 1);
 
     }
 
@@ -50,8 +50,4 @@ public final class ZombiesMain extends JavaPlugin {
     public void onDisable() {
         EntityManager.killAllCustomEntities();
     }
-
-    //TODO:
-    //Rework animation manager
-    //Improve HitMarker
 }

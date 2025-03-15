@@ -136,7 +136,7 @@ public class PlayerDataManager {
     }
 
 
-    //------SUPER-AWESOME-GUN-METHODS!!-------
+    //------SUPER-AWESOME-HELD-METHODS!!-------
 
     public static void applyAnimatedHeldToPlayer(Player p, String itemID){
         CustomItem item = ItemManager.getItemByID(itemID);

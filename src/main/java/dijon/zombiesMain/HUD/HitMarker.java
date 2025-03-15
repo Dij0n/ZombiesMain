@@ -13,6 +13,7 @@ import java.util.UUID;
 
 public class HitMarker extends BukkitRunnable {
 
+
     public static final HashMap<UUID, HitMarker> playerHitMarkerMap = new HashMap<>();
 
     Player player;
@@ -24,14 +25,13 @@ public class HitMarker extends BukkitRunnable {
     }
 
 
-
     @Override
     public void run() {
         player.showTitle(Title.title(
-                Component.text(getMarkerChar(counter)).color(TextColor.color(0x4e5c24)), Component.empty(),
+                Component.text(getMarkerChar(counter)).color(TextColor.color(0xfafa04)), Component.empty(),
                 Title.Times.times(Duration.ofMillis(0), Duration.ofMillis(100), Duration.ofMillis(100))));
         counter++;
-        if(counter >= 5){
+        if(counter >= TextHelper.HITMARKERS.size()){
             playerHitMarkerMap.remove(player.getUniqueId());
             cancel();
         }

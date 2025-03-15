@@ -15,13 +15,13 @@ public class PerkMachineAnimator extends EntityAnimator {
     }
 
     public void playPerkAnimation(){
-
         long duration = (long) (entity.getAnimationTime().get("getPerk") * 20);
 
         rigReference.playAnimation("getdrink");
         Bukkit.getScheduler().runTaskLater(ZombiesMain.instance, ()->{
             rigReference.playAnimation("idle");
         }, duration);
+
     }
 
 

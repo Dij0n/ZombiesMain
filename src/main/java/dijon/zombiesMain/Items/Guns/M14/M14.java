@@ -1,10 +1,8 @@
-package dijon.zombiesMain.Items.Guns;
+package dijon.zombiesMain.Items.Guns.M14;
 
 import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
 import dijon.zombiesMain.Items.Guns.Shooting.Shooters.SpecialShooters.SemiAutoShooter;
-import org.bukkit.Color;
 import org.bukkit.NamespacedKey;
-import org.bukkit.Particle;
 
 public class M14 extends Gun {
 

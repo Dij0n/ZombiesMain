@@ -24,7 +24,7 @@ public class PlayerJoinEventHandler implements Listener {
         if(PlayerDataManager.getAnimatedRig(e.getPlayer()) != null){
             PlayerDataManager.getAnimatedRig(e.getPlayer()).getCustomAnimatedItem().getAnimator(e.getPlayer()).removeRig();
         }
-        HUDDisplay.playerLeave(e.getPlayer());
+        //HUDDisplay.playerLeave(e.getPlayer());
     }
 
 }

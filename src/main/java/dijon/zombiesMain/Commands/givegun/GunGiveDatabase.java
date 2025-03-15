@@ -23,8 +23,31 @@ public class GunGiveDatabase {
         coltStrings.add("blue");
         coltStrings.add("purple");
         coltStrings.add("pink");
+        coltStrings.add("gore");
+        coltStrings.add("moss");
+        coltStrings.add("zam");
+        coltStrings.add("ghast");
+        coltStrings.add("unmarked");
+        coltStrings.add("strongservice");
+        coltStrings.add("frenzy");
+        coltStrings.add("bnb");
 
         gunAndSkinList.put("colt", coltStrings);
+
+        HashSet<String> m14Strings = new HashSet<>();
+
+        m14Strings.add("moss");
+        m14Strings.add("strongservice");
+        m14Strings.add("unmarked");
+
+        gunAndSkinList.put("m14", m14Strings);
+
+        HashSet<String> raygunStrings = new HashSet<>();
+
+        raygunStrings.add("strongservice");
+        raygunStrings.add("unmarked");
+
+        gunAndSkinList.put("raygun", raygunStrings);
     }
 
 

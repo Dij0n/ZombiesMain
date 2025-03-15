@@ -1,10 +1,8 @@
-package dijon.zombiesMain.Items.Guns;
+package dijon.zombiesMain.Items.Guns.RayGun;
 
 import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
 import dijon.zombiesMain.Items.Guns.Shooting.Shooters.SpecialShooters.ShooterRunnable;
-import org.bukkit.Color;
 import org.bukkit.NamespacedKey;
-import org.bukkit.Particle;
 
 public class RayGun extends Gun {
 
@@ -23,7 +21,7 @@ public class RayGun extends Gun {
 
         runnableBehavior = ShooterRunnable.class;
 
-        localAnimationMap.put("reload", 4.5);
+        localAnimationMap.put("reload", 4.5d);
         localAnimationMap.put("inspect", 4d);
         localAnimationMap.put("unholster", 0.5);
         localAnimationMap.put("holster", 0.5);

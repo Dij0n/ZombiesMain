@@ -59,8 +59,6 @@ public class ShooterRunnable extends BukkitRunnable {
     @Override
     public void run() {
 
-        resetZoom();
-
         if(cooldownTimer <= 0){
             shoot();
         }
@@ -91,7 +89,6 @@ public class ShooterRunnable extends BukkitRunnable {
         if(PlayerDataManager.getStatus(p).equals(Status.RELOADING)) return;
 
         cooldownTimer = ticksBetweenShots;
-        setZoom();
 
         if(gunReference.getClipAmmo() <= 0){
             p.playSound(p, Sound.ITEM_FLINTANDSTEEL_USE, 1, 0.75f);
@@ -102,6 +99,8 @@ public class ShooterRunnable extends BukkitRunnable {
         gunReference.reduceAmmo();
 
         livingEntityHitMap = new HashMap<>(); //Reset the living entity map
+
+        PlayerDataManager.setStatus(p, Status.SHOOTING);
 
         if(!gunReference.getAnimator(p).getCurrentStatus().equals("shoot")){
             gunReference.getAnimator(p).startShootingAnimation();
@@ -120,7 +119,7 @@ public class ShooterRunnable extends BukkitRunnable {
             Raycast ray = new Raycast(p, gunReference.getMaximumRange(), 2, gunReference.getBloomAngle(), gunReference.getADSBloomAngle(), particleBuilder);
 
             if(ray.getEntities() != null){
-                entityShotLanded(ray, gunReference.getRaysPerShot());
+                entityShotLanded(ray);
                 continue;
             }
             if(ray.getBlockFound() != null){
@@ -131,15 +130,21 @@ public class ShooterRunnable extends BukkitRunnable {
 
     //-----PROCESSING ENTITIES BEING SHOT-------
 
-    public void entityShotLanded(Raycast ray, int raysPerShot){ //If multiple rays are fired (Shotgun) process them separately, if only one is shot, just damage the entity
+    public void entityShotLanded(Raycast ray){
         if(ray.getEntity() instanceof LivingEntity victim){
-            if(raysPerShot == 1){
-                processSingeLivingEntityShot(victim, ray);
-            }else{
-                addLivingEntityToHitList((LivingEntity) ray.getEntity(), ray);
-            }
+            livingEntityShotByRay(victim, ray);
         }
-        if(ray.getEntity() instanceof BlockDisplay) blockEntityShot(ray);
+    }
+
+
+    //-------LIVING ENTITIES-------
+
+    public void livingEntityShotByRay(LivingEntity victim, Raycast ray){
+        if(gunReference.getRaysPerShot() == 1){
+            processSingeLivingEntityShot(victim, ray);
+        }else{
+            addLivingEntityToHitList((LivingEntity) ray.getEntity(), ray);
+        }
     }
 
     public void processSingeLivingEntityShot(LivingEntity victim, Raycast ray){ //Used for when only one ray is shot, simply damages enemy
@@ -211,29 +216,9 @@ public class ShooterRunnable extends BukkitRunnable {
 
     //-----PROCESSING BLOCKS BEING SHOT-------
 
-    public void blockEntityShot(Raycast ray){
-        //idk something
-    }
-
     public void blockShotLanded(Raycast ray){
         Block blockLanded = ray.getBlockFound();
         debrisParticleSpawn(blockLanded, ray.getFinalLoc());
-    }
-
-    public void fullCancel(){
-        gunReference.makeRunnableNull();
-        if(!PlayerDataManager.getStatus(p).equals(Status.RELOADING)){
-            gunReference.getAnimator(p).startIdleAnimation();
-            PlayerDataManager.setStatus(p, Status.IDLE);
-        }
-        resetZoom();
-        cancel();
-    }
-
-    public void setZoom(){
-    }
-
-    public void resetZoom(){
     }
 
     public void debrisParticleSpawn(Block block, Location finalLoc){
@@ -242,6 +227,15 @@ public class ShooterRunnable extends BukkitRunnable {
         debris.data(block.getBlockData());
         debris.count(50);
         debris.spawn();
+    }
+
+    public void fullCancel() {
+        gunReference.makeRunnableNull();
+        if (!PlayerDataManager.getStatus(p).equals(Status.RELOADING)) {
+            gunReference.getAnimator(p).startIdleAnimation();
+            PlayerDataManager.setStatus(p, Status.IDLE);
+        }
+        cancel();
     }
 
 //    public void muzzleParticleSpawn(){

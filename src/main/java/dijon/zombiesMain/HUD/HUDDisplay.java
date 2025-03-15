@@ -6,6 +6,7 @@ import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
 import dijon.zombiesMain.ZombiesMain;
 import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.TextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -20,11 +21,12 @@ public class HUDDisplay extends BukkitRunnable {
 
     public static final HashMap<UUID, BossBar> bossBarMap = new HashMap<>();
 
+    static final int AMMO_COLOR = 0xfafa00;
+
     @Override
     public void run() {
         for(Player p : Bukkit.getOnlinePlayers()){
             showActionBar(p);
-            showBossBar(p);
         }
     }
 
@@ -47,30 +49,12 @@ public class HUDDisplay extends BukkitRunnable {
 
         String perkListString = TextHelper.getPerkList(perkList);
 
-        //p.sendActionBar(space + ammoString + " " + reserveString);
-        p.sendActionBar(perkListString);
-    }
+        Component ammoText = Component.text(space + ammoString + " " + reserveString).color(TextColor.color(AMMO_COLOR));
 
-    private void showBossBar(Player p){
-        reloadBossBars(p);
-        BossBar bossBar = bossBarMap.get(p.getUniqueId());
-        bossBar.name(Component.text(TextHelper.getPerkList(PlayerDataManager.getPerks(p))));
-    }
-
-    private void reloadBossBars(Player p){
-        if(!bossBarMap.containsKey(p.getUniqueId())){
-            BossBar bossBar = BossBar.bossBar(Component.text(""), 0, BossBar.Color.WHITE, BossBar.Overlay.PROGRESS);
-            bossBar.addViewer(p);
-            bossBarMap.put(p.getUniqueId(), bossBar);
-        }
+        p.sendActionBar(ammoText);
+        //p.sendActionBar(perkListString);
     }
 
     //HELPERS
-
-    public static void playerLeave(Player p){
-        if(!bossBarMap.containsKey(p.getUniqueId())) return;
-        bossBarMap.get(p.getUniqueId()).removeViewer(p);
-        bossBarMap.remove(p.getUniqueId());
-    }
 
 }

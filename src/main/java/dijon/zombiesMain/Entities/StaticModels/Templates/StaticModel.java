@@ -14,9 +14,9 @@ public abstract class StaticModel {
 
     public String modelPath;
     public NamespacedKey key;
-    public Vector3f translation = null;
-    public Vector3f scale = null;
-    public Vector3f rotation = null;
+    public Vector3f translation = new Vector3f(0, 0, 0);;
+    public Vector3f scale = new Vector3f(1f, 1f, 1f);
+    public Vector3f rotation = new Vector3f(0f, 0f, 0f);
 
     public ItemDisplay itemDisplay;
 
@@ -115,7 +115,7 @@ public abstract class StaticModel {
 
     public void rotateX(double x){
         Transformation transformation = itemDisplay.getTransformation();
-        transformation.getLeftRotation().rotateY((float) x);
+        transformation.getLeftRotation().rotateX((float) x);
         itemDisplay.setTransformation(transformation);
     }
 
@@ -127,7 +127,7 @@ public abstract class StaticModel {
 
     public void rotateZ(double z){
         Transformation transformation = itemDisplay.getTransformation();
-        transformation.getLeftRotation().rotateY((float) z);
+        transformation.getLeftRotation().rotateZ((float) z);
         itemDisplay.setTransformation(transformation);
     }
 

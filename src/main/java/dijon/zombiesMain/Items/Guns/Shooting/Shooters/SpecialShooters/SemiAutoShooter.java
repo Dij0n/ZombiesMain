@@ -25,8 +25,6 @@ public class SemiAutoShooter extends ShooterRunnable {
     @Override
     public void run() {
 
-        resetZoom();
-
         holdTimer--;
         if(holdTimer <= 0){
             gunReference.cancelShooting();

@@ -119,9 +119,9 @@ public class Raycast {
                 return;
             }
             if(blockCheck()){
+                target = TargetType.BLOCK;
                 blockFound = p.getWorld().getBlockAt(initialLoc);
                 blockFaceFound = blockFound.getFace(p.getWorld().getBlockAt(initialLoc.clone().subtract(bloomifiedVector)));
-                target = TargetType.BLOCK;
             }
         }
     }
