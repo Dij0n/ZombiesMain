@@ -3,6 +3,7 @@ package dijon.zombiesMain.Items.CustomItems;
 import dijon.zombiesMain.Data.Keys;
 import dijon.zombiesMain.Data.Players.PlayerDataManager;
 import dijon.zombiesMain.Data.Status;
+import dijon.zombiesMain.Entities.Templates.CustomEntity;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Clickable;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Crouchable;
 import dijon.zombiesMain.Items.CustomItems.Templates.CustomAnimatedItem;
@@ -141,6 +142,8 @@ public class CustomItemListener implements Listener {
         }else{
             PlayerDataManager.getCurrentlyEquipped(e.getPlayer()).getAnimator(e.getPlayer()).startRunningAnimation();
         }
+
+
 
     }
 

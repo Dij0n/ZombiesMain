@@ -1,14 +1,15 @@
-package dijon.zombiesMain.Animation;
+package dijon.zombiesMain.Animation.AnimatedRigExtensions;
 
+import dijon.zombiesMain.Animation.AnimatedRig;
+import dijon.zombiesMain.Animation.AnimationCommands;
 import dijon.zombiesMain.Data.Keys;
 import dijon.zombiesMain.Entities.Templates.CustomEntity;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Interaction;
 import org.bukkit.persistence.PersistentDataType;
 
-public class AnimatedInteractableRig extends AnimatedRig{
+public class AnimatedInteractableRig extends AnimatedRig {
 
     Interaction interaction;
 

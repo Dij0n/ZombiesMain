@@ -1,15 +1,8 @@
 package dijon.zombiesMain.Entities.Templates;
 
-import dijon.zombiesMain.Animation.AnimatedInteractableRig;
-import dijon.zombiesMain.Animation.AnimatedMobRig;
-import dijon.zombiesMain.Animation.AnimatedRig;
-import dijon.zombiesMain.Data.Keys;
-import org.bukkit.Bukkit;
+import dijon.zombiesMain.Animation.AnimatedRigExtensions.AnimatedInteractableRig;
 import org.bukkit.Location;
-import org.bukkit.entity.EntityType;
-import org.bukkit.entity.Interaction;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
-import org.bukkit.persistence.PersistentDataType;
 
 public abstract class CustomInteractableEntity extends CustomEntity{
 

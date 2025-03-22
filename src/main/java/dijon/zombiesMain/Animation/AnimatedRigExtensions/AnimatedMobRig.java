@@ -1,12 +1,13 @@
-package dijon.zombiesMain.Animation;
+package dijon.zombiesMain.Animation.AnimatedRigExtensions;
 
+import dijon.zombiesMain.Animation.AnimatedRig;
+import dijon.zombiesMain.Animation.AnimationCommands;
 import dijon.zombiesMain.Entities.Templates.CustomEntity;
 import org.bukkit.Location;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
-import org.bukkit.entity.Pig;
 
-public class AnimatedMobRig extends AnimatedRig{
+public class AnimatedMobRig extends AnimatedRig {
 
     LivingEntity mob;
 

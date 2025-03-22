@@ -1,9 +1,7 @@
 package dijon.zombiesMain.Entities.Templates;
 
-import dijon.zombiesMain.Animation.AnimatedInteractableRig;
-import dijon.zombiesMain.Animation.AnimatedMobRig;
+import dijon.zombiesMain.Animation.AnimatedRigExtensions.AnimatedMobRig;
 import org.bukkit.Location;
-import org.bukkit.event.player.PlayerInteractEntityEvent;
 
 public abstract class CustomMob extends CustomEntity{
 

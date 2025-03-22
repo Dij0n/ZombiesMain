@@ -1,14 +1,9 @@
 package dijon.zombiesMain.Items.Guns.BaseGuns;
 
-import dijon.zombiesMain.Animation.AnimatedHeldRig;
+import dijon.zombiesMain.Animation.AnimatedRigExtensions.AnimatedHeldRig;
 import dijon.zombiesMain.Animation.SoundManager;
 import dijon.zombiesMain.Data.Players.PlayerDataManager;
 import dijon.zombiesMain.Items.CustomItems.Templates.HeldItemAnimator;
-import dijon.zombiesMain.ZombiesMain;
-import org.bukkit.Bukkit;
-import org.bukkit.Sound;
-
-import java.util.UUID;
 
 public class GunHeldItemAnimator extends HeldItemAnimator {
 

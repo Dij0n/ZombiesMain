@@ -1,14 +1,14 @@
-package dijon.zombiesMain.Animation;
+package dijon.zombiesMain.Animation.AnimatedRigExtensions;
 
+import dijon.zombiesMain.Animation.AnimatedRig;
 import dijon.zombiesMain.Items.CustomItems.Templates.CustomAnimatedItem;
-import dijon.zombiesMain.Items.CustomItems.Templates.CustomItem;
 import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.Player;
 
-public class AnimatedHeldRig extends AnimatedRig{
+public class AnimatedHeldRig extends AnimatedRig {
 
     CustomAnimatedItem customAnimatedItem;
 

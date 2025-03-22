@@ -15,10 +15,10 @@ import java.util.UUID;
 
 public class AnimatedRig {
 
-    ItemDisplay root;
-    Location spawnLocation;
-    String entityID;
-    UUID rigUUID;
+    public ItemDisplay root;
+    public Location spawnLocation;
+    public String entityID;
+    public UUID rigUUID;
 
     String currentAnimation = null;
 

@@ -4,26 +4,54 @@ import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.bukkit.util.BoundingBox;
+import org.joml.Quaternionf;
 import org.joml.Vector3f;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public abstract class PhysicsModel extends StaticModel{
 
     private float mass = 1.0f;
-    private float size = 0.25f; // Half the width of the cube
+    private float size = 0.25f;
     private Vector3f velocity = new Vector3f(0, 0, 0);
     private Vector3f angularVelocity = new Vector3f(0, 0, 0);
-    private float restitution = 0.8f;
-    private float friction = 0.7f;
+    private float restitution = 1f;
+    private float friction = 0.5f;
 
     private Vector3f GRAVITY = new Vector3f(0, -0.04f, 0);
+
+    private List<Vector3f> vertices = new ArrayList<>();
 
     public PhysicsModel(String modelPath) {
         super(modelPath);
         physicsRunnable.runTaskTimer(ZombiesMain.instance, 0, 1);
+        initializeVertices();
+    }
+
+    private void initializeVertices() {
+        vertices.add(new Vector3f(-size, -size, -size));
+        vertices.add(new Vector3f(size, -size, -size));
+        vertices.add(new Vector3f(-size, size, -size));
+        vertices.add(new Vector3f(size, size, -size));
+        vertices.add(new Vector3f(-size, -size, size));
+        vertices.add(new Vector3f(size, -size, size));
+        vertices.add(new Vector3f(-size, size, size));
+        vertices.add(new Vector3f(size, size, size));
+    }
+
+    // Add or remove vertices for custom shapes
+    public void addVertex(float x, float y, float z) {
+        vertices.add(new Vector3f(x, y, z));
+    }
+
+    public void clearVertices() {
+        vertices.clear();
     }
 
     @Override
-    public void remove(){
+    public void remove() {
         itemDisplay.remove();
         physicsRunnable.cancel();
     }
@@ -68,12 +96,6 @@ public abstract class PhysicsModel extends StaticModel{
         angularVelocity.z *= angularDamping;
     }
 
-    public void applyImpulse(float impulseX, float impulseY, float impulseZ) {
-        velocity.x += impulseX / mass;
-        velocity.y += impulseY / mass;
-        velocity.z += impulseZ / mass;
-    }
-
     public void updatePhysics() {
         setInterpolation();
         applyForce(
@@ -82,8 +104,15 @@ public abstract class PhysicsModel extends StaticModel{
                 GRAVITY.z * mass
         );
 
-        // Check for collisions with the hitbox
-        checkHitboxCollisions();
+        // Predict next position
+        Vector3f nextPosition = new Vector3f(
+                getPointerPosition().x + velocity.x,
+                getPointerPosition().y + velocity.y,
+                getPointerPosition().z + velocity.z
+        );
+
+        // Check for collisions and resolve them
+        checkAndResolveCollisions(nextPosition);
 
         // Move the object
         transform(velocity.x, velocity.y, velocity.z);
@@ -103,183 +132,181 @@ public abstract class PhysicsModel extends StaticModel{
         angularVelocity.z *= linearDamping;
     }
 
-    // Get the min and max points of the hitbox in world space
-    private Vector3f[] getHitboxBounds() {
-        Vector3f center = getPointerPosition();
-
-        // Min and max points of the axis-aligned bounding box
-        Vector3f min = new Vector3f(
-                center.x - size,
-                center.y - size,
-                center.z - size
-        );
-
-        Vector3f max = new Vector3f(
-                center.x + size,
-                center.y + size,
-                center.z + size
-        );
-
-        return new Vector3f[] { min, max };
-    }
-
-    // Simplified collision detection that checks each block the hitbox might intersect
-    private void checkHitboxCollisions() {
-        Vector3f[] bounds = getHitboxBounds();
-        Vector3f min = bounds[0];
-        Vector3f max = bounds[1];
-
-        // Add velocity to get the next position's bounds
-        Vector3f nextMin = new Vector3f(min.x + velocity.x, min.y + velocity.y, min.z + velocity.z);
-        Vector3f nextMax = new Vector3f(max.x + velocity.x, max.y + velocity.y, max.z + velocity.z);
-
-        // Find blocks that might intersect with the hitbox's path
-        int minBlockX = (int) Math.floor(Math.min(min.x, nextMin.x));
-        int minBlockY = (int) Math.floor(Math.min(min.y, nextMin.y));
-        int minBlockZ = (int) Math.floor(Math.min(min.z, nextMin.z));
-        int maxBlockX = (int) Math.ceil(Math.max(max.x, nextMax.x));
-        int maxBlockY = (int) Math.ceil(Math.max(max.y, nextMax.y));
-        int maxBlockZ = (int) Math.ceil(Math.max(max.z, nextMax.z));
-
+    private void checkAndResolveCollisions(Vector3f nextPosition) {
+        // Get the world and current position
         World world = itemDisplay.getWorld();
 
-        // Track if we've had any collision this frame
-        boolean hadCollision = false;
-        Vector3f collisionNormal = new Vector3f(0, 0, 0);
+        // Get the current rotation
+        Quaternionf rotation = getQuaternionRotation();
 
-        // Check each block in the potential collision area
-        for (int x = minBlockX; x <= maxBlockX; x++) {
-            for (int y = minBlockY; y <= maxBlockY; y++) {
-                for (int z = minBlockZ; z <= maxBlockZ; z++) {
-                    Block block = world.getBlockAt(x, y, z);
+        // Calculate the bounding box in the next position
+        BoundingBox nextBoundingBox = calculateAABBBoundingBox(nextPosition, rotation);
 
-                    // Skip air blocks
-                    if (block.getType() == Material.AIR) {
-                        continue;
-                    }
+        // Find all blocks that the bounding box might intersect with
+        List<Block> potentialCollisions = getBlocksInBoundingBox(world, nextBoundingBox);
 
-                    // Simple AABB vs AABB collision test
-                    if (nextMin.x < x + 1 && nextMax.x > x &&
-                            nextMin.y < y + 1 && nextMax.y > y &&
-                            nextMin.z < z + 1 && nextMax.z > z) {
+        // Check for collisions with each block
+        for (Block block : potentialCollisions) {
+            BoundingBox blockBox = BoundingBox.of(block);
 
-                        // Calculate which face we're colliding with
-                        Vector3f blockCenter = new Vector3f(x + 0.5f, y + 0.5f, z + 0.5f);
-                        Vector3f direction = new Vector3f(
-                                getPointerPosition().x - blockCenter.x,
-                                getPointerPosition().y - blockCenter.y,
-                                getPointerPosition().z - blockCenter.z
-                        );
+            // Calculate the exact collision point and normal
+            CollisionResult result = findCollisionDetails(nextBoundingBox, blockBox);
 
-                        // Determine dominant axis for collision normal
-                        float absX = Math.abs(direction.x);
-                        float absY = Math.abs(direction.y);
-                        float absZ = Math.abs(direction.z);
-
-                        if (absX > absY && absX > absZ) {
-                            collisionNormal.x = Math.signum(direction.x);
-                            collisionNormal.y = 0;
-                            collisionNormal.z = 0;
-                        } else if (absY > absX && absY > absZ) {
-                            collisionNormal.x = 0;
-                            collisionNormal.y = Math.signum(direction.y);
-                            collisionNormal.z = 0;
-                        } else {
-                            collisionNormal.x = 0;
-                            collisionNormal.y = 0;
-                            collisionNormal.z = Math.signum(direction.z);
-                        }
-
-                        hadCollision = true;
-                        break;
-                    }
-                }
-                if (hadCollision) break;
+            if (result != null) {
+                // Resolve the collision
+                resolveCollision(result);
             }
-            if (hadCollision) break;
-        }
-
-        // If we found a collision, respond to it
-        if (hadCollision) {
-            handleCollision(collisionNormal);
         }
     }
 
-    private void handleCollision(Vector3f normal) {
-        float dotProduct = velocity.dot(normal);
-        Vector3f currentPos = getPointerPosition();
-        Bukkit.getLogger().info(String.valueOf(dotProduct));
+    private Quaternionf getQuaternionRotation() {
+        // Get the current rotation quaternion from the item display
+        return new Quaternionf(
+                itemDisplay.getTransformation().getLeftRotation().x,
+                itemDisplay.getTransformation().getLeftRotation().y,
+                itemDisplay.getTransformation().getLeftRotation().z,
+                itemDisplay.getTransformation().getLeftRotation().w
+        );
+    }
 
-        if (dotProduct < 0) {
-            velocity.x = velocity.x - (2.0f * dotProduct * normal.x * restitution);
-            velocity.y = velocity.y - (2.0f * dotProduct * normal.y * restitution);
-            velocity.z = velocity.z - (2.0f * dotProduct * normal.z * restitution);
+    private BoundingBox calculateAABBBoundingBox(Vector3f position, Quaternionf rotation) {
+        // Transform all vertices to world space and find the min/max of each axis
+        float minX = Float.MAX_VALUE, minY = Float.MAX_VALUE, minZ = Float.MAX_VALUE;
+        float maxX = -Float.MAX_VALUE, maxY = -Float.MAX_VALUE, maxZ = -Float.MAX_VALUE;
 
-            Vector3f tangent = new Vector3f();
-            if (dotProduct <= -0.1) {
-                // Project velocity onto the collision plane
-                float normalDotVel = normal.dot(velocity);
-                tangent.x = velocity.x - normal.x * normalDotVel;
-                tangent.y = velocity.y - normal.y * normalDotVel;
-                tangent.z = velocity.z - normal.z * normalDotVel;
+        for (Vector3f vertex : vertices) {
+            // Rotate the vertex
+            Vector3f rotatedVertex = new Vector3f(vertex);
+            rotation.transform(rotatedVertex);
 
-                // Normalize tangent
-                float tangentLength = (float) Math.sqrt(
-                        tangent.x * tangent.x +
-                                tangent.y * tangent.y +
-                                tangent.z * tangent.z
-                );
+            // Translate the vertex
+            rotatedVertex.add(position);
 
-                if (tangentLength > 0.001f) {
-                    tangent.x /= tangentLength;
-                    tangent.y /= tangentLength;
-                    tangent.z /= tangentLength;
-                } else {
-                    // If tangent is nearly zero, compute a default tangent
-                    tangent = computeTangentVector(normal);
-                }
-            } else {
-                return;
-            }
-
-            // Calculate contact point offset in the tangent direction
-            Vector3f contactPoint = new Vector3f(
-                    currentPos.x + tangent.x * size,
-                    currentPos.y + tangent.y * size,
-                    currentPos.z + tangent.z * size
-            );
-
-            // Calculate relative position from center to contact
-            Vector3f relativeContact = new Vector3f(
-                    contactPoint.x - currentPos.x,
-                    contactPoint.y - currentPos.y,
-                    contactPoint.z - currentPos.z
-            );
-
-            // Keep impact force along the normal
-            Vector3f impactForce = new Vector3f(
-                    -normal.x * Math.abs(dotProduct) * 0.2f,
-                    -normal.y * Math.abs(dotProduct) * 0.2f,
-                    -normal.z * Math.abs(dotProduct) * 0.2f
-            );
-
-            // Add frictional force component (tangential to surface)
-            float normalForce = Math.abs(dotProduct); // Approximation of normal force
-
-            // Add friction force in the tangent direction
-            impactForce.x += tangent.x * friction * normalForce * 0.2f;
-            impactForce.y += tangent.y * friction * normalForce * 0.2f;
-            impactForce.z += tangent.z * friction * normalForce * 0.2f;
-
-            // Calculate torque
-            Vector3f torque = relativeContact.cross(impactForce);
-
-            // Apply torque to angular velocity
-            float inertia = (mass * size * size);
-            angularVelocity.x += torque.x / inertia;
-            angularVelocity.y += torque.y / inertia;
-            angularVelocity.z += torque.z / inertia;
+            // Update the bounds
+            minX = Math.min(minX, rotatedVertex.x);
+            minY = Math.min(minY, rotatedVertex.y);
+            minZ = Math.min(minZ, rotatedVertex.z);
+            maxX = Math.max(maxX, rotatedVertex.x);
+            maxY = Math.max(maxY, rotatedVertex.y);
+            maxZ = Math.max(maxZ, rotatedVertex.z);
         }
+
+        return new BoundingBox(minX, minY, minZ, maxX, maxY, maxZ);
+    }
+
+    private List<Block> getBlocksInBoundingBox(World world, BoundingBox box) {
+        List<Block> blocks = new ArrayList<>();
+
+        // Get the min and max coordinates of the bounding box
+        int minX = (int) Math.floor(box.getMinX());
+        int minY = (int) Math.floor(box.getMinY());
+        int minZ = (int) Math.floor(box.getMinZ());
+        int maxX = (int) Math.ceil(box.getMaxX());
+        int maxY = (int) Math.ceil(box.getMaxY());
+        int maxZ = (int) Math.ceil(box.getMaxZ());
+
+        // Add all blocks in the region to the list
+        for (int x = minX; x <= maxX; x++) {
+            for (int y = minY; y <= maxY; y++) {
+                for (int z = minZ; z <= maxZ; z++) {
+                    if(world.getBlockAt(x, y, z).isSolid()) blocks.add(world.getBlockAt(x, y, z));
+                }
+            }
+        }
+
+        return blocks;
+    }
+
+    private CollisionResult findCollisionDetails(BoundingBox objectBox, BoundingBox blockBox) {
+        // Check if the boxes intersect
+        if (!objectBox.overlaps(blockBox)) {
+            return null;
+        }
+
+        // Calculate the overlap on each axis
+        float overlapX = (float) Math.min(
+                objectBox.getMaxX() - blockBox.getMinX(),
+                blockBox.getMaxX() - objectBox.getMinX()
+        );
+
+        float overlapY = (float) Math.min(
+                objectBox.getMaxY() - blockBox.getMinY(),
+                blockBox.getMaxY() - objectBox.getMinY()
+        );
+
+        float overlapZ = (float) Math.min(
+                objectBox.getMaxZ() - blockBox.getMinZ(),
+                blockBox.getMaxZ() - objectBox.getMinZ()
+        );
+
+        // Find the minimum overlap
+        Vector3f normal = new Vector3f();
+        float penetrationDepth;
+
+        if (overlapX < overlapY && overlapX < overlapZ) {
+            penetrationDepth = overlapX;
+            normal.x = (objectBox.getCenter().getX() < blockBox.getCenter().getX()) ? -1 : 1;
+        } else if (overlapY < overlapZ) {
+            penetrationDepth = overlapY;
+            normal.y = (objectBox.getCenter().getY() < blockBox.getCenter().getY()) ? -1 : 1;
+        } else {
+            penetrationDepth = overlapZ;
+            normal.z = (objectBox.getCenter().getZ() < blockBox.getCenter().getZ()) ? -1 : 1;
+        }
+
+        // Calculate the collision point (approximation)
+        Vector3f collisionPoint = new Vector3f(
+                (float) (blockBox.getCenter().getX() - normal.x * blockBox.getWidthX() / 2),
+                (float) (blockBox.getCenter().getY() - normal.y * blockBox.getHeight() / 2),
+                (float) (blockBox.getCenter().getZ() - normal.z * blockBox.getWidthZ() / 2)
+        );
+
+        return new CollisionResult(collisionPoint, normal, penetrationDepth);
+    }
+
+    private void resolveCollision(CollisionResult collision) {
+        // Calculate velocity along the normal
+        float velocityAlongNormal = velocity.dot(collision.collisionNormal);
+
+        // Only resolve if objects are moving toward each other
+        if (velocityAlongNormal >= 0) {
+            return;
+        }
+
+        // Calculate impulse
+        float j = -(1 + restitution) * velocityAlongNormal;
+        j /= 1 / mass;
+
+        // Apply impulse
+        Vector3f impulse = new Vector3f(collision.collisionNormal).mul(j);
+        velocity.add(new Vector3f(impulse).div(mass));
+
+        // Calculate and apply friction
+        Vector3f tangent = new Vector3f(velocity);
+        tangent.sub(new Vector3f(collision.collisionNormal).mul(velocityAlongNormal));
+        float tangentMagnitude = tangent.length();
+
+        if (tangentMagnitude > 0.001f) {
+            tangent.normalize();
+            float frictionImpulse = -tangentMagnitude * friction;
+            velocity.add(new Vector3f(tangent).mul(frictionImpulse / mass));
+        }
+
+        // Apply position correction to prevent sinking
+        float percent = 0.4f; // Penetration percentage to correct
+        float slop = 0.01f; // Penetration allowance
+
+        Vector3f correction = new Vector3f(collision.collisionNormal).mul(
+                Math.max(collision.penetrationDepth - slop, 0) * percent
+        );
+
+        // Apply correction in the opposite direction of the collision normal
+        Vector3f adjustedVelocity = new Vector3f(velocity);
+        adjustedVelocity.sub(new Vector3f(collision.collisionNormal).mul(
+                velocityAlongNormal + correction.length()
+        ));
+
+        velocity.set(adjustedVelocity);
     }
 
     public Vector3f getPointerPosition() {
@@ -290,71 +317,28 @@ public abstract class PhysicsModel extends StaticModel{
         );
     }
 
-    private Vector3f computeTangentVector(Vector3f normal) {
-        Vector3f tangent = new Vector3f();
-
-        // Find a non-parallel vector to compute a cross product with
-        Vector3f ref = new Vector3f(1, 0, 0); // Try X axis first
-
-        // If normal is nearly parallel to ref, use Y axis instead
-        if (Math.abs(normal.x) > 0.9f) {
-            ref = new Vector3f(0, 1, 0);
-        }
-
-        // Cross product gives us a vector perpendicular to the normal
-        tangent.x = normal.y * ref.z - normal.z * ref.y;
-        tangent.y = normal.z * ref.x - normal.x * ref.z;
-        tangent.z = normal.x * ref.y - normal.y * ref.x;
-
-        // Normalize
-        float tangentLength = (float) Math.sqrt(
-                tangent.x * tangent.x +
-                        tangent.y * tangent.y +
-                        tangent.z * tangent.z
-        );
-
-        if (tangentLength > 0.001f) {
-            tangent.x /= tangentLength;
-            tangent.y /= tangentLength;
-            tangent.z /= tangentLength;
-        } else {
-            // If somehow we still got a zero vector, use a default
-            tangent.set(0, 1, 0);
-        }
-
-        return tangent;
-    }
-
     public BukkitRunnable physicsRunnable = new BukkitRunnable() {
         @Override
         public void run() {
             updatePhysics();
-            //visualizeHitbox();
         }
     };
 
-    // Debug method to visualize the hitbox (optional)
-    public void visualizeHitbox() {
-        Vector3f[] bounds = getHitboxBounds();
-        Vector3f min = bounds[0];
-        Vector3f max = bounds[1];
-        World world = itemDisplay.getWorld();
+    private class CollisionResult {
+        Vector3f collisionPoint;
+        Vector3f collisionNormal;
+        float penetrationDepth;
 
-        // Corners of the box
-        float minX = min.x, minY = min.y, minZ = min.z;
-        float maxX = max.x, maxY = max.y, maxZ = max.z;
-
-        // Draw particles at each corner
-        world.spawnParticle(Particle.FLAME, minX, minY, minZ, 1, 0, 0, 0, 0);
-        world.spawnParticle(Particle.FLAME, maxX, minY, minZ, 1, 0, 0, 0, 0);
-        world.spawnParticle(Particle.FLAME, minX, maxY, minZ, 1, 0, 0, 0, 0);
-        world.spawnParticle(Particle.FLAME, maxX, maxY, minZ, 1, 0, 0, 0, 0);
-        world.spawnParticle(Particle.FLAME, minX, minY, maxZ, 1, 0, 0, 0, 0);
-        world.spawnParticle(Particle.FLAME, maxX, minY, maxZ, 1, 0, 0, 0, 0);
-        world.spawnParticle(Particle.FLAME, minX, maxY, maxZ, 1, 0, 0, 0, 0);
-        world.spawnParticle(Particle.FLAME, maxX, maxY, maxZ, 1, 0, 0, 0, 0);
+        public CollisionResult(Vector3f point, Vector3f normal, float depth) {
+            this.collisionPoint = point;
+            this.collisionNormal = normal;
+            this.penetrationDepth = depth;
+        }
     }
 
-
+    //TODO
+    // Make a debug to see the AABB bounding box
+    // Fix the collision point approximation
+    // Allow it to apply a force at the point of collision on the box
 
 }

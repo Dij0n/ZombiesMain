@@ -1,6 +1,6 @@
 package dijon.zombiesMain.Data.Players;
 
-import dijon.zombiesMain.Animation.AnimatedHeldRig;
+import dijon.zombiesMain.Animation.AnimatedRigExtensions.AnimatedHeldRig;
 import dijon.zombiesMain.Data.Perks.Enums.Perk;
 import dijon.zombiesMain.Data.Status;
 import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;

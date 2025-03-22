@@ -1,6 +1,6 @@
 package dijon.zombiesMain.Items.CustomItems.Templates;
 
-import dijon.zombiesMain.Animation.AnimatedHeldRig;
+import dijon.zombiesMain.Animation.AnimatedRigExtensions.AnimatedHeldRig;
 import dijon.zombiesMain.Animation.SoundManager;
 import dijon.zombiesMain.Data.Players.PlayerDataManager;
 import dijon.zombiesMain.ZombiesMain;

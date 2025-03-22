@@ -1,6 +1,6 @@
 package dijon.zombiesMain.Data.Players;
 
-import dijon.zombiesMain.Animation.AnimatedHeldRig;
+import dijon.zombiesMain.Animation.AnimatedRigExtensions.AnimatedHeldRig;
 import dijon.zombiesMain.Data.Perks.Enums.Perk;
 import dijon.zombiesMain.Data.Perks.Templates.OnEquip;
 import dijon.zombiesMain.Data.Status;
@@ -8,7 +8,6 @@ import dijon.zombiesMain.Items.CustomItems.Templates.CustomAnimatedItem;
 import dijon.zombiesMain.Items.CustomItems.Templates.CustomItem;
 import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
 import dijon.zombiesMain.Items.ItemManager;
-import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
