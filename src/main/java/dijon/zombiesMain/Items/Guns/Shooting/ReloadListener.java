@@ -8,8 +8,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerSwapHandItemsEvent;
 
-import java.util.List;
-
 public class ReloadListener implements Listener {
 
     public ReloadListener(ZombiesMain plugin) {
@@ -20,9 +18,9 @@ public class ReloadListener implements Listener {
     public void reloadKeyPress(PlayerSwapHandItemsEvent e){
         Player p = e.getPlayer();
 
-        if(Gun.isGun(e.getOffHandItem()) && PlayerDataManager.getCurrentlyEquipped(p) != null){
+        if(Gun.isGun(e.getOffHandItem()) && PlayerDataManager.getCurrentlyEquippedGun(p) != null){
 
-            PlayerDataManager.getCurrentlyEquipped(p).reloadAttempt();
+            PlayerDataManager.getCurrentlyEquippedGun(p).reloadAttempt();
 
             e.setCancelled(true);
         }

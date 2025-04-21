@@ -1,5 +1,6 @@
 package dijon.zombiesMain.Items.Guns.Colt;
 
+import dijon.zombiesMain.Animation.AnimatedRig;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Recolor;
 
 public class MossColt extends Colt implements Recolor{

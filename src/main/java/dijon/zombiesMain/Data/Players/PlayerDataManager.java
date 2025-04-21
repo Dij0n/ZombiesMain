@@ -47,15 +47,15 @@ public class PlayerDataManager {
     //------GUN------
     //---------------
 
-    public static Gun getCurrentlyEquipped(Player p) {
-        return playerList.getOrDefault(p.getUniqueId(), new PlayerData(p.getUniqueId())).getCurrentlyEquipped();
+    public static Gun getCurrentlyEquippedGun(Player p) {
+        return playerList.getOrDefault(p.getUniqueId(), new PlayerData(p.getUniqueId())).getCurrentlyEquippedGun();
     }
 
-    public static void setCurrentlyEquipped(Player p, Gun currentlyEquipped) {
+    public static void setCurrentlyEquippedGun(Player p, Gun currentlyEquipped) {
         playerList.putIfAbsent(p.getUniqueId(), new PlayerData(p.getUniqueId()));
-        playerList.get(p.getUniqueId()).setCurrentlyEquipped(currentlyEquipped);
+        playerList.get(p.getUniqueId()).setCurrentlyEquippedGun(currentlyEquipped);
         if(currentlyEquipped != null){
-            playerList.get(p.getUniqueId()).getCurrentlyEquipped().setPlayer(p);
+            playerList.get(p.getUniqueId()).getCurrentlyEquippedGun().setPlayer(p);
         }
     }
 
@@ -151,9 +151,9 @@ public class PlayerDataManager {
         }
 
         //Remove old gun if exists
-        if(getCurrentlyEquipped(p) != null){
-            getCurrentlyEquipped(p).cancelShooting();
-            setCurrentlyEquipped(p, null);
+        if(getCurrentlyEquippedGun(p) != null){
+            getCurrentlyEquippedGun(p).cancelShooting();
+            setCurrentlyEquippedGun(p, null);
         }
 
         //Set new item
@@ -162,7 +162,7 @@ public class PlayerDataManager {
 
         if(customAnimatedItem instanceof Gun){
             Gun newGun = Gun.getGunOffItemStack(item);
-            PlayerDataManager.setCurrentlyEquipped(p, newGun);
+            PlayerDataManager.setCurrentlyEquippedGun(p, newGun);
         }
 
         customAnimatedItem.getAnimator(p).summonRig();

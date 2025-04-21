@@ -39,7 +39,7 @@ public final class ZombiesMain extends JavaPlugin {
         this.getCommand("spawnperk").setExecutor(new spawnperk());
         this.getCommand("spawnperk").setTabCompleter(new spawnperkTC());
         this.getCommand("clearperks").setExecutor(new clearperks());
-        this.getCommand("testcommand").setExecutor(new testcommand());
+        //this.getCommand("testcommand").setExecutor(new testcommand());
 
         new TestRunnable().runTaskTimer(this, 0, 1);
         new HUDDisplay().runTaskTimerAsynchronously(this, 0, 1);

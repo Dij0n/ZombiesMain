@@ -11,7 +11,7 @@ import java.util.UUID;
 
 public class PlayerData {
 
-    Gun currentlyEquipped;
+    Gun currentlyEquippedGun;
     AnimatedHeldRig heldAnimatedRig;
     UUID uuid;
     int points;
@@ -19,7 +19,7 @@ public class PlayerData {
     List<Perk> perks;
 
     public PlayerData(UUID uuid){
-        currentlyEquipped = null;
+        currentlyEquippedGun = null;
         heldAnimatedRig = null;
         status = Status.IDLE;
         this.uuid = uuid;
@@ -39,11 +39,11 @@ public class PlayerData {
         this.points -= points;
     }
 
-    public Gun getCurrentlyEquipped() {
-        return currentlyEquipped;
+    public Gun getCurrentlyEquippedGun() {
+        return currentlyEquippedGun;
     }
-    public void setCurrentlyEquipped(Gun currentlyEquipped) {
-        this.currentlyEquipped = currentlyEquipped;
+    public void setCurrentlyEquippedGun(Gun currentlyEquipped) {
+        this.currentlyEquippedGun = currentlyEquipped;
     }
     public Status getStatus() {
         return status;

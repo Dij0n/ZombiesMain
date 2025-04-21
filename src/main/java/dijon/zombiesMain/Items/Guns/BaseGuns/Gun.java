@@ -19,8 +19,6 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.Vector;
 
-import java.util.Random;
-
 public abstract class Gun extends CustomAnimatedItem implements Clickable, Crouchable {
 
     Player p = null;
@@ -113,8 +111,8 @@ public abstract class Gun extends CustomAnimatedItem implements Clickable, Crouc
 
         Bukkit.getScheduler().runTaskLater(ZombiesMain.instance, () -> {
 
-            if(PlayerDataManager.getCurrentlyEquipped(p) == null) return;
-            if(!PlayerDataManager.getCurrentlyEquipped(p).getGunId().equals(gunId)) return;
+            if(PlayerDataManager.getCurrentlyEquippedGun(p) == null) return;
+            if(!PlayerDataManager.getCurrentlyEquippedGun(p).getGunId().equals(gunId)) return;
 
             PlayerDataManager.setStatus(p, Status.IDLE);
             reload();
@@ -127,7 +125,7 @@ public abstract class Gun extends CustomAnimatedItem implements Clickable, Crouc
 
     @Override
     public GunHeldItemAnimator getAnimator(Player player){
-        return new GunHeldItemAnimator(PlayerDataManager.getCurrentlyEquipped(player));
+        return new GunHeldItemAnimator(PlayerDataManager.getCurrentlyEquippedGun(player));
     }
 
     //----------------------------
@@ -142,21 +140,21 @@ public abstract class Gun extends CustomAnimatedItem implements Clickable, Crouc
     @Override
     public void onRightClick(PlayerInteractEvent e){
         Player localPlayer = e.getPlayer();
-        if(PlayerDataManager.getCurrentlyEquipped(localPlayer) == null) return;
-        PlayerDataManager.getCurrentlyEquipped(localPlayer).startOrContinueShooting();
+        if(PlayerDataManager.getCurrentlyEquippedGun(localPlayer) == null) return;
+        PlayerDataManager.getCurrentlyEquippedGun(localPlayer).startOrContinueShooting();
     }
 
     @Override
     public void onCrouch(PlayerToggleSneakEvent e){
         Player localPlayer = e.getPlayer();
-        if(PlayerDataManager.getCurrentlyEquipped(localPlayer) == null) return;
+        if(PlayerDataManager.getCurrentlyEquippedGun(localPlayer) == null) return;
         getAnimator(localPlayer).startScoping();
     }
 
     @Override
     public void onUncrouch(PlayerToggleSneakEvent e){
         Player localPlayer = e.getPlayer();
-        if(PlayerDataManager.getCurrentlyEquipped(localPlayer) == null) return;
+        if(PlayerDataManager.getCurrentlyEquippedGun(localPlayer) == null) return;
         getAnimator(localPlayer).stopScoping();
     }
 

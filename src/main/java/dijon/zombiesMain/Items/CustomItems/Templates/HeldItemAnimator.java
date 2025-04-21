@@ -28,9 +28,9 @@ public class HeldItemAnimator {
         rig.playAnimation("unholster");
         SoundManager.playSoundLocally(player.getLocation(), item, ".unholster", 0.3f);
 
-        long unHolsterTime = (long) (item.getAnimationTimes().get("unholster") * 20);
-
         PlayerDataManager.setAnimatedRig(player, rig);
+
+        long unHolsterTime = (long) (item.getAnimationTimes().get("unholster") * 20);
 
         doLater(unHolsterTime, rig, this::startIdleAnimation);
     }

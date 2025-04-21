@@ -3,7 +3,6 @@ package dijon.zombiesMain.Items.CustomItems;
 import dijon.zombiesMain.Data.Keys;
 import dijon.zombiesMain.Data.Players.PlayerDataManager;
 import dijon.zombiesMain.Data.Status;
-import dijon.zombiesMain.Entities.Templates.CustomEntity;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Clickable;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Crouchable;
 import dijon.zombiesMain.Items.CustomItems.Templates.CustomAnimatedItem;
@@ -11,12 +10,10 @@ import dijon.zombiesMain.Items.CustomItems.Templates.CustomItem;
 import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
 import dijon.zombiesMain.Items.ItemManager;
 import dijon.zombiesMain.ZombiesMain;
-import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
-import org.bukkit.event.inventory.InventoryPickupItemEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerItemHeldEvent;
 import org.bukkit.event.player.PlayerToggleSneakEvent;
@@ -65,9 +62,9 @@ public class CustomItemListener implements Listener {
     public void onItemSwapTo(PlayerItemHeldEvent e) {
 
         PlayerDataManager.setStatus(e.getPlayer(), Status.IDLE);
-        if(PlayerDataManager.getCurrentlyEquipped(e.getPlayer()) != null){
-            PlayerDataManager.getCurrentlyEquipped(e.getPlayer()).cancelShooting();
-            PlayerDataManager.setCurrentlyEquipped(e.getPlayer(), null);
+        if(PlayerDataManager.getCurrentlyEquippedGun(e.getPlayer()) != null){
+            PlayerDataManager.getCurrentlyEquippedGun(e.getPlayer()).cancelShooting();
+            PlayerDataManager.setCurrentlyEquippedGun(e.getPlayer(), null);
         }
 
         ItemStack item = e.getPlayer().getInventory().getItem(e.getNewSlot());
@@ -89,7 +86,7 @@ public class CustomItemListener implements Listener {
 
     private void onGunSwapTo(ItemStack item, Player player){
         Gun gun = Gun.getGunOffItemStack(item);
-        PlayerDataManager.setCurrentlyEquipped(player, gun);
+        PlayerDataManager.setCurrentlyEquippedGun(player, gun);
     }
 
     private void onAnimatedSwapTo(CustomAnimatedItem animated, Player player){
@@ -103,7 +100,7 @@ public class CustomItemListener implements Listener {
         ItemStack item = e.getPlayer().getInventory().getItem(e.getPreviousSlot());
 
         if (item == null) return;
-        if(PlayerDataManager.getCurrentlyEquipped(e.getPlayer()) == null) return;
+        if(PlayerDataManager.getCurrentlyEquippedGun(e.getPlayer()) == null) return;
 
         if(ItemManager.isCustomItem(item)){
             CustomItem customItem = ItemManager.getItemByItemStack(item);
@@ -118,8 +115,8 @@ public class CustomItemListener implements Listener {
     }
 
     private void onGunSwapFrom(ItemStack item, Player player){
-        int newClipAmmo = PlayerDataManager.getCurrentlyEquipped(player).getClipAmmo();
-        int newReserveAmmo = PlayerDataManager.getCurrentlyEquipped(player).getReserveAmmo();
+        int newClipAmmo = PlayerDataManager.getCurrentlyEquippedGun(player).getClipAmmo();
+        int newReserveAmmo = PlayerDataManager.getCurrentlyEquippedGun(player).getReserveAmmo();
 
         ItemMeta meta = item.getItemMeta();
         meta.getPersistentDataContainer().set(Keys.CLIP.key(), PersistentDataType.INTEGER, newClipAmmo);
@@ -135,12 +132,12 @@ public class CustomItemListener implements Listener {
     @EventHandler
     public void onRun(PlayerToggleSprintEvent e){
 
-        if(PlayerDataManager.getCurrentlyEquipped(e.getPlayer()) == null) return;
+        if(PlayerDataManager.getCurrentlyEquippedGun(e.getPlayer()) == null) return;
 
         if(e.getPlayer().isSprinting()){
-            PlayerDataManager.getCurrentlyEquipped(e.getPlayer()).getAnimator(e.getPlayer()).stopRunningAnimation();
+            PlayerDataManager.getCurrentlyEquippedGun(e.getPlayer()).getAnimator(e.getPlayer()).stopRunningAnimation();
         }else{
-            PlayerDataManager.getCurrentlyEquipped(e.getPlayer()).getAnimator(e.getPlayer()).startRunningAnimation();
+            PlayerDataManager.getCurrentlyEquippedGun(e.getPlayer()).getAnimator(e.getPlayer()).startRunningAnimation();
         }
 
 

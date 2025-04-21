@@ -3,7 +3,6 @@ package dijon.zombiesMain.Items.Guns.Shooting;
 import dijon.zombiesMain.Data.Players.PlayerDataManager;
 import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
 import dijon.zombiesMain.ZombiesMain;
-import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -19,7 +18,7 @@ public class InspectListener implements Listener {
     public void inspectKeyPress(PlayerDropItemEvent e){
         Player p = e.getPlayer();
 
-        if(Gun.isGun(e.getItemDrop().getItemStack()) && PlayerDataManager.getCurrentlyEquipped(p) != null){
+        if(Gun.isGun(e.getItemDrop().getItemStack()) && PlayerDataManager.getCurrentlyEquippedGun(p) != null){
 
             e.setCancelled(true);
 
