@@ -21,12 +21,12 @@ public class RayGun extends Gun {
 
         runnableBehavior = ShooterRunnable.class;
 
-        localAnimationMap.put("reload", 4.5d);
-        localAnimationMap.put("inspect", 4d);
+        localAnimationMap.put("reload", 4.05d);
+        localAnimationMap.put("inspect", 3.5d);
         localAnimationMap.put("unholster", 0.5);
-        localAnimationMap.put("holster", 0.5);
-        localAnimationMap.put("scopein", 0.15);
-        localAnimationMap.put("scopeout", 0.15);
+        localAnimationMap.put("holster", 0.3);
+        localAnimationMap.put("scopein", 0.25);
+        localAnimationMap.put("scopeout", 0.25);
     }
 
     @Override

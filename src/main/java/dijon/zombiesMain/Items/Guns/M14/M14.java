@@ -21,9 +21,9 @@ public class M14 extends Gun {
 
         runnableBehavior = SemiAutoShooter.class;
 
-        localAnimationMap.put("reload", 2.15);
-        localAnimationMap.put("inspect", 4.75);
-        localAnimationMap.put("unholster", 1.05);
+        localAnimationMap.put("reload", 2.25);
+        localAnimationMap.put("inspect", 3d);
+        localAnimationMap.put("unholster", 0.5);
         localAnimationMap.put("holster", 0.5);
         localAnimationMap.put("scopein", 0.25);
         localAnimationMap.put("scopeout", 0.25);

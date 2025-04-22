@@ -23,12 +23,12 @@ public class Ak19 extends Gun {
 
         runnableBehavior = ShooterRunnable.class;
 
-        localAnimationMap.put("reload", 2.525d);
-        localAnimationMap.put("inspect", 3.15);
-        localAnimationMap.put("unholster", 0.5d);
-        localAnimationMap.put("holster", 0.5d);
-        localAnimationMap.put("scopein", 0.5);
-        localAnimationMap.put("scopeout", 0.5);
+        localAnimationMap.put("reload", 2.5d);
+        localAnimationMap.put("inspect", 3.05);
+        localAnimationMap.put("unholster", 0.55d);
+        localAnimationMap.put("holster", 0.45d);
+        localAnimationMap.put("scopein", 0.25);
+        localAnimationMap.put("scopeout", 0.25);
     }
 
     @Override
