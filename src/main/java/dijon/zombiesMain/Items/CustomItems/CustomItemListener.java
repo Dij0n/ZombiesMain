@@ -58,6 +58,16 @@ public class CustomItemListener implements Listener {
         }
     }
 
+    //TODO
+    // Why are these two different listeners? can't we just make one method that does them in order?
+    // Ex.
+
+//    @EventHandler
+//    public void onItemSwap(PlayerItemHeldEvent e){
+//        onItemSwapFrom(e);
+//        onItemSwapTo(e);
+//    }
+
     @EventHandler(priority = EventPriority.HIGH)
     public void onItemSwapTo(PlayerItemHeldEvent e) {
 

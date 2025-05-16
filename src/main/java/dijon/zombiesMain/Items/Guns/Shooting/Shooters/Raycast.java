@@ -177,10 +177,7 @@ public class Raycast {
     }
 
     public boolean isHeadshot(){
-        Entity victim = getEntity();
-        if (victim == null) return false;
-        double distToHead = victim.getLocation().distance(finalLoc);
-
-        return (distToHead >= 1.64D);
+        return false;
+        //TODO will be changed to a dedicated head hit box
     }
 }

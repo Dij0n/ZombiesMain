@@ -3,6 +3,7 @@ package dijon.zombiesMain.Items.CustomItems.Templates;
 import dijon.zombiesMain.Animation.AnimatedRigExtensions.AnimatedHeldRig;
 import dijon.zombiesMain.Animation.SoundManager;
 import dijon.zombiesMain.Data.Players.PlayerDataManager;
+import dijon.zombiesMain.Other.ScheduleHelper;
 import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -53,7 +54,8 @@ public class HeldItemAnimator {
 
     public void doLater(long ticks, AnimatedHeldRig rig, Runnable runnable){
         UUID current = rig.getRigUUID();
-        Bukkit.getScheduler().runTaskLater(ZombiesMain.instance, ()->{
+
+        ScheduleHelper.runLater(()->{
             if(PlayerDataManager.getAnimatedRig(player) == null) return;
             if(!PlayerDataManager.getAnimatedRig(player).getRigUUID().equals(current)) return;
 

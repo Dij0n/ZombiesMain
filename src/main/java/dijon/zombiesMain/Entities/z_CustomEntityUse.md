@@ -1,4 +1,4 @@
-Hello! This is how to use the CustomEntity Class
+**Hello! This is how to use the CustomEntity Class**
 
 1. Make your CustomEntity
 

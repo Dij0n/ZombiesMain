@@ -2,6 +2,7 @@ package dijon.zombiesMain.Commands.entities;
 
 import dijon.zombiesMain.Entities.CustomEntities.MysteryBox.MysteryBox;
 import dijon.zombiesMain.Entities.EntityManager;
+import dijon.zombiesMain.Other.ScheduleHelper;
 import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -20,9 +21,7 @@ public class spawnbox implements CommandExecutor {
         Location location = player.getLocation();
         location.setYaw(location.getYaw() - 180);
 
-        Bukkit.getScheduler().runTaskLater(ZombiesMain.instance, ()->{
-            EntityManager.summonCustomEntity(location, MysteryBox.class);
-        }, 2);
+        EntityManager.summonCustomEntity(location, MysteryBox.class);
 
 
 

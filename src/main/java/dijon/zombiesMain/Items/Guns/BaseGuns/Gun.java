@@ -8,6 +8,7 @@ import dijon.zombiesMain.Items.CustomItems.Interfaces.Clickable;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Crouchable;
 import dijon.zombiesMain.Items.ItemManager;
 import dijon.zombiesMain.Items.Guns.Shooting.Shooters.SpecialShooters.ShooterRunnable;
+import dijon.zombiesMain.Other.ScheduleHelper;
 import dijon.zombiesMain.ZombiesMain;
 import net.kyori.adventure.text.Component;
 import org.bukkit.*;
@@ -109,8 +110,7 @@ public abstract class Gun extends CustomAnimatedItem implements Clickable, Crouc
 
         long reloadTicks = (long) (getAnimationTimes().get("reload") * 20);
 
-        Bukkit.getScheduler().runTaskLater(ZombiesMain.instance, () -> {
-
+        ScheduleHelper.runLater(()->{
             if(PlayerDataManager.getCurrentlyEquippedGun(p) == null) return;
             if(!PlayerDataManager.getCurrentlyEquippedGun(p).getGunId().equals(gunId)) return;
 

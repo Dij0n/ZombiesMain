@@ -18,7 +18,7 @@ public class AnimatedInteractableRig extends AnimatedRig {
         interaction = (Interaction) spawnLocation.getWorld().spawnEntity(spawnLocation, EntityType.INTERACTION);
         interaction.setInteractionWidth(horiWidth);
         interaction.setInteractionHeight(vertiWidth);
-        interaction.getPersistentDataContainer().set(Keys.CUSTOMENTITY.key(), PersistentDataType.STRING, customEntity.getEntityUUID().toString());
+        interaction.getPersistentDataContainer().set(Keys.CUSTOM_ENTITY_INTERACTION.key(), PersistentDataType.STRING, customEntity.getEntityUUID().toString());
     }
 
     @Override

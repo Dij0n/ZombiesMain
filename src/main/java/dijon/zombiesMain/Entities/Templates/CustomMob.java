@@ -3,6 +3,7 @@ package dijon.zombiesMain.Entities.Templates;
 import dijon.zombiesMain.Animation.AnimatedRigExtensions.AnimatedMobRig;
 import org.bukkit.Location;
 import org.bukkit.entity.EntityType;
+import org.bukkit.entity.LivingEntity;
 
 public abstract class CustomMob extends CustomEntity{
 
@@ -16,5 +17,21 @@ public abstract class CustomMob extends CustomEntity{
     }
 
     abstract public EntityType getEntityType();
+
+    public LivingEntity getMob(){
+        return getRig().getMob();
+    }
+
+    @Override
+    public AnimatedMobRig getRig(){
+        return (AnimatedMobRig) rig;
+    }
+
+    abstract public void onAttack();
+    abstract public void onDamage();
+    abstract public void onDeath();
+
+    abstract public void updateData(); //This is run every tick by CustomEntityRunnable
+    abstract public void orient(); //This too
 
 }

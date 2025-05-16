@@ -51,4 +51,8 @@ public abstract class CustomEntity {
     public boolean isRemoved(){
         return removed;
     }
+
+    public AnimatedRig getRig() {
+        return rig;
+    }
 }

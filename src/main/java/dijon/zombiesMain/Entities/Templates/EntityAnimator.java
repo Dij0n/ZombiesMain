@@ -15,4 +15,5 @@ public class EntityAnimator {
         this.rigReference = rig;
     }
 
+
 }

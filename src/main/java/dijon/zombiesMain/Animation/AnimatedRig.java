@@ -3,13 +3,12 @@ package dijon.zombiesMain.Animation;
 import dijon.zombiesMain.Entities.Templates.CustomEntity;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Recolor;
 import dijon.zombiesMain.Items.CustomItems.Templates.CustomItem;
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.NamespacedKey;
+import org.bukkit.*;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.ItemDisplay;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.inventory.meta.LeatherArmorMeta;
 
 import java.util.UUID;
 
@@ -76,9 +75,18 @@ public class AnimatedRig {
     }
 
     public void playAnimation(String animationID){
-        if(currentAnimation != null){
-            AnimationCommands.stopAnimation(rigUUID, entityID, currentAnimation);
+        playAnimation(animationID, true);
+    }
+
+    public void playAnimation(String animationID, boolean overrideSelf){
+        if(currentAnimation == null){
+            AnimationCommands.startAnimation(rigUUID, entityID, animationID);
+            currentAnimation = animationID;
         }
+
+        if(currentAnimation.equals(animationID) && !overrideSelf) return;
+
+        AnimationCommands.stopAnimation(rigUUID, entityID, currentAnimation);
         AnimationCommands.startAnimation(rigUUID, entityID, animationID);
         currentAnimation = animationID;
     }
@@ -97,10 +105,26 @@ public class AnimatedRig {
 
     //----HELPERS-----
 
+    public void dyeRig(Color color){
+        for(Entity e : root.getPassengers()){
+            if(e instanceof ItemDisplay itemDisplay){
+                ItemStack itemStack = itemDisplay.getItemStack();
+                if(!itemDisplay.getItemStack().hasItemMeta()) continue;
+                ItemMeta meta = itemDisplay.getItemStack().getItemMeta();
+                if(meta instanceof LeatherArmorMeta leatherArmorMeta){
+                    leatherArmorMeta.setColor(color);
+                    itemStack.setItemMeta(leatherArmorMeta);
+                    itemDisplay.setItemStack(itemStack);
+                }
+            }
+        }
+    }
+
     private void attachToRoot(){
         for(ItemDisplay itemDisplay : spawnLocation.getNearbyEntitiesByType(ItemDisplay.class, 2, 2, 2)){
             if(itemDisplay.getScoreboardTags().contains("aj." + entityID + ".root")){
                 this.root = itemDisplay;
+                dyeRig(Color.WHITE);
                 return;
             }
         }

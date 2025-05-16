@@ -6,6 +6,7 @@ import dijon.zombiesMain.Entities.EntityManager;
 import dijon.zombiesMain.Entities.StaticModels.RawColt;
 import dijon.zombiesMain.Entities.StaticModels.Templates.GunStaticModel;
 import dijon.zombiesMain.Entities.Templates.EntityAnimator;
+import dijon.zombiesMain.Other.ScheduleHelper;
 import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.Bukkit;
 import org.bukkit.NamespacedKey;
@@ -105,10 +106,9 @@ public class MysteryBoxAnimator extends EntityAnimator {
     public void closeAnimation(){
         rigReference.playAnimation("close");
         rollingOver = false;
-        Bukkit.getScheduler().runTaskLater(ZombiesMain.instance, ()->{
+        ScheduleHelper.runLater(()->{
             gunDisplay.remove();
         }, 10);
-
     }
 
     private BukkitRunnable gunRoller(GunStaticModel gunDisplay){

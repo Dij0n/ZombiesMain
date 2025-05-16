@@ -1,5 +1,7 @@
-package dijon.zombiesMain.Commands.perks;
+package dijon.zombiesMain.Commands.testing;
 
+import dijon.zombiesMain.Entities.CustomEntities.Zombie.Zombie;
+import dijon.zombiesMain.Entities.EntityManager;
 import dijon.zombiesMain.Entities.StaticModels.Cube;
 import org.bukkit.Location;
 import org.bukkit.command.Command;
@@ -8,7 +10,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
-public class testcommand implements CommandExecutor {
+public class physicscube implements CommandExecutor {
 
     public static Cube cube;
 
@@ -16,9 +18,7 @@ public class testcommand implements CommandExecutor {
     public boolean onCommand(@NotNull CommandSender commandSender, @NotNull Command command, @NotNull String s, @NotNull String @NotNull [] strings) {
         Player player = (Player) commandSender;
 
-//        Bukkit.getScheduler().runTaskLater(ZombiesMain.instance, ()->{
-//            EntityManager.summonCustomEntity(player.getLocation(), TestMob.class);
-//        }, 2);
+        EntityManager.summonCustomEntity(player.getLocation(), Zombie.class);
 
         if(cube != null){
             cube.remove();

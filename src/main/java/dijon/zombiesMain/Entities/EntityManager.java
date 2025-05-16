@@ -1,11 +1,12 @@
 package dijon.zombiesMain.Entities;
 
-import dijon.zombiesMain.Animation.AnimatedRig;
 import dijon.zombiesMain.Data.Keys;
 import dijon.zombiesMain.Entities.StaticModels.*;
 import dijon.zombiesMain.Entities.StaticModels.Templates.GunStaticModel;
 import dijon.zombiesMain.Entities.StaticModels.Templates.StaticModel;
 import dijon.zombiesMain.Entities.Templates.CustomEntity;
+import dijon.zombiesMain.Other.ScheduleHelper;
+import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 
@@ -15,18 +16,25 @@ public class EntityManager {
 
     public static final HashMap<UUID, CustomEntity> activeCustomEntities = new HashMap<>();
     public static final HashMap<String, StaticModel> allStaticModels = new HashMap<>();
+    public static final CustomEntityRunnable customEntityRunnable = new CustomEntityRunnable();
 
     //---------------
     //CUSTOM ENTITIES
     //---------------
 
+    public static void initialize(){
+        initializeStaticGunModels();
+        customEntityRunnable.runTaskTimer(ZombiesMain.instance, 0, 1);
+    }
+
     public static CustomEntity summonCustomEntity(Location location, Class<? extends CustomEntity> customEntityClass){
         try {
             CustomEntity customEntity = customEntityClass.getDeclaredConstructor().newInstance();
-            activeCustomEntities.put(customEntity.getEntityUUID(), customEntity);
-            customEntity.summon(location);
+            ScheduleHelper.runLater(()->{
+                customEntity.summon(location);
+                activeCustomEntities.put(customEntity.getEntityUUID(), customEntity);
+            }, 2);
             return customEntity;
-
         } catch (Exception e){
             throw new RuntimeException(e);
         }
@@ -45,8 +53,20 @@ public class EntityManager {
         return activeCustomEntities.getOrDefault(uuid, null);
     }
 
+    public static Collection<CustomEntity> getAllCustomEntities(){
+        return activeCustomEntities.values();
+    }
+
     public static boolean isCustomEntity(Entity e){
-        return e.getPersistentDataContainer().has(Keys.CUSTOMENTITY.key());
+        return isCustomInteractableEntity(e) || isCustomMobEntity(e);
+    }
+
+    public static boolean isCustomInteractableEntity(Entity e){
+        return e.getPersistentDataContainer().has(Keys.CUSTOM_ENTITY_INTERACTION.key());
+    }
+
+    public static boolean isCustomMobEntity(Entity e){
+        return e.getPersistentDataContainer().has(Keys.CUSTOM_ENTITY_MOB.key());
     }
 
     public static void killAllCustomEntities(){

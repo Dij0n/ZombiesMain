@@ -15,5 +15,7 @@ commands:
     usage: /spawnperk
   clearperks:
     usage: /clearperks
-  testcommand:
-    usage: /testcommand
+  physicscube:
+    usage: /physicscube
+  spawnzombie:
+    usage: /spawnzombie
