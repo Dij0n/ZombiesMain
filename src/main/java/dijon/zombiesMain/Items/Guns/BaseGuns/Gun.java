@@ -1,6 +1,7 @@
 package dijon.zombiesMain.Items.Guns.BaseGuns;
 
 import dijon.zombiesMain.Data.Keys;
+import dijon.zombiesMain.Data.Players.PlayerData;
 import dijon.zombiesMain.Data.Players.PlayerDataManager;
 import dijon.zombiesMain.Data.Status;
 import dijon.zombiesMain.Items.CustomItems.Templates.CustomAnimatedItem;
@@ -20,7 +21,12 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.Vector;
 
+import java.util.HashMap;
+import java.util.UUID;
+
 public abstract class Gun extends CustomAnimatedItem implements Clickable, Crouchable {
+
+    public static final HashMap<UUID, Gun> playerHeldGuns = new HashMap<>();
 
     Player p = null;
 
@@ -111,8 +117,8 @@ public abstract class Gun extends CustomAnimatedItem implements Clickable, Crouc
         long reloadTicks = (long) (getAnimationTimes().get("reload") * 20);
 
         ScheduleHelper.runLater(()->{
-            if(PlayerDataManager.getCurrentlyEquippedGun(p) == null) return;
-            if(!PlayerDataManager.getCurrentlyEquippedGun(p).getGunId().equals(gunId)) return;
+            if(getCurrentlyEquippedGun(p) == null) return;
+            if(!getCurrentlyEquippedGun(p).getGunId().equals(gunId)) return;
 
             PlayerDataManager.setStatus(p, Status.IDLE);
             reload();
@@ -125,7 +131,7 @@ public abstract class Gun extends CustomAnimatedItem implements Clickable, Crouc
 
     @Override
     public GunHeldItemAnimator getAnimator(Player player){
-        return new GunHeldItemAnimator(PlayerDataManager.getCurrentlyEquippedGun(player));
+        return new GunHeldItemAnimator(getCurrentlyEquippedGun(player));
     }
 
     //----------------------------
@@ -140,22 +146,42 @@ public abstract class Gun extends CustomAnimatedItem implements Clickable, Crouc
     @Override
     public void onRightClick(PlayerInteractEvent e){
         Player localPlayer = e.getPlayer();
-        if(PlayerDataManager.getCurrentlyEquippedGun(localPlayer) == null) return;
-        PlayerDataManager.getCurrentlyEquippedGun(localPlayer).startOrContinueShooting();
+        if(getCurrentlyEquippedGun(localPlayer) == null) return;
+        getCurrentlyEquippedGun(localPlayer).startOrContinueShooting();
     }
 
     @Override
     public void onCrouch(PlayerToggleSneakEvent e){
         Player localPlayer = e.getPlayer();
-        if(PlayerDataManager.getCurrentlyEquippedGun(localPlayer) == null) return;
+        if(getCurrentlyEquippedGun(localPlayer) == null) return;
         getAnimator(localPlayer).startScoping();
     }
 
     @Override
     public void onUncrouch(PlayerToggleSneakEvent e){
         Player localPlayer = e.getPlayer();
-        if(PlayerDataManager.getCurrentlyEquippedGun(localPlayer) == null) return;
+        if(getCurrentlyEquippedGun(localPlayer) == null) return;
         getAnimator(localPlayer).stopScoping();
+    }
+
+    //----------------------------
+    //----------DATA--------------
+    //----------------------------
+
+    public static Gun getCurrentlyEquippedGun(Player p) {
+        return playerHeldGuns.get(p.getUniqueId());
+    }
+
+    public static void setCurrentlyEquippedGun(Player p, Gun currentlyEquipped) {
+        Gun previousGun = playerHeldGuns.get(p.getUniqueId());
+        if (previousGun != null) {
+            previousGun.cancelShooting();
+        }
+
+        playerHeldGuns.put(p.getUniqueId(), currentlyEquipped);
+        if(currentlyEquipped != null){
+            currentlyEquipped.setPlayer(p);
+        }
     }
 
     //----------------------------
@@ -233,18 +259,18 @@ public abstract class Gun extends CustomAnimatedItem implements Clickable, Crouc
     public static boolean isGun(ItemStack itemStack) {
         if(itemStack == null) return false;
         if (!itemStack.hasItemMeta()) return false;
-        return itemStack.getPersistentDataContainer().has(Keys.GUN.key());
+        return itemStack.getPersistentDataContainer().has(Keys.GUN);
     }
 
     public static Gun getGunOffItemStack(ItemStack itemStack) {
         if (!Gun.isGun(itemStack)) return null;
 
-        String gunID = itemStack.getPersistentDataContainer().get(Keys.GUN.key(), PersistentDataType.STRING);
+        String gunID = itemStack.getPersistentDataContainer().get(Keys.GUN, PersistentDataType.STRING);
 
-        Gun gun = (Gun) ItemManager.getNewItemInstanceByID(gunID);
+        Gun gun = ItemManager.getNewItemInstanceByID(gunID);
 
-        gun.setClipAmmo(itemStack.getPersistentDataContainer().get(Keys.CLIP.key(), PersistentDataType.INTEGER).intValue());
-        gun.setReserveAmmo(itemStack.getPersistentDataContainer().get(Keys.RESERVE.key(), PersistentDataType.INTEGER).intValue());
+        gun.setClipAmmo(itemStack.getPersistentDataContainer().get(Keys.CLIP, PersistentDataType.INTEGER).intValue());
+        gun.setReserveAmmo(itemStack.getPersistentDataContainer().get(Keys.RESERVE, PersistentDataType.INTEGER).intValue());
 
         return gun;
     }
@@ -253,9 +279,9 @@ public abstract class Gun extends CustomAnimatedItem implements Clickable, Crouc
     public ItemStack buildItemStack(){
         ItemStack itemStack = new ItemStack(Material.BLAZE_ROD);
         ItemMeta meta = itemStack.getItemMeta();
-        meta.getPersistentDataContainer().set(Keys.GUN.key(), PersistentDataType.STRING, this.getGunId());
-        meta.getPersistentDataContainer().set(Keys.CLIP.key(), PersistentDataType.INTEGER, this.getClipAmmo());
-        meta.getPersistentDataContainer().set(Keys.RESERVE.key(), PersistentDataType.INTEGER, this.getReserveAmmo());
+        meta.getPersistentDataContainer().set(Keys.GUN, PersistentDataType.STRING, this.getGunId());
+        meta.getPersistentDataContainer().set(Keys.CLIP, PersistentDataType.INTEGER, this.getClipAmmo());
+        meta.getPersistentDataContainer().set(Keys.RESERVE, PersistentDataType.INTEGER, this.getReserveAmmo());
         meta.displayName(Component.text(this.getGunId().toUpperCase()));
         itemStack.setItemMeta(meta);
         return itemStack;

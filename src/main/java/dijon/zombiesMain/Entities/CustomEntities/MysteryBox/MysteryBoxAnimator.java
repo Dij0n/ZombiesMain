@@ -1,14 +1,12 @@
 package dijon.zombiesMain.Entities.CustomEntities.MysteryBox;
 
-import dijon.zombiesMain.Animation.AnimatedRig;
-import dijon.zombiesMain.Animation.SoundManager;
+import dijon.zombiesMain.Animation.AnimatedRigExtensions.AnimatedRig;
 import dijon.zombiesMain.Entities.EntityManager;
 import dijon.zombiesMain.Entities.StaticModels.RawColt;
 import dijon.zombiesMain.Entities.StaticModels.Templates.GunStaticModel;
 import dijon.zombiesMain.Entities.Templates.EntityAnimator;
 import dijon.zombiesMain.Other.ScheduleHelper;
 import dijon.zombiesMain.ZombiesMain;
-import org.bukkit.Bukkit;
 import org.bukkit.NamespacedKey;
 import org.bukkit.scheduler.BukkitRunnable;
 
@@ -24,7 +22,7 @@ public class MysteryBoxAnimator extends EntityAnimator {
 
     boolean rollingOver = false;
 
-    GunStaticModel gunDisplay = new RawColt();
+    GunStaticModel gunDisplay = null;
 
     BukkitRunnable openingTask;
     BukkitRunnable idleTask;
@@ -98,7 +96,7 @@ public class MysteryBoxAnimator extends EntityAnimator {
 
     public void idleOpenAnimation(){
         rigReference.playAnimation("idleopen");
-        gunDisplay.summon(entity.getLocation());
+        gunDisplay = EntityManager.summonStaticModel(entity.getLocation(), RawColt.class);
         gunRoller = gunRoller(gunDisplay);
         gunRoller.runTaskTimer(ZombiesMain.instance, 0, 1);
     }
@@ -107,7 +105,7 @@ public class MysteryBoxAnimator extends EntityAnimator {
         rigReference.playAnimation("close");
         rollingOver = false;
         ScheduleHelper.runLater(()->{
-            gunDisplay.remove();
+            EntityManager.removeStaticModel(gunDisplay);
         }, 10);
     }
 

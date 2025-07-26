@@ -57,26 +57,26 @@ public class ItemManager {
     public static boolean isCustomItem(ItemStack itemStack){
         if(itemStack == null) return false;
         if (!itemStack.hasItemMeta()) return false;
-        return itemStack.getPersistentDataContainer().has(Keys.CUSTOMITEM.key());
+        return itemStack.getPersistentDataContainer().has(Keys.CUSTOMITEM);
     }
 
-    public static CustomItem getNewItemInstanceByID(String id){
+    public static <T extends CustomItem> T getNewItemInstanceByID(String id){
         try{
-            return itemList.getOrDefault(id, new Colt()).getClass().getDeclaredConstructor().newInstance();
+            return (T) itemList.getOrDefault(id, new Colt()).getClass().getDeclaredConstructor().newInstance();
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
     }
 
-    public static CustomItem getItemByID(String id){
-        return itemList.getOrDefault(id, new Colt());
+    public static <T extends CustomItem> T getItemByID(String id){
+        return (T) itemList.getOrDefault(id, new Colt());
     }
 
     public static CustomItem getItemByItemStack(ItemStack itemStack){
         if(isCustomItem(itemStack)){
-            CustomItem customItem = getItemByID(itemStack.getPersistentDataContainer().get(Keys.CUSTOMITEM.key(), PersistentDataType.STRING));
+            CustomItem customItem = getItemByID(itemStack.getPersistentDataContainer().get(Keys.CUSTOMITEM, PersistentDataType.STRING));
             if(customItem.newInstancePreferred){
-                return getNewItemInstanceByID(itemStack.getPersistentDataContainer().get(Keys.CUSTOMITEM.key(), PersistentDataType.STRING));
+                return getNewItemInstanceByID(itemStack.getPersistentDataContainer().get(Keys.CUSTOMITEM, PersistentDataType.STRING));
             }else{
                 return customItem;
             }
@@ -87,7 +87,7 @@ public class ItemManager {
     public static ItemStack getItemStack(CustomItem item){
         ItemStack stack = item.buildItemStack();
         ItemMeta meta = stack.getItemMeta();
-        meta.getPersistentDataContainer().set(Keys.CUSTOMITEM.key(), PersistentDataType.STRING, item.getItemID());
+        meta.getPersistentDataContainer().set(Keys.CUSTOMITEM, PersistentDataType.STRING, item.getItemID());
 
         if(item instanceof CustomAnimatedItem animatedItem){
             if(animatedItem.getStaticModelPath() != null){

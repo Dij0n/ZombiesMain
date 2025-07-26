@@ -1,6 +1,6 @@
 package dijon.zombiesMain.Commands.zombies;
 
-import dijon.zombiesMain.Entities.CustomEntities.Zombie.Zombie;
+import dijon.zombiesMain.Entities.CustomEntities.Enemies.Zombie.Zombie;
 import dijon.zombiesMain.Entities.EntityManager;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;

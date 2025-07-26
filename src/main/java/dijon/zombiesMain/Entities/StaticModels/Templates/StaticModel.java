@@ -10,6 +10,8 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.util.Transformation;
 import org.joml.Vector3f;
 
+import java.util.UUID;
+
 public abstract class StaticModel {
 
     public String modelPath;
@@ -181,6 +183,9 @@ public abstract class StaticModel {
     }
     public ItemDisplay getItemDisplay(){
         return itemDisplay;
+    }
+    public UUID getEntityUUID(){
+        return itemDisplay.getUniqueId();
     }
     public StaticModel getUpdatedModel(){
         return currentModel;

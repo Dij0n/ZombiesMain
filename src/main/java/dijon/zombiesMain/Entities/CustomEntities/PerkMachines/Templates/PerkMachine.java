@@ -6,7 +6,7 @@ import dijon.zombiesMain.Entities.Templates.CustomInteractableEntity;
 import org.bukkit.Bukkit;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 
-public abstract class PerkMachine extends CustomInteractableEntity {
+public abstract class PerkMachine extends CustomInteractableEntity<PerkMachineAnimator> {
 
     PerkMachineAnimator animator;
     Perk perk;
@@ -14,7 +14,6 @@ public abstract class PerkMachine extends CustomInteractableEntity {
     public PerkMachine(String entityID, Perk perk, float horiWidth, float vertiWidth) {
         super(entityID, horiWidth, vertiWidth);
         this.perk = perk;
-        animator = new PerkMachineAnimator(this, rig);
     }
 
     @Override
@@ -30,5 +29,10 @@ public abstract class PerkMachine extends CustomInteractableEntity {
     public PerkMachineAnimator getAnimator() {
         animator.setRigReference(rig);
         return animator;
+    }
+
+    @Override
+    public PerkMachineAnimator createAnimator() {
+        return new PerkMachineAnimator(this, rig);
     }
 }

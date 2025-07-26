@@ -1,7 +1,5 @@
 package dijon.zombiesMain.Commands.testing;
 
-import dijon.zombiesMain.Entities.CustomEntities.Zombie.Zombie;
-import dijon.zombiesMain.Entities.EntityManager;
 import dijon.zombiesMain.Entities.StaticModels.Cube;
 import org.bukkit.Location;
 import org.bukkit.command.Command;
@@ -17,8 +15,6 @@ public class physicscube implements CommandExecutor {
     @Override
     public boolean onCommand(@NotNull CommandSender commandSender, @NotNull Command command, @NotNull String s, @NotNull String @NotNull [] strings) {
         Player player = (Player) commandSender;
-
-        EntityManager.summonCustomEntity(player.getLocation(), Zombie.class);
 
         if(cube != null){
             cube.remove();
@@ -37,7 +33,6 @@ public class physicscube implements CommandExecutor {
         cube.summon(new Location(player.getWorld(), player.getEyeLocation().x(), player.getEyeLocation().y(), player.getEyeLocation().z()));
 
         cube.applyForceAtPoint(x, y, z, (float) player.getEyeLocation().getX(), (float) (player.getEyeLocation().getY()), (float) player.getEyeLocation().getZ());
-
 
         return true;
     }

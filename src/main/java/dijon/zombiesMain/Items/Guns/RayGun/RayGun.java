@@ -13,7 +13,7 @@ public class RayGun extends Gun {
         reserveAmmo = maxReserveAmmo;
         clipAmmo = maxClipAmmo;
         damage = 5;
-        firePerSecond = 5;
+        firePerSecond = 4;
         bloomAngle = Math.PI/90;
         adsBloomAngle = Math.PI/300;
         raysPerShot = 1;

@@ -1,8 +1,8 @@
 package dijon.zombiesMain.Items.Guns.BaseGuns;
 
 import dijon.zombiesMain.Animation.AnimatedRigExtensions.AnimatedHeldRig;
+import dijon.zombiesMain.Animation.AnimationManager;
 import dijon.zombiesMain.Animation.SoundManager;
-import dijon.zombiesMain.Data.Players.PlayerDataManager;
 import dijon.zombiesMain.Items.CustomItems.Templates.HeldItemAnimator;
 
 public class GunHeldItemAnimator extends HeldItemAnimator {
@@ -19,7 +19,7 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
     @Override
     public void summonRig(){
 
-        AnimatedHeldRig rig = PlayerDataManager.getAnimatedRig(player);
+        AnimatedHeldRig rig = AnimationManager.getAnimatedHeldRig(player);
         if(rig != null) return;
 
         rig = new AnimatedHeldRig(player, item);
@@ -28,7 +28,7 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
 
         long unHolsterTime = (long) (item.getAnimationTimes().get("unholster") * 20);
 
-        PlayerDataManager.setAnimatedRig(player, rig);
+        AnimationManager.setAnimatedHeldRig(player, rig);
 
         doLater(unHolsterTime, rig, ()->{
             if(player.isSprinting()){
@@ -41,9 +41,10 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
 
     @Override
     public void startIdleAnimation(){
-        if(PlayerDataManager.getAnimatedRig(player) == null) return;
-        AnimatedHeldRig rig = PlayerDataManager.getAnimatedRig(player);
-        if(player.getPassengers().isEmpty()) return;
+        if(AnimationManager.getAnimatedHeldRig(player) == null) return;
+        AnimatedHeldRig rig = AnimationManager.getAnimatedHeldRig(player);
+
+        if(!isHoldingAnAnimatedItem(player)) return;
         if(rig.getCurrentAnimation().equals("idle")) return;
 
         player.setFoodLevel(20);
@@ -58,26 +59,26 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
     }
 
     public void startRunningAnimation(){
-        if(PlayerDataManager.getAnimatedRig(player) == null) return;
-        AnimatedHeldRig rig = PlayerDataManager.getAnimatedRig(player);
-        if(player.getPassengers().isEmpty()) return;
+        if(AnimationManager.getAnimatedHeldRig(player) == null) return;
+        AnimatedHeldRig rig = AnimationManager.getAnimatedHeldRig(player);
+        if(!isHoldingAnAnimatedItem(player)) return;
         if(rig.getCurrentAnimation().equals("run")) return;
 
         rig.playAnimation("run");
     }
 
     public void stopRunningAnimation(){
-        if(PlayerDataManager.getAnimatedRig(player) == null) return;
-        AnimatedHeldRig rig = PlayerDataManager.getAnimatedRig(player);
-        if(player.getPassengers().isEmpty()) return;
+        if(AnimationManager.getAnimatedHeldRig(player) == null) return;
+        AnimatedHeldRig rig = AnimationManager.getAnimatedHeldRig(player);
+        if(!isHoldingAnAnimatedItem(player)) return;
         if(!rig.getCurrentAnimation().equals("run")) return;
 
         startIdleAnimation();
     }
 
     public void startShootingAnimation(){
-        if(PlayerDataManager.getAnimatedRig(player) == null) return;
-        AnimatedHeldRig rig = PlayerDataManager.getAnimatedRig(player);
+        if(AnimationManager.getAnimatedHeldRig(player) == null) return;
+        AnimatedHeldRig rig = AnimationManager.getAnimatedHeldRig(player);
 
         player.setFoodLevel(6);
 
@@ -89,8 +90,8 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
     }
 
     public void startReloadAnimation(){
-        if(PlayerDataManager.getAnimatedRig(player) == null) return;
-        AnimatedHeldRig rig = PlayerDataManager.getAnimatedRig(player);
+        if(AnimationManager.getAnimatedHeldRig(player) == null) return;
+        AnimatedHeldRig rig = AnimationManager.getAnimatedHeldRig(player);
         rig.playAnimation("reload");
         SoundManager.playSoundLocally(player.getLocation(), gun, ".reload", 0.3f);
 
@@ -102,8 +103,8 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
     }
 
     public void startInspectAnimation(){
-        if(PlayerDataManager.getAnimatedRig(player) == null) return;
-        AnimatedHeldRig rig = PlayerDataManager.getAnimatedRig(player);
+        if(AnimationManager.getAnimatedHeldRig(player) == null) return;
+        AnimatedHeldRig rig = AnimationManager.getAnimatedHeldRig(player);
         if(rig.getCurrentAnimation().equals("inspect")) return;
 
         rig.playAnimation("inspect");
@@ -114,15 +115,15 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
         long inspectTicks = (long) (item.getAnimationTimes().get("inspect") * 20);
 
         doLater(inspectTicks, rig, ()->{
-            AnimatedHeldRig updatedRig = PlayerDataManager.getAnimatedRig(player);
+            AnimatedHeldRig updatedRig = AnimationManager.getAnimatedHeldRig(player);
             updatedRig.playAnimation("idle");
             player.setFoodLevel(20);
         });
     }
 
     public void startScoping(){
-        if(PlayerDataManager.getAnimatedRig(player) == null) return;
-        AnimatedHeldRig rig = PlayerDataManager.getAnimatedRig(player);
+        if(AnimationManager.getAnimatedHeldRig(player) == null) return;
+        AnimatedHeldRig rig = AnimationManager.getAnimatedHeldRig(player);
         if(rig.getCurrentAnimation().equals("reload")) return;
         if(rig.getCurrentAnimation().equals("inspect")) return;
 
@@ -133,7 +134,7 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
         long scopeInTime = (long) (item.getAnimationTimes().get("scopein") * 20);
 
         doLater(scopeInTime, rig, ()->{
-            AnimatedHeldRig updatedRig = PlayerDataManager.getAnimatedRig(player);
+            AnimatedHeldRig updatedRig = AnimationManager.getAnimatedHeldRig(player);
             if(updatedRig.getCurrentAnimation().equals("shoot") || updatedRig.getCurrentAnimation().equals("scopeshoot")){
                 updatedRig.playAnimation("scopeshoot");
             }else{
@@ -143,8 +144,8 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
     }
 
     public void stopScoping(){
-        if(PlayerDataManager.getAnimatedRig(player) == null) return;
-        AnimatedHeldRig rig = PlayerDataManager.getAnimatedRig(player);
+        if(AnimationManager.getAnimatedHeldRig(player) == null) return;
+        AnimatedHeldRig rig = AnimationManager.getAnimatedHeldRig(player);
         if(rig.getCurrentAnimation().equals("reload")) return;
         if(rig.getCurrentAnimation().equals("inspect")) return;
 
@@ -153,7 +154,7 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
         long scopeOutTime = (long) (item.getAnimationTimes().get("scopeout") * 20);
 
         doLater(scopeOutTime, rig, ()->{
-            AnimatedHeldRig updatedRig = PlayerDataManager.getAnimatedRig(player);
+            AnimatedHeldRig updatedRig = AnimationManager.getAnimatedHeldRig(player);
             if(updatedRig.getCurrentAnimation().equals("shoot") || updatedRig.getCurrentAnimation().equals("scopeshoot")){
                 updatedRig.playAnimation("shoot");
             }else if (updatedRig.getCurrentAnimation().equals("reload")){
@@ -168,8 +169,8 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
 
 
     public String getCurrentStatus(){
-        if(PlayerDataManager.getAnimatedRig(player) == null) return null;
-        AnimatedHeldRig rig = PlayerDataManager.getAnimatedRig(player);
+        if(AnimationManager.getAnimatedHeldRig(player) == null) return null;
+        AnimatedHeldRig rig = AnimationManager.getAnimatedHeldRig(player);
         return rig.getCurrentAnimation();
     }
 

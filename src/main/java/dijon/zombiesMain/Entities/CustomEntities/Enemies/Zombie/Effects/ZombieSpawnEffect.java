@@ -1,9 +1,8 @@
-package dijon.zombiesMain.Entities.CustomEntities.Zombie.Effects;
+package dijon.zombiesMain.Entities.CustomEntities.Enemies.Zombie.Effects;
 
 import com.destroystokyo.paper.ParticleBuilder;
 import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.block.Block;
 import org.bukkit.scheduler.BukkitRunnable;

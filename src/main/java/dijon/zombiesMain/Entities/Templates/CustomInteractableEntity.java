@@ -1,10 +1,11 @@
 package dijon.zombiesMain.Entities.Templates;
 
 import dijon.zombiesMain.Animation.AnimatedRigExtensions.AnimatedInteractableRig;
+import dijon.zombiesMain.Animation.AnimatedRigExtensions.AnimatedMobRig;
 import org.bukkit.Location;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 
-public abstract class CustomInteractableEntity extends CustomEntity{
+public abstract class CustomInteractableEntity<AnimatorType extends EntityAnimator> extends CustomEntity<AnimatedInteractableRig, AnimatorType>{
 
     public float horiWidth;
     public float vertiWidth;
@@ -16,8 +17,8 @@ public abstract class CustomInteractableEntity extends CustomEntity{
     }
 
     @Override
-    public void summon(Location location){
-        rig = new AnimatedInteractableRig(location, this, horiWidth, vertiWidth);
+    public AnimatedInteractableRig createRig(Location location) {
+        return new AnimatedInteractableRig(location, this, horiWidth, vertiWidth);
     }
 
     public abstract void onInteract(PlayerInteractEntityEvent e);

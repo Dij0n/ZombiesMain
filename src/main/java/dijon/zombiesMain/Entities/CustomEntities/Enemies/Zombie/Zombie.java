@@ -1,23 +1,23 @@
-package dijon.zombiesMain.Entities.CustomEntities.Zombie;
+package dijon.zombiesMain.Entities.CustomEntities.Enemies.Zombie;
 
 import dijon.zombiesMain.Animation.AnimatedRigExtensions.AnimatedMobRig;
-import dijon.zombiesMain.Entities.CustomEntities.Zombie.Effects.ZombieSpawnEffect;
+import dijon.zombiesMain.Entities.CustomEntities.Enemies.Zombie.Effects.ZombieSpawnEffect;
 import dijon.zombiesMain.Entities.EntityManager;
 import dijon.zombiesMain.Entities.Templates.CustomMob;
 import dijon.zombiesMain.Other.ScheduleHelper;
-import org.bukkit.Bukkit;
-import org.bukkit.Color;
 import org.bukkit.Location;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Husk;
 import org.bukkit.entity.LivingEntity;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.util.Vector;
 
-public class Zombie extends CustomMob {
+public class Zombie extends CustomMob<ZombieAnimator> {
 
-    ZombieAnimator animator;
     ZombieState state;
 
     int randomType = (int) (Math.floor((Math.random() * 4)) + 1);
@@ -25,7 +25,6 @@ public class Zombie extends CustomMob {
 
     public Zombie() {
         super("zombie");
-        animator = new ZombieAnimator(this, rig, randomType, randomSpeed);
         state = ZombieState.SPAWN;
     }
 
@@ -55,18 +54,26 @@ public class Zombie extends CustomMob {
     }
 
     @Override
-    public void onAttack() {
+    public void onAttack(EntityDamageByEntityEvent e) {
         if(state == ZombieState.SPAWN || state == ZombieState.DIE) return;
 
         getAnimator().startAttack();
     }
 
     @Override
-    public void onDamage(){
+    public void onDamage(EntityDamageEvent e){
+
+        if(state == ZombieState.SPAWN){
+            e.setCancelled(true);
+            return;
+        }
+
         getAnimator().startDamage();
-        Vector vector = getMob().getVelocity();
-        vector.setY(0);
-        getMob().setVelocity(vector);
+        ScheduleHelper.runLater(()->{
+            Vector vector = getMob().getVelocity();
+            vector.setY(0);
+            getMob().setVelocity(vector);
+        }, 2);
     }
 
     @Override
@@ -85,7 +92,7 @@ public class Zombie extends CustomMob {
     }
 
     @Override
-    public void onDeath() {
+    public void onDeath(EntityDeathEvent e) {
         state = ZombieState.DIE;
         getAnimator().startDeath();
         ScheduleHelper.runLater(()->{
@@ -98,7 +105,7 @@ public class Zombie extends CustomMob {
         float target = normalizeBodyYaw(getMob().getBodyYaw());
         float current = getRig().getRigRotation();
         float diff = target - current;
-        float set = current + (diff / 2);
+        float set = current + (diff * 0.3f);
 
         if(Math.abs(diff) > 10) set = target;
 
@@ -110,6 +117,11 @@ public class Zombie extends CustomMob {
     }
 
     @Override
+    public ZombieAnimator createAnimator() {
+        return new ZombieAnimator(this, rig, randomType, randomSpeed);
+    }
+
+    @Override
     public ZombieAnimator getAnimator() {
         animator.setRigReference(rig);
         return animator;
@@ -118,6 +130,6 @@ public class Zombie extends CustomMob {
     private float normalizeBodyYaw(float yaw) {
         if(yaw >= 0 && yaw < 180) return yaw;
 
-        return -(-yaw + 360);
+        return yaw - 360;
     }
 }

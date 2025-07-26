@@ -1,5 +1,6 @@
 package dijon.zombiesMain.Other;
 
+import dijon.zombiesMain.Animation.Players.PlayerListener;
 import dijon.zombiesMain.Data.Players.PlayerJoinEventHandler;
 import dijon.zombiesMain.Entities.CustomEntityListener;
 import dijon.zombiesMain.Items.CustomItems.CustomItemListener;
@@ -16,6 +17,7 @@ public class ListenerManager {
     public static ReloadListener reloadListener;
     public static InspectListener inspectListener;
     public static CustomEntityListener customEntityListener;
+    public static PlayerListener playerListener;
 
     public static void initializeListeners(ZombiesMain plugin){
         playerJoinEventHandler = new PlayerJoinEventHandler(plugin);
@@ -23,5 +25,6 @@ public class ListenerManager {
         reloadListener = new ReloadListener(plugin);
         inspectListener = new InspectListener(plugin);
         customEntityListener = new CustomEntityListener(plugin);
+        playerListener = new PlayerListener(plugin);
     }
 }

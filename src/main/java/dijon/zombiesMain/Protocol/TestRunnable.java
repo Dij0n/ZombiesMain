@@ -14,7 +14,7 @@ public class TestRunnable extends BukkitRunnable {
     @Override
     public void run() {
         for(Player player : Bukkit.getOnlinePlayers()){
-            //player.sendMessage(PlayerDataManager.getStatus(player).toString());
+
         }
     }
 

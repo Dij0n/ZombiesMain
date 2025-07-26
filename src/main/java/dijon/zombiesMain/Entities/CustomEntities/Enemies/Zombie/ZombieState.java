@@ -1,4 +1,4 @@
-package dijon.zombiesMain.Entities.CustomEntities.Zombie;
+package dijon.zombiesMain.Entities.CustomEntities.Enemies.Zombie;
 
 public enum ZombieState {
 

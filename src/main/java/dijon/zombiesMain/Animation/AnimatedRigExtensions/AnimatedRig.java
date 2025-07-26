@@ -1,5 +1,7 @@
-package dijon.zombiesMain.Animation;
+package dijon.zombiesMain.Animation.AnimatedRigExtensions;
 
+import dijon.zombiesMain.Animation.AnimationCommands;
+import dijon.zombiesMain.Data.Keys;
 import dijon.zombiesMain.Entities.Templates.CustomEntity;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Recolor;
 import dijon.zombiesMain.Items.CustomItems.Templates.CustomItem;
@@ -9,6 +11,7 @@ import org.bukkit.entity.ItemDisplay;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.LeatherArmorMeta;
+import org.bukkit.persistence.PersistentDataType;
 
 import java.util.UUID;
 
@@ -23,13 +26,14 @@ public class AnimatedRig {
 
     public AnimatedRig(Location spawnLocation, String entityID){
         this.entityID = entityID;
-        this.spawnLocation = spawnLocation;
+        this.spawnLocation = spawnLocation.clone();
 
         AnimationCommands.summonRig(spawnLocation, entityID);
 
         attachToRoot();
         this.rigUUID = root.getUniqueId();
         playAnimation("idle");
+
     }
 
     public AnimatedRig(Location spawnLocation, CustomItem customItem){
@@ -46,12 +50,13 @@ public class AnimatedRig {
             attachToRoot();
         }
 
+        root.getPersistentDataContainer().set(Keys.AJ_ROOT, PersistentDataType.BOOLEAN, true);
 
         this.rigUUID = root.getUniqueId();
         playAnimation("idle");
     }
 
-    public AnimatedRig(Location spawnLocation, CustomEntity customEntity){
+    public AnimatedRig(Location spawnLocation, CustomEntity<?,?> customEntity){
         this.entityID = customEntity.getEntityID();
         this.spawnLocation = spawnLocation;
 
@@ -97,6 +102,10 @@ public class AnimatedRig {
 
     public UUID getRigUUID(){
         return rigUUID;
+    }
+
+    public ItemDisplay getRoot(){
+        return root;
     }
 
     public Location getLocation(){

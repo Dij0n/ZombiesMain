@@ -1,7 +1,6 @@
 package dijon.zombiesMain.Entities.Templates;
 
-import dijon.zombiesMain.Animation.AnimatedRig;
-import org.bukkit.Location;
+import dijon.zombiesMain.Animation.AnimatedRigExtensions.AnimatedRig;
 
 public class EntityAnimator {
 

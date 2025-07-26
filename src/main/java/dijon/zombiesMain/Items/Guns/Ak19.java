@@ -23,7 +23,7 @@ public class Ak19 extends Gun {
 
         runnableBehavior = ShooterRunnable.class;
 
-        localAnimationMap.put("reload", 2.5d);
+        localAnimationMap.put("reload", 2.25d);
         localAnimationMap.put("inspect", 3.05);
         localAnimationMap.put("unholster", 0.55d);
         localAnimationMap.put("holster", 0.45d);

@@ -1,10 +1,8 @@
 package dijon.zombiesMain.Entities.CustomEntities.PerkMachines.Templates;
 
-import dijon.zombiesMain.Animation.AnimatedRig;
+import dijon.zombiesMain.Animation.AnimatedRigExtensions.AnimatedRig;
 import dijon.zombiesMain.Entities.Templates.EntityAnimator;
 import dijon.zombiesMain.Other.ScheduleHelper;
-import dijon.zombiesMain.ZombiesMain;
-import org.bukkit.Bukkit;
 
 public class PerkMachineAnimator extends EntityAnimator {
 

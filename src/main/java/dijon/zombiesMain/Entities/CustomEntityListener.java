@@ -30,7 +30,7 @@ public class CustomEntityListener implements Listener {
         Entity entity = e.getRightClicked();
 
         if(EntityManager.isCustomInteractableEntity(entity)){
-            UUID entityUUID = UUID.fromString(entity.getPersistentDataContainer().get(Keys.CUSTOM_ENTITY_INTERACTION.key(), PersistentDataType.STRING));
+            UUID entityUUID = UUID.fromString(entity.getPersistentDataContainer().get(Keys.CUSTOM_ENTITY_INTERACTION, PersistentDataType.STRING));
             CustomEntity customEntity = EntityManager.getCustomEntity(entityUUID);
 
             if(customEntity instanceof CustomInteractableEntity interactableEntity){
@@ -47,10 +47,10 @@ public class CustomEntityListener implements Listener {
 
         if(!(victim instanceof Player)) return;
         if(EntityManager.isCustomMobEntity(damager)) {
-            UUID entityUUID = UUID.fromString(damager.getPersistentDataContainer().get(Keys.CUSTOM_ENTITY_MOB.key(), PersistentDataType.STRING));
+            UUID entityUUID = UUID.fromString(damager.getPersistentDataContainer().get(Keys.CUSTOM_ENTITY_MOB, PersistentDataType.STRING));
             CustomEntity customEntity = EntityManager.getCustomEntity(entityUUID);
             if(customEntity instanceof CustomMob customMob){
-                customMob.onAttack();
+                customMob.onAttack(e);
             }
         }
     }
@@ -61,10 +61,10 @@ public class CustomEntityListener implements Listener {
         Entity victim = e.getEntity();
 
         if(EntityManager.isCustomMobEntity(victim)) {
-            UUID entityUUID = UUID.fromString(victim.getPersistentDataContainer().get(Keys.CUSTOM_ENTITY_MOB.key(), PersistentDataType.STRING));
+            UUID entityUUID = UUID.fromString(victim.getPersistentDataContainer().get(Keys.CUSTOM_ENTITY_MOB, PersistentDataType.STRING));
             CustomEntity customEntity = EntityManager.getCustomEntity(entityUUID);
             if(customEntity instanceof CustomMob customMob){
-                customMob.onDamage();
+                customMob.onDamage(e);
             }
         }
     }
@@ -75,11 +75,11 @@ public class CustomEntityListener implements Listener {
         Entity entity = e.getEntity();
 
         if(EntityManager.isCustomMobEntity(entity)) {
-            UUID entityUUID = UUID.fromString(entity.getPersistentDataContainer().get(Keys.CUSTOM_ENTITY_MOB.key(), PersistentDataType.STRING));
+            UUID entityUUID = UUID.fromString(entity.getPersistentDataContainer().get(Keys.CUSTOM_ENTITY_MOB, PersistentDataType.STRING));
             CustomEntity customEntity = EntityManager.getCustomEntity(entityUUID);
 
             if(customEntity instanceof CustomMob customMob){
-                customMob.onDeath();
+                customMob.onDeath(e);
             }
         }
 

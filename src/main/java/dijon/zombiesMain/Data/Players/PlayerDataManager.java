@@ -1,6 +1,6 @@
 package dijon.zombiesMain.Data.Players;
 
-import dijon.zombiesMain.Animation.AnimatedRigExtensions.AnimatedHeldRig;
+import dijon.zombiesMain.Animation.AnimationManager;
 import dijon.zombiesMain.Data.Perks.Enums.Perk;
 import dijon.zombiesMain.Data.Perks.Templates.OnEquip;
 import dijon.zombiesMain.Data.Status;
@@ -41,22 +41,6 @@ public class PlayerDataManager {
     public static int getPoints(Player p){
         playerList.putIfAbsent(p.getUniqueId(), new PlayerData(p.getUniqueId()));
         return playerList.get(p.getUniqueId()).getPoints();
-    }
-
-    //---------------
-    //------GUN------
-    //---------------
-
-    public static Gun getCurrentlyEquippedGun(Player p) {
-        return playerList.getOrDefault(p.getUniqueId(), new PlayerData(p.getUniqueId())).getCurrentlyEquippedGun();
-    }
-
-    public static void setCurrentlyEquippedGun(Player p, Gun currentlyEquipped) {
-        playerList.putIfAbsent(p.getUniqueId(), new PlayerData(p.getUniqueId()));
-        playerList.get(p.getUniqueId()).setCurrentlyEquippedGun(currentlyEquipped);
-        if(currentlyEquipped != null){
-            playerList.get(p.getUniqueId()).getCurrentlyEquippedGun().setPlayer(p);
-        }
     }
 
     //-----------------
@@ -105,25 +89,6 @@ public class PlayerDataManager {
         }
     }
 
-    //--------------------
-    //------ANIMATED------
-    //--------------------
-
-    public static AnimatedHeldRig getAnimatedRig(Player p) {
-        return playerList.getOrDefault(p.getUniqueId(), new PlayerData(p.getUniqueId())).getHeldAnimatedRig();
-    }
-
-    public static void setAnimatedRig(Player p, AnimatedHeldRig animatedHeldRig) {
-        playerList.putIfAbsent(p.getUniqueId(), new PlayerData(p.getUniqueId()));
-        playerList.get(p.getUniqueId()).setHeldAnimatedRig(animatedHeldRig);
-    }
-
-    public static void removeAnimatedRig(Player p) {
-        if(getAnimatedRig(p) == null) return; //Safety
-        getAnimatedRig(p).killRig();
-        playerList.putIfAbsent(p.getUniqueId(), new PlayerData(p.getUniqueId()));
-        playerList.get(p.getUniqueId()).setHeldAnimatedRig(null);
-    }
 
     //------STATUS------
     public static Status getStatus(Player p) {
@@ -146,14 +111,13 @@ public class PlayerDataManager {
 
     public static void applyAnimatedHeldToPlayer(Player p, CustomAnimatedItem customAnimatedItem){
 
-        if(getAnimatedRig(p) != null){
-            getAnimatedRig(p).getCustomAnimatedItem().getAnimator(p).removeRig();
+        if(AnimationManager.getAnimatedHeldRig(p) != null){
+            AnimationManager.getAnimatedHeldRig(p).getCustomAnimatedItem().getAnimator(p).removeRig();
         }
 
-        //Remove old gun if exists
-        if(getCurrentlyEquippedGun(p) != null){
-            getCurrentlyEquippedGun(p).cancelShooting();
-            setCurrentlyEquippedGun(p, null);
+        //Remove old gun if exists (this is weeeeird, we need a better system lmao)
+        if(Gun.getCurrentlyEquippedGun(p) != null){
+            Gun.setCurrentlyEquippedGun(p, null);
         }
 
         //Set new item
@@ -162,7 +126,7 @@ public class PlayerDataManager {
 
         if(customAnimatedItem instanceof Gun){
             Gun newGun = Gun.getGunOffItemStack(item);
-            PlayerDataManager.setCurrentlyEquippedGun(p, newGun);
+            Gun.setCurrentlyEquippedGun(p, newGun);
         }
 
         customAnimatedItem.getAnimator(p).summonRig();

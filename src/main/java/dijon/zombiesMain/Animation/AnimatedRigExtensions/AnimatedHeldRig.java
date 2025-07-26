@@ -1,6 +1,5 @@
 package dijon.zombiesMain.Animation.AnimatedRigExtensions;
 
-import dijon.zombiesMain.Animation.AnimatedRig;
 import dijon.zombiesMain.Items.CustomItems.Templates.CustomAnimatedItem;
 import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.entity.Display;
@@ -21,12 +20,14 @@ public class AnimatedHeldRig extends AnimatedRig {
         root.setVisibleByDefault(false);
         player.showEntity(ZombiesMain.instance, root);
         root.setBillboard(Display.Billboard.CENTER);
+        root.setViewRange(0.01f);
 
         for(Entity e : root.getPassengers()){
             if(e instanceof ItemDisplay itemDisplay){
                 itemDisplay.setVisibleByDefault(false);
                 player.showEntity(ZombiesMain.instance, itemDisplay);
                 itemDisplay.setBillboard(Display.Billboard.CENTER);
+                itemDisplay.setViewRange(0.01f); //THANK YOU ASLEEP!!!!!!
             }
         }
     }

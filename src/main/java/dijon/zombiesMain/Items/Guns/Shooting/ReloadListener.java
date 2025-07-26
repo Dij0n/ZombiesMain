@@ -18,9 +18,9 @@ public class ReloadListener implements Listener {
     public void reloadKeyPress(PlayerSwapHandItemsEvent e){
         Player p = e.getPlayer();
 
-        if(Gun.isGun(e.getOffHandItem()) && PlayerDataManager.getCurrentlyEquippedGun(p) != null){
+        if(Gun.isGun(e.getOffHandItem()) && Gun.getCurrentlyEquippedGun(p) != null){
 
-            PlayerDataManager.getCurrentlyEquippedGun(p).reloadAttempt();
+            Gun.getCurrentlyEquippedGun(p).reloadAttempt();
 
             e.setCancelled(true);
         }

@@ -1,6 +1,5 @@
 package dijon.zombiesMain.Animation.AnimatedRigExtensions;
 
-import dijon.zombiesMain.Animation.AnimatedRig;
 import dijon.zombiesMain.Animation.AnimationCommands;
 import dijon.zombiesMain.Data.Keys;
 import dijon.zombiesMain.Entities.Templates.CustomEntity;
@@ -18,7 +17,7 @@ public class AnimatedInteractableRig extends AnimatedRig {
         interaction = (Interaction) spawnLocation.getWorld().spawnEntity(spawnLocation, EntityType.INTERACTION);
         interaction.setInteractionWidth(horiWidth);
         interaction.setInteractionHeight(vertiWidth);
-        interaction.getPersistentDataContainer().set(Keys.CUSTOM_ENTITY_INTERACTION.key(), PersistentDataType.STRING, customEntity.getEntityUUID().toString());
+        interaction.getPersistentDataContainer().set(Keys.CUSTOM_ENTITY_INTERACTION, PersistentDataType.STRING, customEntity.getEntityUUID().toString());
     }
 
     @Override

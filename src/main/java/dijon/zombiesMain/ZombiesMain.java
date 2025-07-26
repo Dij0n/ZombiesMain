@@ -1,11 +1,14 @@
 package dijon.zombiesMain;
 
+import dijon.zombiesMain.Animation.AnimationManager;
 import dijon.zombiesMain.Commands.entities.*;
 import dijon.zombiesMain.Commands.givegun.givegun;
 import dijon.zombiesMain.Commands.givegun.GunGiveDatabase;
 import dijon.zombiesMain.Commands.givegun.givegunTC;
 import dijon.zombiesMain.Commands.perks.clearperks;
 import dijon.zombiesMain.Commands.testing.physicscube;
+import dijon.zombiesMain.Commands.testing.playermodel;
+import dijon.zombiesMain.Commands.zombies.spawnmzombie;
 import dijon.zombiesMain.Commands.zombies.spawnzombie;
 import dijon.zombiesMain.Data.Perks.Enums.Perk;
 import dijon.zombiesMain.Entities.EntityManager;
@@ -30,6 +33,7 @@ public final class ZombiesMain extends JavaPlugin {
         EntityManager.initialize();
         GunGiveDatabase.initialize();
         Perk.initializePerkList();
+        AnimationManager.initialize();
 
 
         this.getCommand("givegun").setExecutor(new givegun());
@@ -40,8 +44,10 @@ public final class ZombiesMain extends JavaPlugin {
         this.getCommand("spawnperk").setExecutor(new spawnperk());
         this.getCommand("spawnperk").setTabCompleter(new spawnperkTC());
         this.getCommand("clearperks").setExecutor(new clearperks());
-        this.getCommand("physicscube").setExecutor(new physicscube());
+        //this.getCommand("physicscube").setExecutor(new physicscube());
         this.getCommand("spawnzombie").setExecutor(new spawnzombie());
+        this.getCommand("spawnmzombie").setExecutor(new spawnmzombie());
+        this.getCommand("playermodel").setExecutor(new playermodel());
 
         new TestRunnable().runTaskTimer(this, 0, 1);
         new HUDDisplay().runTaskTimerAsynchronously(this, 0, 1);
@@ -51,5 +57,6 @@ public final class ZombiesMain extends JavaPlugin {
     @Override
     public void onDisable() {
         EntityManager.killAllCustomEntities();
+        EntityManager.killAllStaticModels();
     }
 }

@@ -72,9 +72,8 @@ public class CustomItemListener implements Listener {
     public void onItemSwapTo(PlayerItemHeldEvent e) {
 
         PlayerDataManager.setStatus(e.getPlayer(), Status.IDLE);
-        if(PlayerDataManager.getCurrentlyEquippedGun(e.getPlayer()) != null){
-            PlayerDataManager.getCurrentlyEquippedGun(e.getPlayer()).cancelShooting();
-            PlayerDataManager.setCurrentlyEquippedGun(e.getPlayer(), null);
+        if(Gun.getCurrentlyEquippedGun(e.getPlayer()) != null){
+            Gun.setCurrentlyEquippedGun(e.getPlayer(), null);
         }
 
         ItemStack item = e.getPlayer().getInventory().getItem(e.getNewSlot());
@@ -96,7 +95,7 @@ public class CustomItemListener implements Listener {
 
     private void onGunSwapTo(ItemStack item, Player player){
         Gun gun = Gun.getGunOffItemStack(item);
-        PlayerDataManager.setCurrentlyEquippedGun(player, gun);
+        Gun.setCurrentlyEquippedGun(player, gun);
     }
 
     private void onAnimatedSwapTo(CustomAnimatedItem animated, Player player){
@@ -110,7 +109,7 @@ public class CustomItemListener implements Listener {
         ItemStack item = e.getPlayer().getInventory().getItem(e.getPreviousSlot());
 
         if (item == null) return;
-        if(PlayerDataManager.getCurrentlyEquippedGun(e.getPlayer()) == null) return;
+        if(Gun.getCurrentlyEquippedGun(e.getPlayer()) == null) return;
 
         if(ItemManager.isCustomItem(item)){
             CustomItem customItem = ItemManager.getItemByItemStack(item);
@@ -125,12 +124,12 @@ public class CustomItemListener implements Listener {
     }
 
     private void onGunSwapFrom(ItemStack item, Player player){
-        int newClipAmmo = PlayerDataManager.getCurrentlyEquippedGun(player).getClipAmmo();
-        int newReserveAmmo = PlayerDataManager.getCurrentlyEquippedGun(player).getReserveAmmo();
+        int newClipAmmo = Gun.getCurrentlyEquippedGun(player).getClipAmmo();
+        int newReserveAmmo = Gun.getCurrentlyEquippedGun(player).getReserveAmmo();
 
         ItemMeta meta = item.getItemMeta();
-        meta.getPersistentDataContainer().set(Keys.CLIP.key(), PersistentDataType.INTEGER, newClipAmmo);
-        meta.getPersistentDataContainer().set(Keys.RESERVE.key(), PersistentDataType.INTEGER, newReserveAmmo);
+        meta.getPersistentDataContainer().set(Keys.CLIP, PersistentDataType.INTEGER, newClipAmmo);
+        meta.getPersistentDataContainer().set(Keys.RESERVE, PersistentDataType.INTEGER, newReserveAmmo);
 
         item.setItemMeta(meta);
     }
@@ -142,15 +141,13 @@ public class CustomItemListener implements Listener {
     @EventHandler
     public void onRun(PlayerToggleSprintEvent e){
 
-        if(PlayerDataManager.getCurrentlyEquippedGun(e.getPlayer()) == null) return;
+        if(Gun.getCurrentlyEquippedGun(e.getPlayer()) == null) return;
 
         if(e.getPlayer().isSprinting()){
-            PlayerDataManager.getCurrentlyEquippedGun(e.getPlayer()).getAnimator(e.getPlayer()).stopRunningAnimation();
+            Gun.getCurrentlyEquippedGun(e.getPlayer()).getAnimator(e.getPlayer()).stopRunningAnimation();
         }else{
-            PlayerDataManager.getCurrentlyEquippedGun(e.getPlayer()).getAnimator(e.getPlayer()).startRunningAnimation();
+            Gun.getCurrentlyEquippedGun(e.getPlayer()).getAnimator(e.getPlayer()).startRunningAnimation();
         }
-
-
 
     }
 

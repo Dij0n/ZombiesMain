@@ -18,7 +18,7 @@ public class InspectListener implements Listener {
     public void inspectKeyPress(PlayerDropItemEvent e){
         Player p = e.getPlayer();
 
-        if(Gun.isGun(e.getItemDrop().getItemStack()) && PlayerDataManager.getCurrentlyEquippedGun(p) != null){
+        if(Gun.isGun(e.getItemDrop().getItemStack()) && Gun.getCurrentlyEquippedGun(p) != null){
 
             e.setCancelled(true);
 

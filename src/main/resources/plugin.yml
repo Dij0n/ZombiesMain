@@ -19,3 +19,7 @@ commands:
     usage: /physicscube
   spawnzombie:
     usage: /spawnzombie
+  spawnmzombie:
+    usage: /spawnmzombie
+  playermodel:
+    usage: /playermodel

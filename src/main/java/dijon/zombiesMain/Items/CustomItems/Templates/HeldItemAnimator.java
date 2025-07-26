@@ -1,11 +1,11 @@
 package dijon.zombiesMain.Items.CustomItems.Templates;
 
 import dijon.zombiesMain.Animation.AnimatedRigExtensions.AnimatedHeldRig;
+import dijon.zombiesMain.Animation.AnimationManager;
 import dijon.zombiesMain.Animation.SoundManager;
-import dijon.zombiesMain.Data.Players.PlayerDataManager;
+import dijon.zombiesMain.Data.Keys;
 import dijon.zombiesMain.Other.ScheduleHelper;
-import dijon.zombiesMain.ZombiesMain;
-import org.bukkit.Bukkit;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 
 import java.util.UUID;
@@ -22,14 +22,14 @@ public class HeldItemAnimator {
 
     public void summonRig(){
 
-        AnimatedHeldRig rig = PlayerDataManager.getAnimatedRig(player);
+        AnimatedHeldRig rig = AnimationManager.getAnimatedHeldRig(player);
         if(rig != null) return;
 
         rig = new AnimatedHeldRig(player, item);
         rig.playAnimation("unholster");
         SoundManager.playSoundLocally(player.getLocation(), item, ".unholster", 0.3f);
 
-        PlayerDataManager.setAnimatedRig(player, rig);
+        AnimationManager.setAnimatedHeldRig(player, rig);
 
         long unHolsterTime = (long) (item.getAnimationTimes().get("unholster") * 20);
 
@@ -38,15 +38,15 @@ public class HeldItemAnimator {
 
     public void removeRig(){
         SoundManager.playSoundLocally(player.getLocation(), item, ".holster", 0.3f);
-        if(PlayerDataManager.getAnimatedRig(player) != null){
-            PlayerDataManager.removeAnimatedRig(player);
+        if(AnimationManager.getAnimatedHeldRig(player) != null){
+            AnimationManager.removeAnimatedHeldRig(player);
         }
     }
 
     public void startIdleAnimation(){
-        if(PlayerDataManager.getAnimatedRig(player) == null) return;
-        AnimatedHeldRig rig = PlayerDataManager.getAnimatedRig(player);
-        if(player.getPassengers().isEmpty()) return;
+        if(AnimationManager.getAnimatedHeldRig(player) == null) return;
+        AnimatedHeldRig rig = AnimationManager.getAnimatedHeldRig(player);
+        if(!isHoldingAnAnimatedItem(player)) return;
 
         if(rig.getCurrentAnimation().equals("idle")) return;
         rig.playAnimation("idle");
@@ -56,11 +56,20 @@ public class HeldItemAnimator {
         UUID current = rig.getRigUUID();
 
         ScheduleHelper.runLater(()->{
-            if(PlayerDataManager.getAnimatedRig(player) == null) return;
-            if(!PlayerDataManager.getAnimatedRig(player).getRigUUID().equals(current)) return;
+            if(AnimationManager.getAnimatedHeldRig(player) == null) return;
+            if(!AnimationManager.getAnimatedHeldRig(player).getRigUUID().equals(current)) return;
 
             runnable.run();
         }, ticks);
+    }
+
+    public boolean isHoldingAnAnimatedItem(Player player){
+        for(Entity entity : player.getPassengers()){
+            if(entity.getPersistentDataContainer().has(Keys.AJ_ROOT)){
+                return true;
+            }
+        }
+        return false;
     }
 
 }

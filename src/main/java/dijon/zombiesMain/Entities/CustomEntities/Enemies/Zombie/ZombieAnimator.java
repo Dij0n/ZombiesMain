@@ -1,12 +1,8 @@
-package dijon.zombiesMain.Entities.CustomEntities.Zombie;
+package dijon.zombiesMain.Entities.CustomEntities.Enemies.Zombie;
 
-import dijon.zombiesMain.Animation.AnimatedRig;
+import dijon.zombiesMain.Animation.AnimatedRigExtensions.AnimatedRig;
 import dijon.zombiesMain.Entities.Templates.EntityAnimator;
-import dijon.zombiesMain.Other.ScheduleHelper;
-import org.bukkit.Bukkit;
 import org.bukkit.Color;
-
-import java.util.Random;
 
 public class ZombieAnimator extends EntityAnimator {
 

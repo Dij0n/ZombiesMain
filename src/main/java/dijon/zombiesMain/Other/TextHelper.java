@@ -1,4 +1,4 @@
-package dijon.zombiesMain.HUD;
+package dijon.zombiesMain.Other;
 
 import dijon.zombiesMain.Data.Perks.Enums.Perk;
 

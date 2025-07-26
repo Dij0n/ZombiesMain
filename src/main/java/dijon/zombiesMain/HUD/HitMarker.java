@@ -1,5 +1,7 @@
 package dijon.zombiesMain.HUD;
 
+import dijon.zombiesMain.Other.TextEffects;
+import dijon.zombiesMain.Other.TextHelper;
 import dijon.zombiesMain.ZombiesMain;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextColor;
@@ -28,7 +30,7 @@ public class HitMarker extends BukkitRunnable {
     @Override
     public void run() {
         player.showTitle(Title.title(
-                Component.text(getMarkerChar(counter)).color(TextColor.color(0xfafa04)), Component.empty(),
+                Component.text(getMarkerChar(counter)).color(TextEffects.HITMARKERS), Component.empty(),
                 Title.Times.times(Duration.ofMillis(0), Duration.ofMillis(100), Duration.ofMillis(100))));
         counter++;
         if(counter >= TextHelper.HITMARKERS.size()){
