@@ -6,6 +6,7 @@ import org.bukkit.NamespacedKey;
 public class Keys {
 
     public static final NamespacedKey AJ_ROOT = new NamespacedKey(ZombiesMain.instance, "AJRoot");
+    public static final NamespacedKey AJ_HELD = new NamespacedKey(ZombiesMain.instance, "AJHeld");
 
     public static final NamespacedKey AJ_PLAYER_MODEL = new NamespacedKey(ZombiesMain.instance, "AJPlayer");
 

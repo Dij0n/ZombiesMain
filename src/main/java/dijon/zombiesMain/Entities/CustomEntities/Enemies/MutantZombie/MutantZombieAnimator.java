@@ -46,10 +46,6 @@ public class MutantZombieAnimator extends EntityAnimator {
     }
 
 
-
-
-
-
     private void playTypeAnimation(String anim){
         rigReference.playAnimation(anim + "" , false);
     }

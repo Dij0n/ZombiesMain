@@ -1,7 +1,7 @@
 package dijon.zombiesMain.Entities;
 
-import dijon.zombiesMain.Animation.AnimatedRigExtensions.AnimatedMobRig;
 import dijon.zombiesMain.Entities.Templates.CustomEntity;
+import dijon.zombiesMain.Entities.Templates.CustomInteractableEntity;
 import dijon.zombiesMain.Entities.Templates.CustomMob;
 import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.Bukkit;
@@ -17,19 +17,19 @@ public class CustomEntityRunnable extends BukkitRunnable {
 
     @Override
     public void run() {
-        for(CustomEntity customEntity : EntityManager.getAllCustomEntities()){
-            if(customEntity instanceof CustomMob customMob){
+        for(CustomEntity<?> customEntity : EntityManager.getAllCustomEntities()){
+            if(customEntity instanceof CustomMob<?,?> customMob){
                 orientCustomMob(customMob);
                 updateCustomMobData(customMob);
             }
         }
     }
 
-    private void orientCustomMob(CustomMob customMob){
+    private void orientCustomMob(CustomMob<?,?> customMob){
         customMob.orient();
     }
 
-    private void updateCustomMobData(CustomMob customMob){
+    private void updateCustomMobData(CustomMob<?,?> customMob){
         customMob.updateData();
     }
 

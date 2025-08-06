@@ -17,7 +17,7 @@ public class SemiAutoShooter extends ShooterRunnable {
 
         if(!PlayerDataManager.getStatus(p).equals(Status.RELOADING)){
             gunReference.getAnimator(p).startShootingAnimation();
-            fireBasicShot();
+            attemptShot();
         }
         runTaskTimer(plugin, 0, 1);
     }
@@ -36,6 +36,6 @@ public class SemiAutoShooter extends ShooterRunnable {
         if(PlayerDataManager.getStatus(p).equals(Status.RELOADING)) return;
         if(holdTimer <= 5) holdTimer = 6;
         gunReference.getAnimator(p).startShootingAnimation();
-        fireBasicShot();
+        attemptShot();
     }
 }

@@ -1,9 +1,15 @@
 package dijon.zombiesMain.Items.Guns.BaseGuns;
 
 import dijon.zombiesMain.Animation.AnimatedRigExtensions.AnimatedHeldRig;
+import dijon.zombiesMain.Animation.AnimatedRigExtensions.AnimatedRig;
 import dijon.zombiesMain.Animation.AnimationManager;
 import dijon.zombiesMain.Animation.SoundManager;
 import dijon.zombiesMain.Items.CustomItems.Templates.HeldItemAnimator;
+import dijon.zombiesMain.Other.ScheduleHelper;
+import dijon.zombiesMain.ZombiesMain;
+import org.bukkit.NamespacedKey;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.ItemDisplay;
 
 public class GunHeldItemAnimator extends HeldItemAnimator {
 
@@ -19,16 +25,19 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
     @Override
     public void summonRig(){
 
-        AnimatedHeldRig rig = AnimationManager.getAnimatedHeldRig(player);
         if(rig != null) return;
 
-        rig = new AnimatedHeldRig(player, item);
+        this.rig = new AnimatedHeldRig(player, item);
         rig.playAnimation("unholster");
         SoundManager.playSoundLocally(player.getLocation(), item, ".unholster", 0.3f);
 
         long unHolsterTime = (long) (item.getAnimationTimes().get("unholster") * 20);
 
         AnimationManager.setAnimatedHeldRig(player, rig);
+
+        ScheduleHelper.runLater(()->{
+            showMuzzle(false);
+        }, 1);
 
         doLater(unHolsterTime, rig, ()->{
             if(player.isSprinting()){
@@ -37,14 +46,13 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
                 startIdleAnimation();
             }
         });
+
     }
 
     @Override
     public void startIdleAnimation(){
-        if(AnimationManager.getAnimatedHeldRig(player) == null) return;
-        AnimatedHeldRig rig = AnimationManager.getAnimatedHeldRig(player);
+        if(!animationPlayable(player)) return;
 
-        if(!isHoldingAnAnimatedItem(player)) return;
         if(rig.getCurrentAnimation().equals("idle")) return;
 
         player.setFoodLevel(20);
@@ -59,26 +67,21 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
     }
 
     public void startRunningAnimation(){
-        if(AnimationManager.getAnimatedHeldRig(player) == null) return;
-        AnimatedHeldRig rig = AnimationManager.getAnimatedHeldRig(player);
-        if(!isHoldingAnAnimatedItem(player)) return;
-        if(rig.getCurrentAnimation().equals("run")) return;
+        if(!animationPlayable(player)) return;
 
-        rig.playAnimation("run");
+        rig.playAnimation("run", false);
     }
 
     public void stopRunningAnimation(){
-        if(AnimationManager.getAnimatedHeldRig(player) == null) return;
-        AnimatedHeldRig rig = AnimationManager.getAnimatedHeldRig(player);
-        if(!isHoldingAnAnimatedItem(player)) return;
+        if(!animationPlayable(player)) return;
+
         if(!rig.getCurrentAnimation().equals("run")) return;
 
         startIdleAnimation();
     }
 
     public void startShootingAnimation(){
-        if(AnimationManager.getAnimatedHeldRig(player) == null) return;
-        AnimatedHeldRig rig = AnimationManager.getAnimatedHeldRig(player);
+        if(!animationPlayable(player)) return;
 
         player.setFoodLevel(6);
 
@@ -90,8 +93,8 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
     }
 
     public void startReloadAnimation(){
-        if(AnimationManager.getAnimatedHeldRig(player) == null) return;
-        AnimatedHeldRig rig = AnimationManager.getAnimatedHeldRig(player);
+        if(!animationPlayable(player)) return;
+
         rig.playAnimation("reload");
         SoundManager.playSoundLocally(player.getLocation(), gun, ".reload", 0.3f);
 
@@ -103,8 +106,8 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
     }
 
     public void startInspectAnimation(){
-        if(AnimationManager.getAnimatedHeldRig(player) == null) return;
-        AnimatedHeldRig rig = AnimationManager.getAnimatedHeldRig(player);
+        if(!animationPlayable(player)) return;
+
         if(rig.getCurrentAnimation().equals("inspect")) return;
 
         rig.playAnimation("inspect");
@@ -122,8 +125,8 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
     }
 
     public void startScoping(){
-        if(AnimationManager.getAnimatedHeldRig(player) == null) return;
-        AnimatedHeldRig rig = AnimationManager.getAnimatedHeldRig(player);
+        if(!animationPlayable(player)) return;
+
         if(rig.getCurrentAnimation().equals("reload")) return;
         if(rig.getCurrentAnimation().equals("inspect")) return;
 
@@ -144,8 +147,8 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
     }
 
     public void stopScoping(){
-        if(AnimationManager.getAnimatedHeldRig(player) == null) return;
-        AnimatedHeldRig rig = AnimationManager.getAnimatedHeldRig(player);
+        if(!animationPlayable(player)) return;
+
         if(rig.getCurrentAnimation().equals("reload")) return;
         if(rig.getCurrentAnimation().equals("inspect")) return;
 
@@ -167,12 +170,41 @@ public class GunHeldItemAnimator extends HeldItemAnimator {
         });
     }
 
+    //-----------
+    //MUZZLE FLASH
+    //-----------
 
-    public String getCurrentStatus(){
-        if(AnimationManager.getAnimatedHeldRig(player) == null) return null;
-        AnimatedHeldRig rig = AnimationManager.getAnimatedHeldRig(player);
-        return rig.getCurrentAnimation();
+    public void muzzleFlash(){
+        showMuzzle(true);
+        ScheduleHelper.runLater(()->{
+            showMuzzle(false);
+        }, 2);
     }
+
+    private void showMuzzle(boolean b){
+        ItemDisplay itemDisplay = getMuzzleItemDisplay();
+        if(itemDisplay == null) return;
+
+        if(b) player.showEntity(ZombiesMain.instance, itemDisplay);
+        if(!b) player.hideEntity(ZombiesMain.instance, itemDisplay);
+    }
+
+    private ItemDisplay getMuzzleItemDisplay(){
+        NamespacedKey key = gun.getMuzzleBarrelModel();
+        for(Entity entity : rig.getRoot().getPassengers()){
+            if(entity instanceof ItemDisplay itemDisplay){
+                if(itemDisplay.getItemStack().getItemMeta().getItemModel().equals(key)){ //UNSAFE BUT FUCK IT WE BALLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+                    return itemDisplay;
+                }
+            }
+        }
+        return null;
+    }
+
+
+
+
+
 
 
 

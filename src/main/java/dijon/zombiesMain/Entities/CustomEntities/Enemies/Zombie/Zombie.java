@@ -1,10 +1,10 @@
 package dijon.zombiesMain.Entities.CustomEntities.Enemies.Zombie;
 
-import dijon.zombiesMain.Animation.AnimatedRigExtensions.AnimatedMobRig;
 import dijon.zombiesMain.Entities.CustomEntities.Enemies.Zombie.Effects.ZombieSpawnEffect;
 import dijon.zombiesMain.Entities.EntityManager;
 import dijon.zombiesMain.Entities.Templates.CustomMob;
 import dijon.zombiesMain.Other.ScheduleHelper;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Husk;
@@ -16,7 +16,7 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.util.Vector;
 
-public class Zombie extends CustomMob<ZombieAnimator> {
+public class Zombie extends CustomMob<Husk, ZombieAnimator> {
 
     ZombieState state;
 
@@ -30,8 +30,9 @@ public class Zombie extends CustomMob<ZombieAnimator> {
 
     @Override
     public void summon(Location location){
-        rig = new AnimatedMobRig(location, this);
-        org.bukkit.entity.Husk zombie = (Husk) getMob();
+        super.summon(location);
+
+        Husk zombie = getMob();
         zombie.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, PotionEffect.INFINITE_DURATION, 60));
         zombie.setAdult();
 
@@ -46,11 +47,6 @@ public class Zombie extends CustomMob<ZombieAnimator> {
             getMob().addPotionEffect(new PotionEffect(PotionEffectType.SPEED, PotionEffect.INFINITE_DURATION, 1));
         }
         state = ZombieState.IDLE;
-    }
-
-    @Override
-    public EntityType getEntityType() {
-        return EntityType.HUSK;
     }
 
     @Override
@@ -78,7 +74,7 @@ public class Zombie extends CustomMob<ZombieAnimator> {
 
     @Override
     public void updateData() {
-        LivingEntity entity = this.getMob();
+        Husk entity = this.getMob();
 
         if(state == ZombieState.SPAWN || state == ZombieState.DIE) return;
 

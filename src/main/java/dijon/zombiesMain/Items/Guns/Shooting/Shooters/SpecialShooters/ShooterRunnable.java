@@ -6,16 +6,14 @@ import dijon.zombiesMain.Data.Players.PlayerDataManager;
 import dijon.zombiesMain.Data.Status;
 import dijon.zombiesMain.Entities.Spawnables.PointDisplay;
 import dijon.zombiesMain.Items.Guns.BaseGuns.Gun;
+import dijon.zombiesMain.Items.Guns.Shooting.PitchManager;
 import dijon.zombiesMain.Items.Guns.Shooting.Shooters.Raycast;
 import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.*;
 import org.bukkit.block.Block;
-import org.bukkit.block.BlockFace;
-import org.bukkit.entity.BlockDisplay;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.slf4j.spi.DefaultLoggingEventBuilder;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -60,7 +58,7 @@ public class ShooterRunnable extends BukkitRunnable {
     public void run() {
 
         if(cooldownTimer <= 0){
-            shoot();
+            attemptShot();
         }
         cooldownTimer--;
 
@@ -80,12 +78,7 @@ public class ShooterRunnable extends BukkitRunnable {
         if(holdTimer <= 5) holdTimer = 6;
     }
 
-    public void shoot(){ //To be overriden
-        fireBasicShot();
-    }
-
-    public void fireBasicShot(){
-
+    public void attemptShot(){ //To be overriden
         if(PlayerDataManager.getStatus(p).equals(Status.RELOADING)) return;
 
         cooldownTimer = ticksBetweenShots;
@@ -94,12 +87,13 @@ public class ShooterRunnable extends BukkitRunnable {
             p.playSound(p, Sound.ITEM_FLINTANDSTEEL_USE, 1, 0.75f);
             gunReference.reloadAttempt();
             return;
-        } //Check if clip is empty
+        }
+        fireBasicShot();
+    }
 
+    public void fireBasicShot(){
         gunReference.reduceAmmo();
-
-        livingEntityHitMap = new HashMap<>(); //Reset the living entity map
-
+        livingEntityHitMap.clear();
         PlayerDataManager.setStatus(p, Status.SHOOTING);
 
         if(!gunReference.getAnimator(p).getCurrentStatus().equals("shoot")){
@@ -109,11 +103,11 @@ public class ShooterRunnable extends BukkitRunnable {
         SoundManager.playSoundLocally(p.getLocation(), gunReference, ".shoot", 0.3f);
 
         fireAllShots();
-
         processMultipleLivingEntitiesShot();
+        gunReference.getAnimator(p).muzzleFlash();
     }
 
-    public void fireAllShots(){
+    private void fireAllShots(){
         for(int i=0;i<gunReference.getRaysPerShot();i++){
 
             Raycast ray = new Raycast(p, gunReference.getMaximumRange(), 2, gunReference.getBloomAngle(), gunReference.getADSBloomAngle(), particleBuilder);
@@ -130,7 +124,7 @@ public class ShooterRunnable extends BukkitRunnable {
 
     //-----PROCESSING ENTITIES BEING SHOT-------
 
-    public void entityShotLanded(Raycast ray){
+    private void entityShotLanded(Raycast ray){
         if(ray.getEntity() instanceof LivingEntity victim){
             livingEntityShotByRay(victim, ray);
         }
@@ -139,7 +133,7 @@ public class ShooterRunnable extends BukkitRunnable {
 
     //-------LIVING ENTITIES-------
 
-    public void livingEntityShotByRay(LivingEntity victim, Raycast ray){
+    private void livingEntityShotByRay(LivingEntity victim, Raycast ray){
         if(gunReference.getRaysPerShot() == 1){
             processSingeLivingEntityShot(victim, ray);
         }else{
@@ -147,13 +141,13 @@ public class ShooterRunnable extends BukkitRunnable {
         }
     }
 
-    public void processSingeLivingEntityShot(LivingEntity victim, Raycast ray){ //Used for when only one ray is shot, simply damages enemy
+    private void processSingeLivingEntityShot(LivingEntity victim, Raycast ray){ //Used for when only one ray is shot, simply damages enemy
         if(victim.isDead()) return;
         gunDamage(victim, gunReference.getDamage());
         applyPoints(victim, ray);
     }
 
-    public void addLivingEntityToHitList(LivingEntity livingEntity, Raycast ray){
+    private void addLivingEntityToHitList(LivingEntity livingEntity, Raycast ray){
         if(livingEntityHitMap.containsKey(livingEntity)){
             livingEntityHitMap.get(livingEntity).add(ray);
         }else{
@@ -163,7 +157,7 @@ public class ShooterRunnable extends BukkitRunnable {
         }
     }
 
-    public void processMultipleLivingEntitiesShot(){ //Lets each ray act independently, then accumulates damage and applies it all at once
+    private void processMultipleLivingEntitiesShot(){ //Lets each ray act independently, then accumulates damage and applies it all at once
         if(livingEntityHitMap.isEmpty()) return;
 
         for(LivingEntity victim : livingEntityHitMap.keySet()){
@@ -179,7 +173,7 @@ public class ShooterRunnable extends BukkitRunnable {
         }
     }
 
-    public void gunDamage(LivingEntity victim, double damage){ //Damages entities with the gun
+    private void gunDamage(LivingEntity victim, double damage){ //Damages entities with the gun
         if(victim.getHealth() - damage <= 0){
             victim.damage(damage, p);
         }else{
@@ -188,7 +182,7 @@ public class ShooterRunnable extends BukkitRunnable {
         }
     }
 
-    public void applyPoints(LivingEntity victim, Raycast ray){
+    private void applyPoints(LivingEntity victim, Raycast ray){
         if(victim.isDead()) return;
 
         if(ray.isHeadshot()){
@@ -216,12 +210,12 @@ public class ShooterRunnable extends BukkitRunnable {
 
     //-----PROCESSING BLOCKS BEING SHOT-------
 
-    public void blockShotLanded(Raycast ray){
+    private void blockShotLanded(Raycast ray){
         Block blockLanded = ray.getBlockFound();
         debrisParticleSpawn(blockLanded, ray.getFinalLoc());
     }
 
-    public void debrisParticleSpawn(Block block, Location finalLoc){
+    private void debrisParticleSpawn(Block block, Location finalLoc){
         ParticleBuilder debris = new ParticleBuilder(Particle.BLOCK);
         debris.location(finalLoc);
         debris.data(block.getBlockData());

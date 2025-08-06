@@ -3,6 +3,7 @@ package dijon.zombiesMain.Data.Perks.Enums;
 import dijon.zombiesMain.Data.Perks.PerkBehavior.*;
 import dijon.zombiesMain.Data.Perks.Templates.PerkBehavior;
 
+import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -40,22 +41,7 @@ public enum Perk {
     public static final Set<Perk> globalPerkList = new HashSet<>();
 
     public static void initializePerkList(){
-        globalPerkList.add(JUG);
-        globalPerkList.add(DOUBLE);
-        globalPerkList.add(SPEED);
-        globalPerkList.add(QUICK);
-        globalPerkList.add(MULE);
-        globalPerkList.add(DEADSHOT);
-        globalPerkList.add(DEATH);
-        globalPerkList.add(ELECTRIC);
-        globalPerkList.add(ELEMENTAL);
-        globalPerkList.add(MELEE);
-        globalPerkList.add(PHD);
-        globalPerkList.add(STAMINA);
-        globalPerkList.add(TOMBSTONE);
-        globalPerkList.add(VULTURE);
-        globalPerkList.add(WHO);
-        globalPerkList.add(WIDOW);
+        globalPerkList.addAll(EnumSet.allOf(Perk.class));
     }
 
     public static Set<Perk> getGlobalPerkList(){

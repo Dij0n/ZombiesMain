@@ -4,6 +4,7 @@ import dijon.zombiesMain.Data.Keys;
 import dijon.zombiesMain.Data.Players.PlayerData;
 import dijon.zombiesMain.Data.Players.PlayerDataManager;
 import dijon.zombiesMain.Data.Status;
+import dijon.zombiesMain.Items.CustomItems.Interfaces.Recolor;
 import dijon.zombiesMain.Items.CustomItems.Templates.CustomAnimatedItem;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Clickable;
 import dijon.zombiesMain.Items.CustomItems.Interfaces.Crouchable;
@@ -79,8 +80,13 @@ public abstract class Gun extends CustomAnimatedItem implements Clickable, Crouc
 
 
     public void startOrContinueShooting(){
-        refreshHolder();
-        addHolder(p);
+        if(currentRunnable == null){
+            try{
+                currentRunnable = runnableBehavior.getDeclaredConstructor(ZombiesMain.class, Player.class, Gun.class).newInstance(ZombiesMain.instance, p, this);
+            }catch (Exception ignored){}
+        }else{
+            currentRunnable.refresh();
+        }
     }
 
     public void cancelShooting(){
@@ -92,18 +98,6 @@ public abstract class Gun extends CustomAnimatedItem implements Clickable, Crouc
 
     public void makeRunnableNull(){
         currentRunnable = null;
-    }
-
-    public void refreshHolder(){
-        if(currentRunnable == null) return;
-        currentRunnable.refresh();
-    }
-
-    public void addHolder(Player p){
-        if(currentRunnable != null) return;
-        try{
-            currentRunnable = runnableBehavior.getDeclaredConstructor(ZombiesMain.class, Player.class, Gun.class).newInstance(ZombiesMain.instance, p, this);
-        }catch (Exception ignored){}
     }
 
     public void reloadAttempt(){
@@ -291,5 +285,10 @@ public abstract class Gun extends CustomAnimatedItem implements Clickable, Crouc
     public String getItemID(){
         return this.gunId;
     }
+
+    public NamespacedKey getMuzzleBarrelModel(){
+        return new NamespacedKey("animated_java", "blueprint/" + getItemID() + "/flash");
+    }
+
 
 }

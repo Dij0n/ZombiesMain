@@ -2,6 +2,7 @@ package dijon.zombiesMain.Entities.CustomEntities.Enemies.Zombie;
 
 import dijon.zombiesMain.Animation.AnimatedRigExtensions.AnimatedRig;
 import dijon.zombiesMain.Entities.Templates.EntityAnimator;
+import org.bukkit.Bukkit;
 import org.bukkit.Color;
 
 public class ZombieAnimator extends EntityAnimator {
@@ -58,7 +59,6 @@ public class ZombieAnimator extends EntityAnimator {
 
     public void startSpawn(){
         rigReference.playAnimation("spawn1");
-
     }
 
     public void startDeath(){

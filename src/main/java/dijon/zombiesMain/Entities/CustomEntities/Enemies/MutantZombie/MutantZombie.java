@@ -1,6 +1,5 @@
 package dijon.zombiesMain.Entities.CustomEntities.Enemies.MutantZombie;
 
-import dijon.zombiesMain.Animation.AnimatedRigExtensions.AnimatedMobRig;
 import dijon.zombiesMain.Entities.CustomEntities.Enemies.Zombie.Effects.ZombieSpawnEffect;
 import dijon.zombiesMain.Entities.CustomEntities.Enemies.Zombie.ZombieState;
 import dijon.zombiesMain.Entities.EntityManager;
@@ -17,7 +16,7 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.util.Vector;
 
-public class MutantZombie extends CustomMob<MutantZombieAnimator> {
+public class MutantZombie extends CustomMob<Husk, MutantZombieAnimator> {
 
     MutantZombieAnimator animator;
 
@@ -27,16 +26,11 @@ public class MutantZombie extends CustomMob<MutantZombieAnimator> {
 
     @Override
     public void summon(Location location){
-        rig = new AnimatedMobRig(location, this);
-        Husk zombie = (Husk) getMob();
+        super.summon(location);
+        Husk zombie = getMob();
         zombie.setAdult();
 
         getAnimator().startSpawn();
-    }
-
-    @Override
-    public EntityType getEntityType() {
-        return EntityType.HUSK;
     }
 
     @Override

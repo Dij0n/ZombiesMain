@@ -13,6 +13,7 @@ import dijon.zombiesMain.Commands.zombies.spawnzombie;
 import dijon.zombiesMain.Data.Perks.Enums.Perk;
 import dijon.zombiesMain.Entities.EntityManager;
 import dijon.zombiesMain.HUD.HUDDisplay;
+import dijon.zombiesMain.Items.Guns.Shooting.PitchManager;
 import dijon.zombiesMain.Items.Guns.Shooting.Shooters.RaycastSets;
 import dijon.zombiesMain.Items.ItemManager;
 import dijon.zombiesMain.Other.ListenerManager;
@@ -51,6 +52,7 @@ public final class ZombiesMain extends JavaPlugin {
 
         new TestRunnable().runTaskTimer(this, 0, 1);
         new HUDDisplay().runTaskTimerAsynchronously(this, 0, 1);
+        //new PitchManager().runTaskTimer(this, 0, 1);
 
     }
 

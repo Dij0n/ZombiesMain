@@ -14,7 +14,7 @@ import java.util.*;
 
 public class EntityManager {
 
-    public static final HashMap<UUID, CustomEntity<?,?>> activeCustomEntities = new HashMap<>();
+    public static final HashMap<UUID, CustomEntity<?>> activeCustomEntities = new HashMap<>();
     public static final HashMap<UUID, StaticModel> activeStaticModels = new HashMap<>();
 
     public static final HashMap<String, StaticModel> staticModelLibrary = new HashMap<>();
@@ -30,9 +30,9 @@ public class EntityManager {
         customEntityRunnable.runTaskTimer(ZombiesMain.instance, 0, 1);
     }
 
-    public static <T extends CustomEntity> T summonCustomEntity(Location location, Class<? extends CustomEntity> customEntityClass){
+    public static <T extends CustomEntity<?>> T summonCustomEntity(Location location, Class<? extends CustomEntity<?>> customEntityClass){
         try {
-            CustomEntity<?,?> customEntity = customEntityClass.getDeclaredConstructor().newInstance();
+            CustomEntity<?> customEntity = customEntityClass.getDeclaredConstructor().newInstance();
             ScheduleHelper.runLater(()->{
                 customEntity.summon(location);
                 activeCustomEntities.put(customEntity.getEntityUUID(), customEntity);
@@ -43,7 +43,7 @@ public class EntityManager {
         }
     }
 
-    public static void removeCustomEntity(CustomEntity<?,?> entity){
+    public static void removeCustomEntity(CustomEntity<?> entity){
 
         if(activeCustomEntities.containsKey(entity.getEntityUUID())){
             activeCustomEntities.get(entity.getEntityUUID()).removeRig();
@@ -52,11 +52,11 @@ public class EntityManager {
 
     }
 
-    public static CustomEntity<?,?> getCustomEntity(UUID uuid){
+    public static CustomEntity<?> getCustomEntity(UUID uuid){
         return activeCustomEntities.getOrDefault(uuid, null);
     }
 
-    public static Collection<CustomEntity<?,?>> getAllCustomEntities(){
+    public static Collection<CustomEntity<?>> getAllCustomEntities(){
         return activeCustomEntities.values();
     }
 
@@ -73,9 +73,9 @@ public class EntityManager {
     }
 
     public static void killAllCustomEntities(){
-        List<CustomEntity<?,?>> toRemove = new ArrayList<>(activeCustomEntities.values());
+        List<CustomEntity<?>> toRemove = new ArrayList<>(activeCustomEntities.values());
 
-        for (CustomEntity<?,?> entity : toRemove) {
+        for (CustomEntity<?> entity : toRemove) {
             removeCustomEntity(entity);
 
         }
@@ -83,16 +83,16 @@ public class EntityManager {
 
     public static void killNearCustomEntities(Location location, int surrounding){
 
-        List<CustomEntity<?,?>> toRemove = new ArrayList<>();
+        List<CustomEntity<?>> toRemove = new ArrayList<>();
 
-        for (CustomEntity<?,?> entity : activeCustomEntities.values()) {
+        for (CustomEntity<?> entity : activeCustomEntities.values()) {
             if (!entity.getLocation().getWorld().equals(location.getWorld())) continue;
             if (entity.getLocation().distance(location) < surrounding) {
                 toRemove.add(entity);
             }
         }
 
-        for (CustomEntity<?,?> entity : toRemove) {
+        for (CustomEntity<?> entity : toRemove) {
             removeCustomEntity(entity);
         }
     }

@@ -56,7 +56,7 @@ public class AnimatedRig {
         playAnimation("idle");
     }
 
-    public AnimatedRig(Location spawnLocation, CustomEntity<?,?> customEntity){
+    public AnimatedRig(Location spawnLocation, CustomEntity<?> customEntity){
         this.entityID = customEntity.getEntityID();
         this.spawnLocation = spawnLocation;
 
@@ -152,6 +152,19 @@ public class AnimatedRig {
                 itemDisplay.setItemStack(itemStack);
             }
         }
+    }
+
+    public void rotateRig(float yaw, float pitch){
+        root.setRotation(yaw, pitch);
+        for(Entity e : root.getPassengers()){
+            if(e instanceof ItemDisplay itemDisplay){
+                itemDisplay.setRotation(yaw, pitch);
+            }
+        }
+    }
+
+    public float getRigRotation(){
+        return root.getYaw();
     }
 
 

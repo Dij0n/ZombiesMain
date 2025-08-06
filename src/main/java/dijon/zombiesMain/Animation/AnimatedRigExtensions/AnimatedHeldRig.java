@@ -1,11 +1,13 @@
 package dijon.zombiesMain.Animation.AnimatedRigExtensions;
 
+import dijon.zombiesMain.Data.Keys;
 import dijon.zombiesMain.Items.CustomItems.Templates.CustomAnimatedItem;
 import dijon.zombiesMain.ZombiesMain;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.Player;
+import org.bukkit.persistence.PersistentDataType;
 
 public class AnimatedHeldRig extends AnimatedRig {
 
@@ -21,6 +23,7 @@ public class AnimatedHeldRig extends AnimatedRig {
         player.showEntity(ZombiesMain.instance, root);
         root.setBillboard(Display.Billboard.CENTER);
         root.setViewRange(0.01f);
+        root.getPersistentDataContainer().set(Keys.AJ_HELD, PersistentDataType.BOOLEAN, true);
 
         for(Entity e : root.getPassengers()){
             if(e instanceof ItemDisplay itemDisplay){
