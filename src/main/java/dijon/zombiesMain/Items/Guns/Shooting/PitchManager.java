@@ -13,7 +13,7 @@ import java.util.*;
 public class PitchManager extends BukkitRunnable {
 
     public static final HashMap<UUID, Vector2f> pitchOffsetMap = new HashMap<>();
-    public static final double DAMPEN = 0.75;
+    public static final double DAMPEN = 1;
 
 
     @Override

@@ -105,6 +105,7 @@ public class ShooterRunnable extends BukkitRunnable {
         fireAllShots();
         processMultipleLivingEntitiesShot();
         gunReference.getAnimator(p).muzzleFlash();
+        //PitchManager.pitchPlayer(p, 0, -2);
     }
 
     private void fireAllShots(){

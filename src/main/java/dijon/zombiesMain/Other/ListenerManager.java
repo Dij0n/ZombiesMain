@@ -26,5 +26,6 @@ public class ListenerManager {
         inspectListener = new InspectListener(plugin);
         customEntityListener = new CustomEntityListener(plugin);
         playerListener = new PlayerListener(plugin);
+
     }
 }

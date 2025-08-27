@@ -52,7 +52,7 @@ public final class ZombiesMain extends JavaPlugin {
 
         new TestRunnable().runTaskTimer(this, 0, 1);
         new HUDDisplay().runTaskTimerAsynchronously(this, 0, 1);
-        //new PitchManager().runTaskTimer(this, 0, 1);
+        new PitchManager().runTaskTimer(this, 0, 1);
 
     }
 
